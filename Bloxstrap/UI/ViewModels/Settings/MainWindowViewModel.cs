@@ -13,6 +13,11 @@ namespace Bloxstrap.UI.ViewModels.Settings
         
         public ICommand CloseWindowCommand => new RelayCommand(CloseWindow);
 
+        public ICommand SaveAndLaunchCommand => new RelayCommand(SaveAndLaunch);
+
+        /// <summary>Whether Roblox should open once the window is closed</summary>
+        public bool LaunchAfterClosing { get; private set; } = false;
+
         public EventHandler? RequestSaveNoticeEvent;
         
         public EventHandler? RequestCloseWindowEvent;
@@ -37,6 +42,22 @@ namespace Bloxstrap.UI.ViewModels.Settings
         private void OpenAbout() => new MainWindow().ShowDialog();
 
         private void CloseWindow() => RequestCloseWindowEvent?.Invoke(this, EventArgs.Empty);
+
+        private void SaveAndLaunch()
+        {
+            SaveSettings();
+
+            if (PerformanceTweaks.IsPlayerRunning)
+            {
+                if (Frontend.ShowMessageBox(Strings.Menu_SaveAndLaunch_Running, MessageBoxImage.Question, MessageBoxButton.YesNo) != MessageBoxResult.Yes)
+                    return;
+
+                PerformanceTweaks.ClosePlayer();
+            }
+
+            LaunchAfterClosing = true;
+            CloseWindow();
+        }
 
         private void SaveSettings()
         {

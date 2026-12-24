@@ -17,10 +17,25 @@ namespace Bloxstrap
 
         public static string LogsDirectory => Path.Combine(Paths.Roblox, "logs");
 
-        private static bool IsPlayerRunning => Process.GetProcessesByName(App.RobloxPlayerAppName).Length != 0;
+        public static bool IsPlayerRunning => Process.GetProcessesByName(App.RobloxPlayerAppName).Length != 0;
 
         public static bool IsRobloxRunning
             => Process.GetProcessesByName(App.RobloxPlayerAppName).Length != 0 || Process.GetProcessesByName(App.RobloxStudioAppName).Length != 0;
+
+        public static void ClosePlayer()
+        {
+            foreach (var process in Process.GetProcessesByName(App.RobloxPlayerAppName))
+            {
+                using (process)
+                {
+                    Try("ClosePlayer", () =>
+                    {
+                        process.Kill();
+                        process.WaitForExit(5000);
+                    });
+                }
+            }
+        }
 
         public static void Apply(string executablePath)
         {

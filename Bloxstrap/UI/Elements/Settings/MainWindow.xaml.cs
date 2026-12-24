@@ -130,7 +130,7 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void WpfUiWindow_Closed(object sender, EventArgs e)
         {
-            if (App.LaunchSettings.TestModeFlag.Active)
+            if (App.LaunchSettings.TestModeFlag.Active || DataContext is MainWindowViewModel { LaunchAfterClosing: true })
                 LaunchHandler.LaunchRoblox(LaunchMode.Player);
             else
                 App.SoftTerminate();

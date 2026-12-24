@@ -5843,6 +5843,24 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string for Menu.SaveAndLaunch.
+        /// </summary>
+        public static string Menu_SaveAndLaunch {
+            get {
+                return ResourceManager.GetString("Menu.SaveAndLaunch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.SaveAndLaunch.Running.
+        /// </summary>
+        public static string Menu_SaveAndLaunch_Running {
+            get {
+                return ResourceManager.GetString("Menu.SaveAndLaunch.Running", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string for Menu.Appearance.Accent.Custom.
         /// </summary>
         public static string Menu_Appearance_Accent_Custom {

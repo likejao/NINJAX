@@ -732,6 +732,14 @@ Selecionar 'Não' vai ignorar este aviso e prosseguir com a instalação.</value
   <data name="Menu.Save" xml:space="preserve">
     <value>Salvar</value>
   </data>
+  <data name="Menu.SaveAndLaunch" xml:space="preserve">
+    <value>Salvar e abrir o Roblox</value>
+  </data>
+  <data name="Menu.SaveAndLaunch.Running" xml:space="preserve">
+    <value>Tudo foi salvo, mas o Roblox já está aberto e só recebe as mudanças quando abre de novo.
+
+Fechar e abrir de novo? Se você estiver em um jogo, vai sair dele.</value>
+  </data>
   <data name="Menu.SettingsSaved.Message" xml:space="preserve">
     <value>As alterações entrarão em vigor na próxima vez que você abrir o Roblox.</value>
   </data>
