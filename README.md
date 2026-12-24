@@ -1,4 +1,4 @@
-# NINJAX 1.5.8
+# NINJAX 1.5.9
 
 Inicializador alternativo do Roblox para Windows 10/11. Até a 1.2.0 ele se chamava Bloxstrash. É um derivado do [Bloxstrap / Corestrap](https://github.com/bloxstraplabs/bloxstrap) v2.12.0, de pizzaboxer e colaboradores, usado sob a licença MIT. Não tem ligação com o projeto original nem com a Roblox.
 
@@ -13,6 +13,11 @@ Abra o `NINJAX.exe` e siga o instalador. Não precisa instalar mais nada.
 Se houver um Bloxstrap, Corestrap, Fishstrap, Froststrap ou Voidstrap, ele oferece trazer as coisas de lá.
 
 O executável não tem assinatura digital, então o Windows pode mostrar o aviso do SmartScreen.
+
+## Novo na 1.5.9
+
+- Se outro programa fechar e abrir o Roblox por conta própria, o NINJAX percebe e religa o teclado, a mira, o histórico e o resto. Ele fica de olho por 3 minutos depois que o jogo fecha.
+- A atualização automática procura pelo número do repositório, e não mais pelo nome, que muda se a conta do GitHub mudar de nome.
 
 ## Novo na 1.5.8
 
@@ -168,7 +173,7 @@ Se o Roblox estiver aberto como administrador e o NINJAX não, o Windows não de
 
 Aumente a versão nos dois lugares de `Bloxstrap/Bloxstrap.csproj`, escreva a parte "Novo na" neste arquivo com o mesmo número e envie para a `main`. O GitHub testa, compila e lança, e quem usa o NINJAX recebe na próxima vez que abrir o Roblox.
 
-O repositório precisa ser público. O endereço dele fica em `ProjectRepository`, em `Bloxstrap/App.xaml.cs`.
+O repositório precisa ser público. O número dele fica em `ProjectRepositoryId`, em `Bloxstrap/App.xaml.cs`.
 
 ## Compilar
 

@@ -642,6 +642,17 @@ await TestSync("abertura: só o registro do que foi aberto", () =>
     Equal(false, RobloxStartup.IsLog("0.751.0.7511598_20261223T210500Z_Studio_09755_last.log", false)); Equal(true, RobloxStartup.IsLog("0.751.0.7511598_20261223T210500Z_Studio_09755_last.log", true));
     Equal(true, RobloxStartup.IsLog("formato_novo.log", false));
 });
+await TestSync("reabertura: acha o registro do Roblox que acabou de abrir", () =>
+{
+    var start = new DateTime(2026, 12, 24, 6, 4, 38, DateTimeKind.Utc);
+    var files = new[]
+    {
+        ("0.751_20261224T060326Z_Player_3BBFF_last.log", start.AddSeconds(-72)), ("0.751_20261224T060440Z_Player_7BFBA_CrashHandler_last.log", start.AddSeconds(2)),
+        ("0.751_20261224T060439Z_Player_8AF67_last.log", start.AddSeconds(1)), ("0.751_20261224T060441Z_Studio_1_last.log", start.AddSeconds(3))
+    };
+    Equal("0.751_20261224T060439Z_Player_8AF67_last.log", RobloxStartup.FindLog(files, start));
+    Equal(null, RobloxStartup.FindLog(files.Take(2), start)); Equal(null, RobloxStartup.FindLog(Array.Empty<(string, DateTime)>(), start));
+});
 await TestSync("limite de FPS: volta para o arquivo se outro programa tirou", () =>
 {
     const string field = "\t\t\t<int name=\"FramerateCap\">-1</int>\r\n"; True(GameXml.Contains(field), "modelo");

@@ -297,6 +297,10 @@ namespace Bloxstrap
                     if (t.Exception is not null)
                         App.FinalizeExceptionHandling(t.Exception);
                 }
+                else if (watcher.IsActive && !App.LaunchSettings.TestModeFlag.Active)
+                {
+                    RobloxReopening.Follow();
+                }
 
                 App.Terminate();
             });

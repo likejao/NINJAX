@@ -36,6 +36,9 @@ namespace Bloxstrap
 
         public readonly DiscordRichPresence? RichPresence;
 
+        /// <summary>False when another one is already looking after Roblox</summary>
+        public bool IsActive => _lock.IsAcquired && _watcherData is not null;
+
         public Watcher()
         {
             const string LOG_IDENT = "Watcher";

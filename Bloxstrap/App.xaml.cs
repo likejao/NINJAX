@@ -24,7 +24,13 @@ namespace Bloxstrap
         /// Repositório "dono/nome" do GitHub usado para atualizações automáticas.
         /// Precisa ser público. Vazio desliga a atualização: o NINJAX nunca deve se atualizar para as versões do Corestrap.
         /// </summary>
-        public static readonly string ProjectRepository = "ifrozwn/NINJAX";
+        public static readonly string ProjectRepository = "likejao/NINJAX";
+
+        /// <summary>
+        /// O endereço por nome muda junto com o nome da conta, e o antigo pode ser pego por outra pessoa, que passaria a
+        /// mandar as atualizações. Este número é sempre do mesmo repositório.
+        /// </summary>
+        private const long ProjectRepositoryId = 1509593616;
 
         public static bool CanSelfUpdate => ProjectRepository.Length != 0;
 
@@ -144,7 +150,7 @@ namespace Bloxstrap
                 // the user is waiting for the game, so GitHub being slow can't hold it for long
                 using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(8));
 
-                using var response = await HttpClient.GetAsync($"https://api.github.com/repos/{ProjectRepository}/releases/latest", timeout.Token);
+                using var response = await HttpClient.GetAsync($"https://api.github.com/repositories/{ProjectRepositoryId}/releases/latest", timeout.Token);
                 response.EnsureSuccessStatusCode();
 
                 var releaseInfo = JsonSerializer.Deserialize<GithubRelease>(await response.Content.ReadAsStringAsync(timeout.Token));

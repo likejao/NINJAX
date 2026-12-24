@@ -43,6 +43,13 @@ namespace Bloxstrap.Core
             return getLog();
         }
 
+        /// <summary>O registro de um Roblox que não foi aberto por nós</summary>
+        public static string? FindLog(IEnumerable<(string Name, DateTime CreatedUtc)> files, DateTime startedUtc) =>
+            files.Where(x => IsLog(x.Name, false) && x.CreatedUtc >= startedUtc.AddSeconds(-1))
+                .OrderByDescending(x => x.CreatedUtc)
+                .Select(x => x.Name)
+                .FirstOrDefault();
+
         /// <summary>O Studio e o programa que envia os erros gravam na mesma pasta</summary>
         public static bool IsLog(string fileName, bool studio) =>
             !fileName.Contains("CrashHandler") && !fileName.Contains(studio ? "_Player_" : "_Studio_");
