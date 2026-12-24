@@ -13,12 +13,12 @@ namespace Bloxstrap
         private const string LOG_IDENT = "CompanionAppRunner";
 
         /// <returns>The processes that should be closed along with Roblox</returns>
-        public static List<int> OpenAll()
+        public static List<int> OpenAll(CompanionAppMoment moment)
         {
             var closeLater = new List<int>();
             var failed = new List<string>();
 
-            foreach (var app in App.Settings.Prop.CustomIntegrations.Where(x => x.Enabled))
+            foreach (var app in App.Settings.Prop.CustomIntegrations.Where(x => x.Enabled && x.OpenAt == moment).ToList())
             {
                 try
                 {
@@ -31,7 +31,10 @@ namespace Bloxstrap
 
                     int pid = Open(app);
 
-                    App.Logger.WriteLine(LOG_IDENT, $"Opened '{app.Name}' (PID {pid}, autoclose is {app.AutoClose})");
+                    App.Logger.WriteLine(LOG_IDENT, $"Opened '{app.Name}' (PID {pid}, moment is {moment}, autoclose is {app.AutoClose})");
+
+                    if (moment == CompanionAppMoment.BeforeRoblox)
+                        WaitUntilReady(pid);
 
                     if (app.AutoClose && pid != 0)
                         closeLater.Add(pid);
@@ -48,6 +51,20 @@ namespace Bloxstrap
                 Frontend.ShowBalloonTip(App.ProjectName, String.Format(Strings.Menu_Apps_Failed, String.Join(", ", failed)), System.Windows.Forms.ToolTipIcon.Warning);
 
             return closeLater;
+        }
+
+        /// <summary>Being started first isn't the same as being there first, since most programs take a while to show up</summary>
+        private static void WaitUntilReady(int pid)
+        {
+            try
+            {
+                using var process = Process.GetProcessById(pid);
+                process.WaitForInputIdle(5000);
+            }
+            catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or Win32Exception)
+            {
+                // closed already, has no window at all or is running as administrator
+            }
         }
 
         /// <returns>0 if Windows didn't have to start a new process for it</returns>
@@ -127,22 +144,43 @@ namespace Bloxstrap
         // some programs are opened by another one that closes right after, such as the scripts from AutoHotkey 2
         private static readonly TimeSpan LauncherTime = TimeSpan.FromSeconds(20);
 
+        private readonly object _lock = new();
         private readonly Stopwatch _sinceOpened = Stopwatch.StartNew();
-        private readonly DateTime _oldestStart = DateTime.Now.AddSeconds(-30);
-        private readonly IReadOnlyList<int> _opened;
+        private readonly DateTime _oldestStart;
+        private readonly List<int> _opened = new();
 
         // the same number is given to another process once the first one closes, but never with the same start time
         private readonly Dictionary<int, DateTime> _processes = new();
 
-        public CompanionAppCloser(IReadOnlyList<int> opened)
+        /// <param name="since">When the first one was opened</param>
+        public CompanionAppCloser(IReadOnlyList<int> opened, DateTime? since = null)
         {
-            _opened = opened;
+            _oldestStart = (since ?? DateTime.Now).AddSeconds(-30);
+            Add(opened);
+        }
 
-            foreach (int pid in opened)
-                Follow(pid);
+        public void Add(IReadOnlyList<int> opened)
+        {
+            if (opened.Count == 0)
+                return;
+
+            lock (_lock)
+            {
+                _opened.AddRange(opened);
+                _sinceOpened.Restart();
+
+                foreach (int pid in opened)
+                    Follow(pid);
+            }
         }
 
         public void Tick()
+        {
+            lock (_lock)
+                FollowChildren();
+        }
+
+        private void FollowChildren()
         {
             if (_opened.Count == 0 || _sinceOpened.Elapsed > LauncherTime)
                 return;
@@ -158,9 +196,15 @@ namespace Bloxstrap
 
         public void Close()
         {
-            Tick();
+            lock (_lock)
+                CloseAll();
+        }
 
-            foreach (int pid in _processes.Keys.Where(IsRunning))
+        private void CloseAll()
+        {
+            FollowChildren();
+
+            foreach (int pid in _processes.Keys.Where(IsRunning).ToList())
             {
                 var windows = TopLevelWindow.GetAll().Where(x => x.ProcessId == pid && x.CanClose).ToList();
 

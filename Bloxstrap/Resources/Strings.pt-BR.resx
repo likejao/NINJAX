@@ -2096,7 +2096,7 @@ Nenhum dado de uso é enviado para nós.</value>
     <value>Apps</value>
   </data>
   <data name="Menu.Apps.Description" xml:space="preserve">
-    <value>Abrem sozinhos toda vez que o Roblox abre. Pode ser um programa, um script .ahk ou qualquer outro arquivo.</value>
+    <value>Abrem sozinhos com o Roblox, na hora que você escolher para cada um. Pode ser um programa, um script .ahk ou qualquer outro arquivo.</value>
   </data>
   <data name="Menu.Apps.Running" xml:space="preserve">
     <value>O que já estiver aberto não abre de novo.</value>
@@ -2132,6 +2132,21 @@ Nenhum dado de uso é enviado para nós.</value>
   </data>
   <data name="Menu.Apps.Failed" xml:space="preserve">
     <value>Não abriu junto: {0}</value>
+  </data>
+  <data name="Menu.Apps.OpenAt" xml:space="preserve">
+    <value>Quando abrir</value>
+  </data>
+  <data name="Menu.Apps.OpenAt.Before" xml:space="preserve">
+    <value>Antes do Roblox</value>
+  </data>
+  <data name="Menu.Apps.OpenAt.After" xml:space="preserve">
+    <value>Depois do Roblox</value>
+  </data>
+  <data name="Menu.Apps.OpenAt.Window" xml:space="preserve">
+    <value>Ao entrar no Roblox</value>
+  </data>
+  <data name="Menu.Apps.OpenAt.Game" xml:space="preserve">
+    <value>Ao entrar em um jogo</value>
   </data>
   <data name="Common.RobloxPlayer" xml:space="preserve">
     <value>Roblox Player</value>

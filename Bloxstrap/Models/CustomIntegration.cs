@@ -7,5 +7,6 @@
         public string Location { get; set; } = "";
         public string LaunchArgs { get; set; } = "";
         public bool AutoClose { get; set; } = true;
+        public Core.CompanionAppMoment OpenAt { get; set; }
     }
 }

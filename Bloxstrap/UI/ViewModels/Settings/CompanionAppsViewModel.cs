@@ -85,6 +85,24 @@ namespace Bloxstrap.UI.ViewModels.Settings
             }
         }
 
+        public static IReadOnlyList<KeyValuePair<CompanionAppMoment, string>> Moments { get; } = new KeyValuePair<CompanionAppMoment, string>[]
+        {
+            new(CompanionAppMoment.BeforeRoblox, Strings.Menu_Apps_OpenAt_Before),
+            new(CompanionAppMoment.AfterRoblox, Strings.Menu_Apps_OpenAt_After),
+            new(CompanionAppMoment.RobloxWindow, Strings.Menu_Apps_OpenAt_Window),
+            new(CompanionAppMoment.Game, Strings.Menu_Apps_OpenAt_Game)
+        };
+
+        public CompanionAppMoment OpenAt
+        {
+            get => Model.OpenAt;
+            set
+            {
+                Model.OpenAt = value;
+                _list.OnChanged();
+            }
+        }
+
         // some of the ones that come from other programs are only the name of something that Windows knows where to find
         public bool IsMissing => Path.IsPathFullyQualified(Location) && !File.Exists(Location) && !Directory.Exists(Location);
 

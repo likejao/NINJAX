@@ -95,6 +95,7 @@ namespace Bloxstrap.Models.Persistable
         /// </summary>
         [JsonIgnore]
         public bool NeedsWatcher => HighPerformancePowerPlan || DisableMouseAcceleration || KeepScreenOn || LowerBackgroundPriority || DisableStickyKeysShortcut || Keyboard.Enabled
-            || HasScreenEffects || GameResolution.Length != 0 || GameWindowTitle.Length != 0 || TrimMemoryOutOfFocus || CloseCrashHandler;
+            || HasScreenEffects || GameResolution.Length != 0 || GameWindowTitle.Length != 0 || TrimMemoryOutOfFocus || CloseCrashHandler
+            || CustomIntegrations.Any(x => x.Enabled && Core.CompanionSchedule.NeedsWatcher(x.OpenAt));
     }
 }

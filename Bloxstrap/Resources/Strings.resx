@@ -1483,7 +1483,7 @@ Defaulting to {1}.</value>
     <value>Apps</value>
   </data>
   <data name="Menu.Apps.Description" xml:space="preserve">
-    <value>These open by themselves every time Roblox does. It can be a program, a script or any other file.</value>
+    <value>They open by themselves along with Roblox, at the moment you choose for each one. It can be a program, an .ahk script or any other file.</value>
   </data>
   <data name="Menu.Apps.Running" xml:space="preserve">
     <value>Whatever is already open doesn't get opened again.</value>
@@ -1519,6 +1519,21 @@ Defaulting to {1}.</value>
   </data>
   <data name="Menu.Apps.Failed" xml:space="preserve">
     <value>These didn't open: {0}</value>
+  </data>
+  <data name="Menu.Apps.OpenAt" xml:space="preserve">
+    <value>When to open</value>
+  </data>
+  <data name="Menu.Apps.OpenAt.Before" xml:space="preserve">
+    <value>Before Roblox</value>
+  </data>
+  <data name="Menu.Apps.OpenAt.After" xml:space="preserve">
+    <value>After Roblox</value>
+  </data>
+  <data name="Menu.Apps.OpenAt.Window" xml:space="preserve">
+    <value>When entering Roblox</value>
+  </data>
+  <data name="Menu.Apps.OpenAt.Game" xml:space="preserve">
+    <value>When joining a game</value>
   </data>
   <data name="LaunchMenu.News.WhatsNew" xml:space="preserve">
     <value>What's New</value>

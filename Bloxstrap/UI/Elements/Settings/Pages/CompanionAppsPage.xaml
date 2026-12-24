@@ -64,6 +64,7 @@
                                     </TextBlock>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ComboBox Width="200" Margin="0,0,12,0" Padding="10,5,10,5" ItemsSource="{Binding Moments, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding OpenAt, Mode=TwoWay}" ToolTip="{x:Static resources:Strings.Menu_Apps_OpenAt}" AutomationProperties.Name="{x:Static resources:Strings.Menu_Apps_OpenAt}" />
                                     <ToggleButton Padding="9,7" IsChecked="{Binding IsEditing, Mode=TwoWay}" ToolTip="{x:Static resources:Strings.Menu_Apps_Edit}" AutomationProperties.Name="{x:Static resources:Strings.Menu_Apps_Edit}">
                                         <ui:SymbolIcon Symbol="Edit16" />
                                     </ToggleButton>

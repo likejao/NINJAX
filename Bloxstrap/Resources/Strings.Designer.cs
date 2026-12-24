@@ -5888,6 +5888,51 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string for Menu.Apps.OpenAt.
+        /// </summary>
+        public static string Menu_Apps_OpenAt {
+            get {
+                return ResourceManager.GetString("Menu.Apps.OpenAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Apps.OpenAt.Before.
+        /// </summary>
+        public static string Menu_Apps_OpenAt_Before {
+            get {
+                return ResourceManager.GetString("Menu.Apps.OpenAt.Before", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Apps.OpenAt.After.
+        /// </summary>
+        public static string Menu_Apps_OpenAt_After {
+            get {
+                return ResourceManager.GetString("Menu.Apps.OpenAt.After", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Apps.OpenAt.Window.
+        /// </summary>
+        public static string Menu_Apps_OpenAt_Window {
+            get {
+                return ResourceManager.GetString("Menu.Apps.OpenAt.Window", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Apps.OpenAt.Game.
+        /// </summary>
+        public static string Menu_Apps_OpenAt_Game {
+            get {
+                return ResourceManager.GetString("Menu.Apps.OpenAt.Game", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string for Menu.Appearance.Accent.Custom.
         /// </summary>
         public static string Menu_Appearance_Accent_Custom {

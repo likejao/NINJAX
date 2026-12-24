@@ -674,6 +674,9 @@ namespace Bloxstrap
                 logFileName = e.FullPath;
             };
 
+            DateTime appsSince = DateTime.Now;
+            var autoclosePids = _launchMode == LaunchMode.Player ? CompanionAppRunner.OpenAll(Core.CompanionAppMoment.BeforeRoblox) : new();
+
             // v2.2.0 - byfron will trip if we keep a process handle open for over a minute, so we're doing this now
             try
             {
@@ -689,10 +692,13 @@ namespace Bloxstrap
             catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
             {
                 // 1223 = ERROR_CANCELLED, gets thrown if a UAC prompt is cancelled
+                new CompanionAppCloser(autoclosePids, appsSince).Close();
                 return;
             }
             catch (Exception)
             {
+                new CompanionAppCloser(autoclosePids, appsSince).Close();
+
                 // attempt a reinstall on next launch
                 File.Delete(AppData.ExecutablePath);
                 throw;
@@ -709,6 +715,7 @@ namespace Bloxstrap
             if (log is null)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Unable to identify log file");
+                new CompanionAppCloser(autoclosePids, appsSince).Close();
                 Frontend.ShowPlayerErrorDialog();
                 return;
             }
@@ -722,7 +729,7 @@ namespace Bloxstrap
             if (IsStudioLaunch)
                 return;
 
-            var autoclosePids = CompanionAppRunner.OpenAll();
+            autoclosePids.AddRange(CompanionAppRunner.OpenAll(Core.CompanionAppMoment.AfterRoblox));
 
             if (App.Settings.Prop.EnableActivityTracking || App.Settings.Prop.NeedsWatcher || App.LaunchSettings.TestModeFlag.Active || autoclosePids.Any())
             {
@@ -733,6 +740,7 @@ namespace Bloxstrap
                     ProcessId = _appPid, 
                     LogFile = log, 
                     AutoclosePids = autoclosePids,
+                    AutocloseSince = appsSince,
                     PrivateServer = privateServer?.GetLink().Key
                 };
 

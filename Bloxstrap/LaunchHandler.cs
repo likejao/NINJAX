@@ -299,7 +299,7 @@ namespace Bloxstrap
                 }
                 else if (watcher.IsActive && !App.LaunchSettings.TestModeFlag.Active)
                 {
-                    RobloxReopening.Follow();
+                    RobloxReopening.Follow(watcher.PendingApps);
                 }
 
                 App.Terminate();

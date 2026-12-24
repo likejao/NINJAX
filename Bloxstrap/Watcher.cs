@@ -27,6 +27,10 @@ namespace Bloxstrap
         private string? _gameName;
 
         private readonly CompanionAppCloser _companionApps;
+        private readonly Core.CompanionSchedule _companionSchedule = new();
+
+        // only for knowing when to open an app, for whoever turned activity tracking off
+        private ActivityWatcher? _gameDetector;
 
         // the link that Roblox was opened with only has to do with the first game
         private static readonly TimeSpan LinkTime = TimeSpan.FromMinutes(3);
@@ -38,6 +42,9 @@ namespace Bloxstrap
 
         /// <summary>False when another one is already looking after Roblox</summary>
         public bool IsActive => _lock.IsAcquired && _watcherData is not null;
+
+        /// <summary>What was still waiting for its moment to open</summary>
+        public IReadOnlyList<Core.CompanionAppMoment> PendingApps => _companionSchedule.Pending;
 
         public Watcher()
         {
@@ -76,7 +83,10 @@ namespace Bloxstrap
                 throw new Exception("Watcher data is invalid");
 
             if (_watcherData.AutoclosePids is not null)
-                _companionApps = new(_watcherData.AutoclosePids);
+                _companionApps = new(_watcherData.AutoclosePids, _watcherData.AutocloseSince);
+
+            if (_watcherData.PendingApps is not null)
+                _companionSchedule = new(_watcherData.PendingApps);
 
             if (App.Settings.Prop.EnableActivityTracking)
             {
@@ -172,6 +182,27 @@ namespace Bloxstrap
                 // it may be getting saved right now, the next try is one second away
                 App.Logger.WriteException(LOG_IDENT, ex);
             }
+        }
+
+        private void OpenCompanionApps()
+        {
+            if (_companionSchedule.Pending.Count == 0)
+                return;
+
+            bool waitsForGame = App.Settings.Prop.CustomIntegrations.Any(x => x.Enabled && x.OpenAt == Core.CompanionAppMoment.Game);
+
+            if (waitsForGame && ActivityWatcher is null && _gameDetector is null)
+            {
+                _gameDetector = new(_watcherData!.LogFile);
+                _gameDetector.Start();
+            }
+
+            bool inGame = (ActivityWatcher ?? _gameDetector)?.InGame == true;
+            bool windowShown = _companionSchedule.Pending.Contains(Core.CompanionAppMoment.RobloxWindow)
+                && TopLevelWindow.GetAll().Any(x => x.ProcessId == _watcherData!.ProcessId && x.IsVisible && x.CanClose);
+
+            foreach (var moment in _companionSchedule.Take(windowShown, inGame))
+                _companionApps.Add(CompanionAppRunner.OpenAll(moment));
         }
 
         private void UpdateKeyboard(Core.KeyboardConfig config)
@@ -305,6 +336,7 @@ namespace Bloxstrap
                 {
                     FollowSettings();
                     sessionTweaks.Tick();
+                    OpenCompanionApps();
                     _companionApps.Tick();
 
                     // most of the memory is only needed to open, and the game can use it better

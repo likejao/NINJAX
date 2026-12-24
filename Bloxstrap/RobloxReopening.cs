@@ -14,7 +14,8 @@ namespace Bloxstrap
         private static readonly TimeSpan Time = TimeSpan.FromMinutes(3);
         private static readonly TimeSpan Step = TimeSpan.FromMilliseconds(250);
 
-        public static void Follow()
+        /// <param name="pendingApps">The ones that opened already aren't opened again, or one that reopens Roblox itself would never stop</param>
+        public static void Follow(IReadOnlyList<CompanionAppMoment> pendingApps)
         {
             try
             {
@@ -40,7 +41,7 @@ namespace Bloxstrap
                         Thread.Sleep);
 
                     if (log is not null)
-                        Attach(processId, log);
+                        Attach(processId, log, pendingApps);
 
                     // if it closed right away, there may be another try
                     if (log is not null || CountOwn() > others)
@@ -97,7 +98,7 @@ namespace Bloxstrap
             return name is null ? null : Path.Combine(directory.FullName, name);
         }
 
-        private static void Attach(int processId, string log)
+        private static void Attach(int processId, string log, IReadOnlyList<CompanionAppMoment> pendingApps)
         {
             using (var process = Process.GetProcessById(processId))
             {
@@ -105,7 +106,7 @@ namespace Bloxstrap
                 PerformanceTweaks.ApplyAffinity(process);
             }
 
-            string data = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new WatcherData { ProcessId = processId, LogFile = log })));
+            string data = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new WatcherData { ProcessId = processId, LogFile = log, PendingApps = pendingApps.ToList() })));
 
             // the new one waits for this one to close
             Process.Start(Paths.Process, $"-watcher \"{data}\"")?.Dispose();

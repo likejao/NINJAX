@@ -1,4 +1,4 @@
-# NINJAX 1.5.9
+# NINJAX 1.6.0
 
 Inicializador alternativo do Roblox para Windows 10/11. Até a 1.2.0 ele se chamava Bloxstrash. É um derivado do [Bloxstrap / Corestrap](https://github.com/bloxstraplabs/bloxstrap) v2.12.0, de pizzaboxer e colaboradores, usado sob a licença MIT. Não tem ligação com o projeto original nem com a Roblox.
 
@@ -13,6 +13,13 @@ Abra o `NINJAX.exe` e siga o instalador. Não precisa instalar mais nada.
 Se houver um Bloxstrap, Corestrap, Fishstrap, Froststrap ou Voidstrap, ele oferece trazer as coisas de lá.
 
 O executável não tem assinatura digital, então o Windows pode mostrar o aviso do SmartScreen.
+
+## Novo na 1.6.0
+
+- Apps: dá para escolher quando cada um abre: antes do Roblox, depois do Roblox, ao entrar no Roblox (quando a janela dele aparece) ou ao entrar em um jogo.
+  - Os apps que você já tinha continuam abrindo depois do Roblox.
+  - Cada app abre uma vez por abertura do Roblox. Trocar de servidor não abre de novo o que você fechou.
+  - As duas últimas opções deixam o NINJAX aberto durante o jogo, mesmo com o modo turbo ligado.
 
 ## Novo na 1.5.9
 

@@ -1,5 +1,42 @@
 namespace Bloxstrap.Core
 {
+    /// <summary>A hora em que um app abre. O zero é o que sempre foi, antes de dar para escolher.</summary>
+    public enum CompanionAppMoment
+    {
+        AfterRoblox,
+        BeforeRoblox,
+        RobloxWindow,
+        Game
+    }
+
+    /// <summary>
+    /// As horas que só dá para saber acompanhando o jogo. Cada uma vale uma vez por abertura do Roblox, senão um app que
+    /// a pessoa fechou voltaria a cada troca de servidor.
+    /// </summary>
+    public class CompanionSchedule
+    {
+        private readonly List<CompanionAppMoment> _pending;
+
+        /// <param name="pending">O que faltava quando o Roblox foi reaberto por outro programa</param>
+        public CompanionSchedule(IEnumerable<CompanionAppMoment>? pending = null)
+        {
+            _pending = (pending ?? new[] { CompanionAppMoment.RobloxWindow, CompanionAppMoment.Game }).ToList();
+        }
+
+        public IReadOnlyList<CompanionAppMoment> Pending => _pending;
+
+        /// <summary>O NINJAX precisa continuar aberto para saber que esta hora chegou</summary>
+        public static bool NeedsWatcher(CompanionAppMoment moment) => moment is CompanionAppMoment.RobloxWindow or CompanionAppMoment.Game;
+
+        /// <returns>As horas que acabaram de chegar</returns>
+        public IReadOnlyList<CompanionAppMoment> Take(bool windowShown, bool inGame)
+        {
+            var due = _pending.Where(x => inGame || (windowShown && x == CompanionAppMoment.RobloxWindow)).ToList();
+            _pending.RemoveAll(due.Contains);
+            return due;
+        }
+    }
+
     /// <summary>
     /// Programas que a pessoa escolheu para abrir junto com o Roblox.
     /// </summary>

@@ -722,6 +722,27 @@ await TestSync("fecha também o que o app abriu, mas nunca o que não é dele", 
     var processes = new (int Id, int Parent)[] { (1, 1), (10, 1), (11, 10), (12, 11), (20, 1), (0, 0) };
     Equal("10 11 12", String.Join(' ', CompanionApps.WithChildren(new[] { 10 }, processes).Order())); Equal("20 99", String.Join(' ', CompanionApps.WithChildren(new[] { 20, 99 }, processes).Order())); Equal("", String.Join(' ', CompanionApps.WithChildren(Array.Empty<int>(), processes)));
 });
+await TestSync("cada app abre na hora escolhida, uma vez só", () =>
+{
+    string Due(CompanionSchedule x, bool window, bool game) => String.Join(' ', x.Take(window, game));
+    var all = new CompanionSchedule();
+    Equal("", Due(all, false, false)); Equal("RobloxWindow", Due(all, true, false)); Equal("", Due(all, true, false));
+    Equal("Game", Due(all, true, true)); Equal("", Due(all, true, false)); Equal("", Due(all, true, true)); Equal(0, all.Pending.Count);
+    // direto em um jogo, sem ter visto a janela antes
+    Equal("RobloxWindow Game", Due(new CompanionSchedule(), true, true));
+    // entrou no jogo com a janela escondida: quem está no jogo já entrou no Roblox
+    Equal("RobloxWindow Game", Due(new CompanionSchedule(), false, true));
+    // o Roblox foi reaberto por outro programa: só o que ainda não tinha aberto
+    var again = new CompanionSchedule(new[] { CompanionAppMoment.Game });
+    Equal("", Due(again, true, false)); Equal("Game", Due(again, true, true));
+    Equal("", Due(new CompanionSchedule(Array.Empty<CompanionAppMoment>()), true, true));
+});
+await TestSync("configuração antiga continua abrindo depois do Roblox", () =>
+{
+    Equal(CompanionAppMoment.AfterRoblox, default(CompanionAppMoment));
+    True(!CompanionSchedule.NeedsWatcher(CompanionAppMoment.AfterRoblox), "depois"); True(!CompanionSchedule.NeedsWatcher(CompanionAppMoment.BeforeRoblox), "antes");
+    True(CompanionSchedule.NeedsWatcher(CompanionAppMoment.RobloxWindow), "janela"); True(CompanionSchedule.NeedsWatcher(CompanionAppMoment.Game), "jogo");
+});
 await TestSync("nome de arquivo do atalho do jogo", () =>
 {
     Equal("Blox Fruits - 2x XP", GameShortcut.GetFileName("Blox Fruits: 2x XP?", 1)); Equal("Roblox 77", GameShortcut.GetFileName("???", 77)); Equal("Roblox 77", GameShortcut.GetFileName(null, 77));
