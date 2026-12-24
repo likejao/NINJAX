@@ -5861,6 +5861,24 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string for Menu.Keyboard.Target.Choose.
+        /// </summary>
+        public static string Menu_Keyboard_Target_Choose {
+            get {
+                return ResourceManager.GetString("Menu.Keyboard.Target.Choose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Keyboard.Target.Missing.
+        /// </summary>
+        public static string Menu_Keyboard_Target_Missing {
+            get {
+                return ResourceManager.GetString("Menu.Keyboard.Target.Missing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string for Menu.Appearance.Accent.Custom.
         /// </summary>
         public static string Menu_Appearance_Accent_Custom {

@@ -2328,6 +2328,12 @@ Nenhum dado de uso é enviado para nós.</value>
   <data name="Menu.Keyboard.Target" xml:space="preserve">
     <value>Vira</value>
   </data>
+  <data name="Menu.Keyboard.Target.Choose" xml:space="preserve">
+    <value>Escolher tecla</value>
+  </data>
+  <data name="Menu.Keyboard.Target.Missing" xml:space="preserve">
+    <value>Escolha em qual tecla ela vira. Sem isso, não faz nada.</value>
+  </data>
   <data name="Menu.Keyboard.Action.BoostTap" xml:space="preserve">
     <value>Boost Tap</value>
   </data>
@@ -2344,7 +2350,7 @@ Nenhum dado de uso é enviado para nós.</value>
     <value>Teste aqui</value>
   </data>
   <data name="Menu.Keyboard.Test.Description" xml:space="preserve">
-    <value>Clique na caixa e use suas teclas. Funciona igual no jogo, mesmo antes de salvar.</value>
+    <value>Clique na caixa e use suas teclas. Aqui já funciona, mas no jogo só depois de salvar.</value>
   </data>
   <data name="Menu.Keyboard.Test.Result" xml:space="preserve">
     <value>Toques recebidos: {0}   Apertadas agora: {1}</value>

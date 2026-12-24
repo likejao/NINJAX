@@ -2303,6 +2303,12 @@ No usage data is sent to us.</value>
   <data name="Menu.Keyboard.Target" xml:space="preserve">
     <value>Becomes</value>
   </data>
+  <data name="Menu.Keyboard.Target.Choose" xml:space="preserve">
+    <value>Choose a key</value>
+  </data>
+  <data name="Menu.Keyboard.Target.Missing" xml:space="preserve">
+    <value>Choose which key it becomes. Until then, it does nothing.</value>
+  </data>
   <data name="Menu.Keyboard.Action.BoostTap" xml:space="preserve">
     <value>Boost Tap</value>
   </data>
@@ -2319,7 +2325,7 @@ No usage data is sent to us.</value>
     <value>Test here</value>
   </data>
   <data name="Menu.Keyboard.Test.Description" xml:space="preserve">
-    <value>Click the box and use your keys. It works like it does in the game, even before saving.</value>
+    <value>Click the box and use your keys. It already works here, but in the game only after saving.</value>
   </data>
   <data name="Menu.Keyboard.Test.Result" xml:space="preserve">
     <value>Taps received: {0}   Held now: {1}</value>

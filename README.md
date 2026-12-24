@@ -1,4 +1,4 @@
-# NINJAX 1.5.6
+# NINJAX 1.5.7
 
 Inicializador alternativo do Roblox para Windows 10/11. Até a 1.2.0 ele se chamava Bloxstrash. É um derivado do [Bloxstrap / Corestrap](https://github.com/bloxstraplabs/bloxstrap) v2.12.0, de pizzaboxer e colaboradores, usado sob a licença MIT. Não tem ligação com o projeto original nem com a Roblox.
 
@@ -13,6 +13,12 @@ Abra o `NINJAX.exe` e siga o instalador. Não precisa instalar mais nada.
 Se houver um Bloxstrap, Corestrap, Fishstrap, Froststrap ou Voidstrap, ele oferece trazer as coisas de lá.
 
 O executável não tem assinatura digital, então o Windows pode mostrar o aviso do SmartScreen.
+
+## Novo na 1.5.7
+
+- Rolar a página com a roda do mouse não troca mais a opção que você acabou de escolher em uma lista. Era assim que "Virar outra tecla" voltava para "Boost Tap" sem avisar.
+- Teclado: "Virar outra tecla" já pede a tecla na hora, e avisa enquanto não tiver uma.
+- Configurações: fechar sem salvar agora avisa sobre qualquer mudança, não só algumas.
 
 ## Novo na 1.5.6
 

@@ -189,6 +189,8 @@ namespace Bloxstrap
 
             base.OnStartup(e);
 
+            UI.Utility.ComboBoxWheel.Fix();
+
             Logger.WriteLine(LOG_IDENT, $"Starting {ProjectName} v{Version}");
 
             string userAgent = $"{ProjectName}/{Version}";

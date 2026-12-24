@@ -39,7 +39,9 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public string KeyName => _capturingKey ? Strings.Menu_Keyboard_Capture : KeyNames.Get(Macro.Key);
 
-        public string TargetName => _capturingTarget ? Strings.Menu_Keyboard_Capture : KeyNames.Get(Macro.TargetKey);
+        public string TargetName => _capturingTarget ? Strings.Menu_Keyboard_Capture : Macro.TargetKey == 0 ? Strings.Menu_Keyboard_Target_Choose : KeyNames.Get(Macro.TargetKey);
+
+        public Visibility TargetMissingVisibility => Action == KeyMacroAction.Remap && Macro.TargetKey == 0 ? Visibility.Visible : Visibility.Collapsed;
 
         public KeyMacroAction Action
         {
@@ -51,8 +53,12 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 if (value == KeyMacroAction.RapidFire)
                     Macro.IntervalMs = Math.Max(Macro.IntervalMs, KeyMacro.MinRapidFireInterval);
 
-                foreach (string name in new[] { nameof(Action), nameof(MinInterval), nameof(Interval), nameof(IntervalText), nameof(CountVisibility), nameof(IntervalVisibility), nameof(TargetVisibility) })
+                foreach (string name in new[] { nameof(Action), nameof(MinInterval), nameof(Interval), nameof(IntervalText), nameof(CountVisibility), nameof(IntervalVisibility), nameof(TargetVisibility), nameof(TargetMissingVisibility) })
                     OnPropertyChanged(name);
+
+                // it does nothing without one, so there is no reason to wait for a click
+                if (value == KeyMacroAction.Remap && Macro.TargetKey == 0)
+                    CaptureTarget();
             }
         }
 
@@ -104,9 +110,16 @@ namespace Bloxstrap.UI.ViewModels.Settings
                     Macro.Key = key;
             }));
 
-        public ICommand CaptureTargetCommand => new RelayCommand(() => _parent.Capture(
-            capturing => { _capturingTarget = capturing; OnPropertyChanged(nameof(TargetName)); },
-            key => Macro.TargetKey = key));
+        public ICommand CaptureTargetCommand => new RelayCommand(CaptureTarget);
+
+        private void CaptureTarget() => _parent.Capture(
+            capturing =>
+            {
+                _capturingTarget = capturing;
+                OnPropertyChanged(nameof(TargetName));
+                OnPropertyChanged(nameof(TargetMissingVisibility));
+            },
+            key => Macro.TargetKey = key);
     }
 
     public class KeyboardViewModel : NotifyPropertyChangedViewModel

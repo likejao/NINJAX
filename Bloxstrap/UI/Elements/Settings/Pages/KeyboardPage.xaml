@@ -74,6 +74,7 @@
                                     <TextBlock Text="{x:Static resources:Strings.Menu_Keyboard_Target}" VerticalAlignment="Center" />
                                     <ui:Button Margin="8,0,0,0" MinWidth="90" Content="{Binding TargetName, Mode=OneWay}" Command="{Binding CaptureTargetCommand, Mode=OneTime}" />
                                 </StackPanel>
+                                <TextBlock Margin="0,8,0,0" FontSize="12" TextWrapping="Wrap" Text="{x:Static resources:Strings.Menu_Keyboard_Target_Missing}" Foreground="{DynamicResource SystemFillColorCautionBrush}" Visibility="{Binding TargetMissingVisibility, Mode=OneWay}" />
                             </StackPanel>
                         </ui:Card>
                     </DataTemplate>

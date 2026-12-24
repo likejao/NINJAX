@@ -109,9 +109,31 @@ namespace Bloxstrap.UI.Elements.Settings
 
         #endregion INavigationWindow methods
 
+        /// <summary>
+        /// The options change in memory right away, so what is in the file is what counts as saved
+        /// </summary>
+        private static bool HaveSettingsChanged()
+        {
+            try
+            {
+                var saved = JsonSerializer.Deserialize<Models.Persistable.Settings>(File.ReadAllText(App.Settings.FileLocation));
+
+                // the list of themes picks the first one by itself
+                if (saved is not null)
+                    saved.SelectedCustomTheme ??= App.Settings.Prop.SelectedCustomTheme;
+
+                return JsonSerializer.Serialize(saved) != JsonSerializer.Serialize(App.Settings.Prop);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+            {
+                App.Logger.WriteException("MainWindow::HaveSettingsChanged", ex);
+                return false;
+            }
+        }
+
         private void WpfUiWindow_Closing(object sender, CancelEventArgs e)
         {
-            if (App.FastFlags.Changed || App.PendingSettingTasks.Any())
+            if (App.FastFlags.Changed || App.PendingSettingTasks.Any() || HaveSettingsChanged())
             {
                 var result = Frontend.ShowMessageBox(Strings.Menu_UnsavedChanges, MessageBoxImage.Warning, MessageBoxButton.YesNo);
 
