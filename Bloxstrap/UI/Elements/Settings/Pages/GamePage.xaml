@@ -1,0 +1,134 @@
+<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.GamePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+      xmlns:overlay="clr-namespace:Bloxstrap.UI.Elements.Overlay"
+      xmlns:resources="clr-namespace:Bloxstrap.Resources"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="GamePage"
+      Scrollable="True">
+
+    <StackPanel Margin="0,0,14,14">
+        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Game_Description}" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Game_NotFound}" TextWrapping="Wrap" Foreground="{DynamicResource SystemFillColorCautionBrush}" Visibility="{Binding NotFoundVisibility, Mode=OneTime}" />
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Game_Controls_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+        <controls:OptionControl IsEnabled="{Binding Sensitivity.IsAvailable, Mode=OneTime}"
+            Header="{x:Static resources:Strings.Menu_Game_Sensitivity_Title}"
+            Description="{x:Static resources:Strings.Menu_Game_Sensitivity_Description}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Width="56" Margin="0,0,10,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding Sensitivity.NumberText, Mode=OneWay}" />
+                <Slider Width="200" VerticalAlignment="Center" Minimum="0.05" Maximum="4" TickFrequency="0.05" IsSnapToTickEnabled="True" Value="{Binding Sensitivity.Number, Mode=TwoWay}" />
+            </StackPanel>
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding ShiftLock.IsAvailable, Mode=OneTime}"
+            Header="{x:Static resources:Strings.Menu_Game_ShiftLock_Title}"
+            Description="{x:Static resources:Strings.Menu_Game_ShiftLock_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding ShiftLock.Switch, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding Camera.IsAvailable, Mode=OneTime}"
+            Header="{x:Static resources:Strings.Menu_Game_Camera_Title}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="240" ItemsSource="{Binding Cameras, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding Camera.Choice, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding InvertCamera.IsAvailable, Mode=OneTime}"
+            Header="{x:Static resources:Strings.Menu_Game_InvertCamera_Title}">
+            <ui:ToggleSwitch IsChecked="{Binding InvertCamera.Switch, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Game_Picture_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+        <controls:OptionControl IsEnabled="{Binding Quality.IsAvailable, Mode=OneTime}"
+            Header="{x:Static resources:Strings.Menu_Game_Quality_Title}"
+            Description="{x:Static resources:Strings.Menu_Game_Quality_Description}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding Qualities, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding Quality.Choice, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding Fullscreen.IsAvailable, Mode=OneTime}"
+            Header="{x:Static resources:Strings.Menu_Game_Fullscreen_Title}">
+            <ui:ToggleSwitch IsChecked="{Binding Fullscreen.Switch, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding Volume.IsAvailable, Mode=OneTime}"
+            Header="{x:Static resources:Strings.Menu_Game_Volume_Title}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Width="56" Margin="0,0,10,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding Volume.PercentText, Mode=OneWay}" />
+                <Slider Width="200" VerticalAlignment="Center" Minimum="0" Maximum="1" TickFrequency="0.05" IsSnapToTickEnabled="True" Value="{Binding Volume.Number, Mode=TwoWay}" />
+            </StackPanel>
+        </controls:OptionControl>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Game_Interface_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+        <controls:OptionControl IsEnabled="{Binding TextSize.IsAvailable, Mode=OneTime}"
+            Header="{x:Static resources:Strings.Menu_Game_TextSize_Title}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding TextSizes, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding TextSize.Choice, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding Transparency.IsAvailable, Mode=OneTime}"
+            Header="{x:Static resources:Strings.Menu_Game_Transparency_Title}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Width="56" Margin="0,0,10,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding Transparency.PercentText, Mode=OneWay}" />
+                <Slider Width="200" VerticalAlignment="Center" Minimum="0" Maximum="1" TickFrequency="0.05" IsSnapToTickEnabled="True" Value="{Binding Transparency.Number, Mode=TwoWay}" />
+            </StackPanel>
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding ReducedMotion.IsAvailable, Mode=OneTime}"
+            Header="{x:Static resources:Strings.Menu_Game_ReducedMotion_Title}"
+            Description="{x:Static resources:Strings.Menu_Game_ReducedMotion_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding ReducedMotion.Switch, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding Stats.IsAvailable, Mode=OneTime}"
+            Header="{x:Static resources:Strings.Menu_Game_Stats_Title}"
+            Description="{x:Static resources:Strings.Menu_Game_Stats_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding Stats.Switch, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Game_Reset_Title}"
+            Description="{Binding ResetDescription, Mode=OneWay}">
+            <ui:Button Icon="ArrowReset24" Content="{x:Static resources:Strings.Menu_Game_Reset_Button}" Command="{Binding ResetCommand, Mode=OneTime}" IsEnabled="{Binding CanReset, Mode=OneWay}" />
+        </controls:OptionControl>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Game_Roblox_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Game_Background_Title}"
+            Description="{x:Static resources:Strings.Menu_Game_Background_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding DisableRobloxBackground, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Game_Rejoin_Title}"
+            Description="{x:Static resources:Strings.Menu_Game_Rejoin_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding AutoRejoin, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Game_WindowTitle_Title}"
+            Description="{x:Static resources:Strings.Menu_Game_WindowTitle_Description}">
+            <ui:TextBox Width="260" PlaceholderText="Roblox" Text="{Binding GameWindowTitle, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Game_Updates_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Game_UpdateMode_Title}"
+            Description="{x:Static resources:Strings.Menu_Game_UpdateMode_Description}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding UpdateModes, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding UpdateMode, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Game_PinnedVersion_Title}"
+            Description="{x:Static resources:Strings.Menu_Game_PinnedVersion_Description}">
+            <ui:TextBox Width="260" PlaceholderText="version-" Text="{Binding PinnedVersion, Mode=TwoWay}" />
+        </controls:OptionControl>
+    </StackPanel>
+</ui:UiPage>

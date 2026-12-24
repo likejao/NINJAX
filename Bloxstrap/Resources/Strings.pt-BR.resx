@@ -1,0 +1,2505 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
+    <value>O NINJAX não pôde atualizar automaticamente para a versão {0}. Por favor, atualize-o manualmente, baixando e executando-o a partir do site.</value>
+  </data>
+  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
+    <value>O Roblox já está em execução, tentar executar outra instância resultará em seu encerramento. Tem certeza de que deseja continuar?</value>
+  </data>
+  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
+    <value>O Roblox pode estar offline agora. Veja {0} para mais informações.</value>
+  </data>
+  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
+    <value>Uma conexão não pôde ser feita, o que provavelmente indica uma má conexão com a internet ou um bloqueio do firewall. Se a sua conexão estiver boa, verifique se o seu antivírus não está bloqueando o NINJAX.</value>
+  </data>
+  <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
+    <value>Você precisa instalar o NINJAX antes de desinstalá-lo.</value>
+  </data>
+  <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
+    <value>O NINJAX não encontrou espaço suficiente no disco para baixar e instalar o Roblox. Por favor, libere espaço no disco e tente novamente.</value>
+  </data>
+  <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
+    <value>Aplicando modificações ao Roblox...</value>
+  </data>
+  <data name="Bootstrapper.Status.Configuring" xml:space="preserve">
+    <value>Configurando {product}...</value>
+  </data>
+  <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
+    <value>Conectando-se ao Roblox...</value>
+  </data>
+  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
+    <value>Instalando {product}...</value>
+  </data>
+  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
+    <value>Instalando o WebView2, por favor aguarde...</value>
+  </data>
+  <data name="Bootstrapper.Status.Starting" xml:space="preserve">
+    <value>Inicializando {product}...</value>
+    <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
+  </data>
+  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
+    <value>Atualizando {product}...</value>
+  </data>
+  <data name="Bootstrapper.Status.UpgradingBloxstrap" xml:space="preserve">
+    <value>Obtendo a versão mais recente do NINJAX...</value>
+  </data>
+  <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
+    <value>Esperando pelas outras janelas...</value>
+  </data>
+  <data name="Bootstrapper.StylePreview.ImageCancel" xml:space="preserve">
+    <value>Pré-visualização de estilo — Pressione o botão X no canto superior direito para fechar</value>
+    <comment>Text for style previews that use an X button. Currently only applies to Byfron</comment>
+  </data>
+  <data name="Bootstrapper.StylePreview.TextCancel" xml:space="preserve">
+    <value>Pré-visualização de estilo — Clique em Cancelar para fechar</value>
+    <comment>Text for style previews that use text button that says "Cancel"</comment>
+  </data>
+  <data name="Bootstrapper.SuccessfullyUninstalled" xml:space="preserve">
+    <value>NINJAX foi desinstalado com sucesso</value>
+  </data>
+  <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
+    <value>O Roblox está em execução no momento, mas precisa ser fechado antes de desinstalar o NINJAX. Você gostaria de fechar o Roblox agora?</value>
+  </data>
+  <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
+    <value>O cliente do Roblox precisa dos componentes do Windows Media Foundation. Você não aparenta tê-los instalados, possivelmente por estar usando uma edição N do Windows. Por favor, instale-os primeiro, e então abra o Roblox.</value>
+  </data>
+  <data name="Common.AddSingle" xml:space="preserve">
+    <value>Adicionar uma</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Pesquisar</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>Deletar</value>
+  </data>
+  <data name="Common.DiscordRichPresence" xml:space="preserve">
+    <value>Rich Presence do Discord</value>
+  </data>
+  <data name="Common.Help" xml:space="preserve">
+    <value>Ajuda</value>
+  </data>
+  <data name="Common.ImportJson" xml:space="preserve">
+    <value>Importar JSON</value>
+  </data>
+  <data name="Common.OpenLogFile" xml:space="preserve">
+    <value>Abrir arquivo de registro</value>
+  </data>
+  <data name="Common.Miscellaneous" xml:space="preserve">
+    <value>Outros</value>
+  </data>
+  <data name="Common.Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Common.New" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="Common.No" xml:space="preserve">
+    <value>Não</value>
+  </data>
+  <data name="Common.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common.Presets" xml:space="preserve">
+    <value>Predefinições</value>
+  </data>
+  <data name="Common.Reset" xml:space="preserve">
+    <value>Reiniciar</value>
+    <comment>In the context of resetting something to a default value</comment>
+  </data>
+  <data name="Common.Value" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Common.Warning" xml:space="preserve">
+    <value>Aviso</value>
+  </data>
+  <data name="Common.Yes" xml:space="preserve">
+    <value>Sim</value>
+  </data>
+  <data name="ContextMenu.CloseRoblox" xml:space="preserve">
+    <value>Fechar o Roblox</value>
+  </data>
+  <data name="ContextMenu.CloseRobloxMessage" xml:space="preserve">
+    <value>Tem certeza de que quer fechar o Roblox? Isso vai forçadamente finalizar o seu processo.</value>
+  </data>
+  <data name="ContextMenu.CopyDeeplinkInvite" xml:space="preserve">
+    <value>Copiar deeplink do convite</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.CopyInstanceId" xml:space="preserve">
+    <value>Copiar ID do Servidor</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.InstanceId" xml:space="preserve">
+    <value>ID do Servidor</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
+    <value>Localização</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
+    <value>Local: {0}
+Clique para mais informações</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
+    <value>Conectado ao servidor público</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Title" xml:space="preserve">
+    <value>Informações do servidor</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Type" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
+    <value>Adicionar Fast Flag</value>
+  </data>
+  <data name="Dialog.Connectivity.MoreInfo" xml:space="preserve">
+    <value>Mais informações:</value>
+  </data>
+  <data name="Dialog.Connectivity.Title" xml:space="preserve">
+    <value>Erro de Conexão</value>
+  </data>
+  <data name="Dialog.Connectivity.UnableToConnect" xml:space="preserve">
+    <value>NINJAX não consegue se conectar com {0}</value>
+    <comment>{0} is the name of a service (i.e. Roblox, GitHub)</comment>
+  </data>
+  <data name="Dialog.Exception.CopyLogContents" xml:space="preserve">
+    <value>Copiar conteúdo do registro</value>
+  </data>
+  <data name="Dialog.Exception.Info.1" xml:space="preserve">
+    <value>Ocorreu uma exceção</value>
+  </data>
+  <data name="Dialog.Exception.Info.2" xml:space="preserve">
+    <value>Esse problema já pode ter sido resolvido na [Wiki]({0})
+
+Caso contrário, por favor reporte esta exceção através de uma [issue no GitHub]({1}) junto com o arquivo de registro.</value>
+  </data>
+  <data name="Dialog.Exception.Title" xml:space="preserve">
+    <value>Exceção do NINJAX</value>
+  </data>
+  <data name="Common.Custom" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="Enums.BootstrapperIcon.IconEarly2015" xml:space="preserve">
+    <value>Início de 2015</value>
+  </data>
+  <data name="Enums.BootstrapperIcon.IconLate2015" xml:space="preserve">
+    <value>Final de 2015</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.ByfronDialog" xml:space="preserve">
+    <value>Byfron Falso (2023)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.ClassicFluentDialog" xml:space="preserve">
+    <value>NINJAX (Clássico)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.FluentAeroDialog" xml:space="preserve">
+    <value>NINJAX (Transparente)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.LegacyDialog2008" xml:space="preserve">
+    <value>Antigo (2008-2011)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.LegacyDialog2011" xml:space="preserve">
+    <value>Antigo (2011-2014)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
+    <value>Roblox (~2014)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
+    <value>Vista (2008-2011)</value>
+  </data>
+  <data name="Enums.CursorType.From2006" xml:space="preserve">
+    <value>2006 (Cartunesco)</value>
+  </data>
+  <data name="Enums.CursorType.From2013" xml:space="preserve">
+    <value>2013 (Triangular)</value>
+  </data>
+  <data name="Enums.EmojiType.Catmoji" xml:space="preserve">
+    <value>Catmoji</value>
+  </data>
+  <data name="Enums.EmojiType.Default" xml:space="preserve">
+    <value>Padrão (Twemoji)</value>
+  </data>
+  <data name="Enums.EmojiType.Windows10" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="Enums.EmojiType.Windows11" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="Enums.EmojiType.Windows8" xml:space="preserve">
+    <value>Windows 8</value>
+  </data>
+  <data name="Enums.ServerType.Private" xml:space="preserve">
+    <value>Servidor privado</value>
+  </data>
+  <data name="Enums.ServerType.Public" xml:space="preserve">
+    <value>Servidor público</value>
+  </data>
+  <data name="Enums.ServerType.Reserved" xml:space="preserve">
+    <value>Servidor reservado</value>
+  </data>
+  <data name="Enums.Theme.Dark" xml:space="preserve">
+    <value>Escuro</value>
+  </data>
+  <data name="Enums.Theme.Light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="InstallChecker.Updated" xml:space="preserve">
+    <value>O NINJAX atualizou para a versão {0}</value>
+  </data>
+  <data name="InstallChecker.VersionDifferentThanInstalled" xml:space="preserve">
+    <value>Você abriu uma versão do NINJAX diferente da que está instalada.
+Quer trocar a instalada por esta?</value>
+  </data>
+  <data name="Menu.About.Contributors" xml:space="preserve">
+    <value>Contribuidores</value>
+  </data>
+  <data name="Menu.About.Contributors.Code" xml:space="preserve">
+    <value>Código</value>
+  </data>
+  <data name="Menu.About.Contributors.Description" xml:space="preserve">
+    <value>Estas pessoas tiveram uma contribuição notável para o Corestrap, ajudando-o a ser o que é.</value>
+  </data>
+  <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
+    <value>Ideias de Funcionalidades</value>
+  </data>
+  <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
+    <value>Agradecimentos especiais</value>
+  </data>
+  <data name="Menu.About.Description" xml:space="preserve">
+    <value>Um inicializador alternativo para o Roblox com algumas ferramentas extras.</value>
+  </data>
+  <data name="Menu.About.DiscordServer" xml:space="preserve">
+    <value>Servidor do Discord</value>
+  </data>
+  <data name="Menu.About.GithubRepository" xml:space="preserve">
+    <value>Repositório do GitHub</value>
+  </data>
+  <data name="Menu.About.HelpInformation" xml:space="preserve">
+    <value>Ajuda e Informação</value>
+  </data>
+  <data name="Menu.About.Licenses" xml:space="preserve">
+    <value>Licenças</value>
+  </data>
+  <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
+    <value>Licença BSD 2-Clause</value>
+  </data>
+  <data name="Menu.About.Licenses.MIT" xml:space="preserve">
+    <value>Licença MIT</value>
+  </data>
+  <data name="Menu.About.ReportIssue" xml:space="preserve">
+    <value>Reportar um problema</value>
+  </data>
+  <data name="Menu.About.Title" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="Menu.About.Version" xml:space="preserve">
+    <value>Versão {0}</value>
+    <comment>{0} is replaced with the version, i.e. "Version 2.8.0"</comment>
+  </data>
+  <data name="Menu.AllFiles" xml:space="preserve">
+    <value>Todos os arquivos</value>
+  </data>
+  <data name="Menu.AlreadyRunning.Caption" xml:space="preserve">
+    <value>Por favor, tenha em mente que nem todas as suas modificações vão ser aplicadas de imediato até você fechar todas as janelas do Roblox.</value>
+  </data>
+  <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
+    <value>O NINJAX já está aberto</value>
+  </data>
+  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
+    <value>Você pode o deixar diferente, retrô, ou da mesma aparência do Roblox.</value>
+  </data>
+  <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
+    <value>Inicializador</value>
+  </data>
+  <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
+    <value>Configurar outras opções customizáveis.</value>
+  </data>
+  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
+    <value>Personalizar</value>
+  </data>
+  <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
+    <value>Deve ser um arquivo .ico de 16 a 128 píxeis. Defina o ícone como "Personalizado" para o usar.</value>
+  </data>
+  <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
+    <value>Ícone personalizado</value>
+  </data>
+  <data name="Menu.Appearance.CustomisationTitle.Description" xml:space="preserve">
+    <value>O texto que será mostrado como título do inicializador.</value>
+  </data>
+  <data name="Menu.Appearance.CustomisationTitle.Title" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="Menu.Appearance.Description" xml:space="preserve">
+    <value>Alterar a aparência do NINJAX.</value>
+  </data>
+  <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
+    <value>Tema Global</value>
+  </data>
+  <data name="Menu.Appearance.Icon.Description" xml:space="preserve">
+    <value>Escolha qual ícone deverá ser usado.</value>
+  </data>
+  <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
+    <value>Ícone</value>
+  </data>
+  <data name="Menu.Appearance.Preview" xml:space="preserve">
+    <value>Pré-visualização</value>
+  </data>
+  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
+    <value>Escolha o estilo. O tema escuro não funciona para Antigo/Vista.</value>
+  </data>
+  <data name="Menu.Appearance.Style.Title" xml:space="preserve">
+    <value>Estilo</value>
+  </data>
+  <data name="Menu.Appearance.Title" xml:space="preserve">
+    <value>Aparência</value>
+  </data>
+  <data name="Menu.Behaviour.AutoUpdate.Description" xml:space="preserve">
+    <value>O NINJAX vai automaticamente verificar e se atualizar quando abrir o Roblox.</value>
+  </data>
+  <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
+    <value>Atualizar o NINJAX automaticamente</value>
+  </data>
+  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
+    <value>Evite que o encerramento do seu jogo existente inicie acidentalmente outro.</value>
+  </data>
+  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
+    <value>Pedir confirmação ao abrir outra janela do Roblox</value>
+  </data>
+  <data name="Menu.Behaviour.Description" xml:space="preserve">
+    <value>Configure o que o NINJAX deve fazer quando abrir o Roblox.</value>
+  </data>
+  <data name="Menu.Behaviour.ForceRobloxReinstall.Description" xml:space="preserve">
+    <value>Quando o NINJAX for aberto, o Roblox será instalado novamente.</value>
+  </data>
+  <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
+    <value>Forçar reinstalação do Roblox</value>
+  </data>
+  <data name="Menu.Behaviour.Title" xml:space="preserve">
+    <value>Inicializador</value>
+  </data>
+  <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
+    <value>Adicionar novo</value>
+  </data>
+  <data name="Menu.FastFlagEditor.AlreadyExists" xml:space="preserve">
+    <value>Uma flag com esse nome já existe.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
+    <value>O uso incorreto dessas opções pode causar instabilidade ou coisas inesperadas.</value>
+    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
+  </data>
+  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
+    <value>Use com cuidado.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
+    <value>Algumas das flags que você está tentando importar já possuem valor. Gostaria de substituir seus valores atuais com os que estão sendo importados?
+
+Existem {0} conflitos entre essas flags:
+{1}</value>
+    <comment>{0} is a number, {1} is a comma-separated list</comment>
+  </data>
+  <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
+    <value>Excluir selecionados</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
+    <value>Gerencie suas FastFlags. Clique duas vezes em uma coluna para editar.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
+    <value>Exportar JSON</value>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
+    <value>A entrada para '{0}' não é válida, já que só pode conter letras, números, e sublinhados</value>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
+    <value>O arquivo JSON que você tentou usar não parece válido. Por favor, verifique e tente novamente.
+
+Mais informações:
+{0}</value>
+    <comment>{0} is an exception message</comment>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
+    <value>A entrada para '{0}' não é válida, pois ela precisa começar com FFlag, DFInt, etc</value>
+  </data>
+  <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
+    <value>Copiado para a área de transferência.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
+    <value>Você está importando uma configuração muito grande. Apenas importe configurações em que tenha certeza do que fazem. NÃO cole configurações feitas por outras pessoas sem antes verificar. Se continuar, muito provavelmente irá encontrar problemas de estabilidade e mudanças inesperadas.
+
+Você tem certeza de que quer continuar?</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
+    <value>Pesquisar</value>
+  </data>
+  <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
+    <value>Mostrar flags predefinidas</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
+    <value>Editor de Fast Flag</value>
+  </data>
+  <data name="Menu.FastFlags.Description" xml:space="preserve">
+    <value>Controlar como os parâmetros e recursos específicos do motor do Roblox são configurados.</value>
+  </data>
+  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
+    <value>Gerencie suas FastFlags. Use com cuidado.</value>
+    <comment>Title is Menu.FastFlagEditor.Title</comment>
+  </data>
+  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
+    <value>O [modo tela cheia exclusiva]({0}) do Direct3D usando Alt+Enter é ativado por padrão.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
+    <value>O Roblox reduz a qualidade de renderização dependendo de como a sua tela está dimensionada no Windows.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
+    <value>Preserve a qualidade de renderização com o dimensionamento da tela</value>
+  </data>
+  <data name="Menu.FastFlags.Title" xml:space="preserve">
+    <value>Configurações do Motor</value>
+  </data>
+  <data name="Menu.FontFiles" xml:space="preserve">
+    <value>Arquivos de fonte</value>
+  </data>
+  <data name="Menu.IconFiles" xml:space="preserve">
+    <value>Aquivos de ícone</value>
+  </data>
+  <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
+    <value>O NINJAX não pode ser instalado aqui. Por favor, escolha um local diferente para a instalação, ou use o local padrão clicando no botão de reinicialização.</value>
+  </data>
+  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
+    <value>A pasta que você escolheu para instalar o NINJAX já existe e NÃO está vazia. É altamente recomendado que o NINJAX seja instalado na sua própria pasta independente.
+
+Mudar para o seguinte local é recomendado:
+{0}
+
+Gostaria de mudar para o local sugerido?
+Selecionar 'Não' vai ignorar este aviso e prosseguir com a instalação.</value>
+    <comment>{0} is a file path</comment>
+  </data>
+  <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
+    <value>Você deve escolher um local de instalação</value>
+  </data>
+  <data name="Menu.InstallLocation.NoWritePerms" xml:space="preserve">
+    <value>O NINJAX não tem permissão de criar arquivos no local de instalação escolhido. Por favor, escolha outro local.</value>
+  </data>
+  <data name="Menu.Integrations.ActivityTracking" xml:space="preserve">
+    <value>Rastreamento de atividades</value>
+  </data>
+  <data name="Menu.Integrations.AllowActivityJoining.Description" xml:space="preserve">
+    <value>Permite que qualquer um entre no servidor em que você está jogando pelo seu perfil do Discord.</value>
+  </data>
+  <data name="Menu.Integrations.AllowActivityJoining.Title" xml:space="preserve">
+    <value>Permitir a entrada de pessoas em seu jogo</value>
+  </data>
+  <data name="Menu.Integrations.ShowAccountOnProfile.Description" xml:space="preserve">
+    <value>Mostra a conta do Roblox com a qual você está jogando em seu perfil do Discord.</value>
+  </data>
+  <data name="Menu.Integrations.ShowAccountOnProfile.Title" xml:space="preserve">
+    <value>Mostrar conta do Roblox</value>
+  </data>
+  <data name="Menu.Integrations.Custom.AppLocation" xml:space="preserve">
+    <value>Local do Aplicativo</value>
+  </data>
+  <data name="Menu.Integrations.Custom.AutoClose" xml:space="preserve">
+    <value>Fechar automaticamente quando o Roblox fechar</value>
+  </data>
+  <data name="Menu.Integrations.Custom.Description" xml:space="preserve">
+    <value>Aqui, você pode ter outros programas para abrirem automaticamente com o Roblox.</value>
+  </data>
+  <data name="Menu.Integrations.Custom.LaunchArgs" xml:space="preserve">
+    <value>Argumentos de Inicialização</value>
+  </data>
+  <data name="Menu.Integrations.Custom.LaunchArgs.Placeholder" xml:space="preserve">
+    <value>Roblox está em execução!</value>
+  </data>
+  <data name="Menu.Integrations.Custom.NewIntegration" xml:space="preserve">
+    <value>Nova Integração</value>
+  </data>
+  <data name="Menu.Integrations.Custom.NoneSelected" xml:space="preserve">
+    <value>Nenhuma integração selecionada, por favor selecione ou adicione uma nova</value>
+  </data>
+  <data name="Menu.Integrations.Custom.Title" xml:space="preserve">
+    <value>Integrações Personalizadas</value>
+  </data>
+  <data name="Menu.Integrations.Description" xml:space="preserve">
+    <value>Configurar funcionalidades adicionais para iniciarem com o Roblox.</value>
+  </data>
+  <data name="Menu.Integrations.DesktopApp.Description" xml:space="preserve">
+    <value>O Roblox fechará completamente quando você sair de um jogo ao invés de voltar para o aplicativo. [Isso irá quebrar algumas coisas!]({0})</value>
+  </data>
+  <data name="Menu.Integrations.DesktopApp.Title" xml:space="preserve">
+    <value>Não sair para o aplicativo do Roblox</value>
+  </data>
+  <data name="Menu.Integrations.EnableActivityTracking.Description" xml:space="preserve">
+    <value>Permitir que o NINJAX detecte qual jogo do Roblox você está jogando. Alguns recursos podem precisar disto.</value>
+  </data>
+  <data name="Menu.Integrations.EnableActivityTracking.Title" xml:space="preserve">
+    <value>Ativar rastreamento de atividades</value>
+  </data>
+  <data name="Menu.Integrations.RequiresActivityTracking" xml:space="preserve">
+    <value>Este recurso requer que o rastreamento de atividade esteja ativado e que o aplicativo do Discord para computador esteja instalado e em execução. [Saiba mais]({0}).</value>
+  </data>
+  <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
+    <value>O jogo que você estiver jogando no Roblox será exibido no seu perfil do Discord. [Não está funcionando?]({0})</value>
+  </data>
+  <data name="Menu.Integrations.ShowGameActivity.Title" xml:space="preserve">
+    <value>Mostrar atividade de jogo</value>
+  </data>
+  <data name="Menu.Integrations.QueryServerLocation.Description" xml:space="preserve">
+    <value>Quando estiver jogando, você será apto para ver em qual servidor você está via [ipinfo.io]({0}).</value>
+  </data>
+  <data name="Menu.Integrations.QueryServerLocation.Title" xml:space="preserve">
+    <value>Consultar Localização do Servidor</value>
+  </data>
+  <data name="Menu.Integrations.Title" xml:space="preserve">
+    <value>Integrações</value>
+  </data>
+  <data name="Menu.Mods.Description" xml:space="preserve">
+    <value>Ver e aplicar modificações para o cliente do Roblox.</value>
+  </data>
+  <data name="Menu.Mods.Help.Description" xml:space="preserve">
+    <value>Ver informação sobre aplicar e criar modificações.</value>
+    <comment>Title is Common.Help</comment>
+  </data>
+  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
+    <value>Escolher fonte...</value>
+  </data>
+  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
+    <value>O arquivo que você escolheu não é um arquivo de fonte válido.</value>
+  </data>
+  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
+    <value>Remover fonte aplicada</value>
+  </data>
+  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
+    <value>Usar fontes personalizadas</value>
+  </data>
+  <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
+    <value>Gerencie modificações do Roblox aqui.</value>
+  </data>
+  <data name="Menu.Mods.OpenModsFolder.Title" xml:space="preserve">
+    <value>Abrir pasta de mods</value>
+  </data>
+  <data name="Menu.Mods.Presets.EmojiType.Description" xml:space="preserve">
+    <value>Escolha o tipo de emoji que o Roblox usa.</value>
+  </data>
+  <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
+    <value>Tipo de emoji favorito</value>
+  </data>
+  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
+    <value>Dois ponteiros clássicos e três em forma de mira.</value>
+  </data>
+  <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
+    <value>Ponteiro do mouse</value>
+  </data>
+  <data name="Menu.Mods.Presets.OldAvatarEditor.Description" xml:space="preserve">
+    <value>Traz de volta o antigo fundo do editor de avatares usado no cliente do Roblox antes de 2020.</value>
+  </data>
+  <data name="Menu.Mods.Presets.OldAvatarEditor.Title" xml:space="preserve">
+    <value>Usar fundo antigo do editor de avatar</value>
+  </data>
+  <data name="Menu.Mods.Presets.OldCharacterSounds.Description" xml:space="preserve">
+    <value>Uma tentativa de trazer de volta os sons de personagem usados antes de 2014.</value>
+  </data>
+  <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
+    <value>Emular sons de personagem antigos</value>
+  </data>
+  <data name="Menu.Mods.Title" xml:space="preserve">
+    <value>Mods</value>
+  </data>
+  <data name="Menu.MoreInfo" xml:space="preserve">
+    <value>Clique para mais informação sobre esta opção.</value>
+  </data>
+  <data name="Menu.Save" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="Menu.SettingsSaved.Message" xml:space="preserve">
+    <value>As alterações entrarão em vigor na próxima vez que você abrir o Roblox.</value>
+  </data>
+  <data name="Menu.SettingsSaved.Title" xml:space="preserve">
+    <value>Configurações salvas!</value>
+  </data>
+  <data name="Menu.Title" xml:space="preserve">
+    <value>Configurações do NINJAX</value>
+  </data>
+  <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
+    <value>Escolher idioma preferido</value>
+  </data>
+  <data name="Dialog.LanguageSelector.Subtext" xml:space="preserve">
+    <value>Escolha um idioma antes de prosseguir com a instalação.</value>
+  </data>
+  <data name="Menu.Appearance.Language.Title" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Menu.Appearance.Language.Description" xml:space="preserve">
+    <value>É preciso reiniciar para que as mudanças tenham efeito.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
+    <value>Renderização e Gráficos</value>
+  </data>
+  <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
+    <value>Permitir que NINJAX gerencie as Fast Flags</value>
+  </data>
+  <data name="Menu.FastFlags.ManagerEnabled.Description" xml:space="preserve">
+    <value>Desabilitar isso irá prevenir que qualquer coisa configurada aqui seja aplicada ao Roblox.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
+    <value>Qualidade antisserilhamento (MSAA)</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
+    <value>Qualidade da textura</value>
+  </data>
+  <data name="Enums.FlagPresets.TextureQuality.Level0" xml:space="preserve">
+    <value>Nível 0 (Baixo)</value>
+  </data>
+  <data name="Enums.FlagPresets.TextureQuality.Level1" xml:space="preserve">
+    <value>Nível 1</value>
+  </data>
+  <data name="Enums.FlagPresets.TextureQuality.Level2" xml:space="preserve">
+    <value>Nível 2</value>
+  </data>
+  <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
+    <value>Nível 3 (Alto)</value>
+  </data>
+  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
+    <value>NINJAX não consegue baixar o Roblox</value>
+  </data>
+  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
+    <value>Roblox não pode ser baixado agora. Por favor, leia a página de ajuda para mais informações: {0}</value>
+    <comment>{0} is a URL</comment>
+  </data>
+  <data name="Common.ImportFromFile" xml:space="preserve">
+    <value>Importar de um arquivo</value>
+  </data>
+  <data name="FileTypes.JSONFiles" xml:space="preserve">
+    <value>Arquivos JSON</value>
+    <comment>Shown in the open file dialog, where the file type selection dropdown is, e.g. "JSON files (*.json)"</comment>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
+    <value>A entrada para '{0}' não é válida, pois o valor deve ser lógico ('True' ou 'False')</value>
+    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
+    <value>A entrada para '{0}' não é valida, porque o valor deve ser um inteiro</value>
+  </data>
+  <data name="Logger.NoWriteMode" xml:space="preserve">
+    <value>Nenhum arquivo de registro será salvo para essa execução porque o NINJAX não consegue gravar na pasta em '{0}'</value>
+  </data>
+  <data name="Common.Default" xml:space="preserve">
+    <value>Padrão</value>
+  </data>
+  <data name="Common.Automatic" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="Common.SystemDefault" xml:space="preserve">
+    <value>Padrão do Sistema</value>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
+    <value>A entrada para '{0}' não é válida pois o place filter não foi formatado corretamente.</value>
+  </data>
+  <data name="Installer.Title" xml:space="preserve">
+    <value>Instalador do NINJAX</value>
+  </data>
+  <data name="Installer.Welcome.Title" xml:space="preserve">
+    <value>Bem-vindo</value>
+  </data>
+  <data name="Installer.Install.Title" xml:space="preserve">
+    <value>Instalar</value>
+    <comment>Refers to "Install" as a verb</comment>
+  </data>
+  <data name="Installer.Completion.Title" xml:space="preserve">
+    <value>Conclusão</value>
+  </data>
+  <data name="Common.Navigation.Back" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="Common.Navigation.Next" xml:space="preserve">
+    <value>Próximo</value>
+  </data>
+  <data name="Installer.Welcome.MainText" xml:space="preserve">
+    <value>Obrigado por baixar NINJAX.
+
+Os únicos websites oficiais para baixar o NINJAX são {0} e {1}, então por favor, tenha certeza de que baixou de uma fonte oficial.
+
+Esse processo de instalação será rápido e fácil, e você poderá editar qualquer uma das configurações após a instalação.</value>
+    <comment>{0} and {1} are URLs</comment>
+  </data>
+  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
+    <value>Por favor clique em 'Próximo' para continuar.</value>
+  </data>
+  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
+    <value>Você está tentando baixar a versão {0} do NINJAX, mas a última versão disponível é {1}. Você gostaria de baixá-la?</value>
+  </data>
+  <data name="Installer.Install.Location.Title" xml:space="preserve">
+    <value>Escolha onde o NINJAX deve ser instalado</value>
+  </data>
+  <data name="Installer.Install.Location.Text" xml:space="preserve">
+    <value>O Roblox também será instalado neste caminho. Mude isso se você prefere instalar todos os seus jogos em uma unidade separada. Caso contrário, é recomendável que você mantenha como está.</value>
+  </data>
+  <data name="Installer.Install.Location.DataFound" xml:space="preserve">
+    <value>Dados existentes encontrados. Seus mods e configurações serão restaurados.</value>
+  </data>
+  <data name="Common.Shortcuts" xml:space="preserve">
+    <value>Atalhos</value>
+  </data>
+  <data name="Common.Shortcuts.Desktop" xml:space="preserve">
+    <value>Ícone da Área de Trabalho</value>
+  </data>
+  <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
+    <value>Ícone do Menu Iniciar</value>
+  </data>
+  <data name="Installer.Completion.Text" xml:space="preserve">
+    <value>O NINJAX foi instalado com sucesso. 
+
+Roblox ainda não foi instalado, isso acontecerá quando você o executar com o NINJAX pela primeira vez. No entanto, antes de fazer isso, você pode querer configurar as configurações do NINJAX primeiro.
+
+Além disso, evite usar o atalho "Roblox Player" para iniciar o Roblox, já que o NINJAX não iniciará com o Roblox. Se você não ver o NINJAX ser exibido quando for lançado a partir do site, basta abrir o Roblox com o NINJAX pelo computador uma vez para corrigi-lo.
+
+O que você gostaria de fazer?</value>
+  </data>
+  <data name="Installer.Completion.Legacy.Text" xml:space="preserve">
+    <value>O NINJAX foi instalado e já está com tudo do Bloxstrash: configurações, macros, mods, histórico e o Roblox.
+
+O Bloxstrash.exe que você baixou não serve mais e pode ser apagado.
+
+O que você gostaria de fazer?</value>
+  </data>
+  <data name="Installer.Completion.Settings.Title" xml:space="preserve">
+    <value>Configurar o NINJAX</value>
+  </data>
+  <data name="Installer.Completion.Settings.Description" xml:space="preserve">
+    <value>Ajuste com todos os recursos que temos a oferecer</value>
+  </data>
+  <data name="Installer.Completion.Launch.Title" xml:space="preserve">
+    <value>Instalar e iniciar o Roblox</value>
+  </data>
+  <data name="Installer.Completion.Launch.Description" xml:space="preserve">
+    <value>Você será direcionado ao aplicativo da área de trabalho quando tudo estiver pronto</value>
+  </data>
+  <data name="Uninstaller.Title" xml:space="preserve">
+    <value>Desinstalar NINJAX</value>
+  </data>
+  <data name="Uninstaller.Text" xml:space="preserve">
+    <value>A desinstalação removerá o NINJAX do seu sistema e reconfigurará automaticamente o iniciador padrão do Roblox, caso ainda esteja instalado.
+
+O processo de desinstalação pode deixar alguns arquivos de fora, então talvez seja necessário limpar manualmente os arquivos restantes na pasta onde o NINJAX estava instalado.
+
+O NINJAX foi instalado em "{1}".</value>
+  </data>
+  <data name="Uninstaller.KeepData.Label" xml:space="preserve">
+    <value>Manter minhas configurações e mods</value>
+  </data>
+  <data name="Uninstaller.KeepData.Description" xml:space="preserve">
+    <value>Eles serão mantidos onde NINJAX foi instalado, e serão automaticamente restaurados em uma reinstalação.</value>
+  </data>
+  <data name="Uninstaller.Uninstall" xml:space="preserve">
+    <value>Desinstalar</value>
+  </data>
+  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
+    <value>No momento, você não tem o runtime WebView2 instalado. Alguns recursos do Roblox não funcionarão corretamente sem ele, como o aplicativo para desktop. Gostaria de baixá-lo agora?</value>
+  </data>
+  <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
+    <value>O NINJAX não conseguiu criar atalhos para a área de trabalho e o menu Iniciar. Tente criá-los mais tarde através das configurações.</value>
+  </data>
+  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
+    <value>Verifique a [Wiki do Corestrap]({0}) primeiro para ver se esse problema já foi resolvido com uma correção.
+
+Caso contrário, por favor reporte esta exceção aos mantenedores desta fork. Não reporte isso para o Github issues do Corestrap, pois não é uma compilação oficial.</value>
+    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
+  </data>
+  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
+    <value>Esses são atalhos gerais que abrem um menu de inicialização de múltipla escolha. Atalhos para funções específicas podem ser criados mais tarde nas configurações.</value>
+  </data>
+  <data name="Menu.Shortcuts.Description" xml:space="preserve">
+    <value>Configure como o NINJAX pode ser iniciado facilmente.</value>
+  </data>
+  <data name="Menu.Shortcuts.General.Title" xml:space="preserve">
+    <value>Geral</value>
+  </data>
+  <data name="Menu.Shortcuts.General.Description" xml:space="preserve">
+    <value>Esses são os atalhos que abrem o menu de múltiplas opções.</value>
+  </data>
+  <data name="Menu.Shortcuts.Function.Title" xml:space="preserve">
+    <value>Função</value>
+  </data>
+  <data name="Menu.Shortcuts.Function.Description" xml:space="preserve">
+    <value>Crie um atalho para acesso rápido a funções específicas. Estes serão colocados na área de trabalho.</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Notification.Title.Private" xml:space="preserve">
+    <value>Conectado ao servidor privado</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Notification.Title.Reserved" xml:space="preserve">
+    <value>Conectado ao servidor reservado</value>
+  </data>
+  <data name="Menu.Mods.Presets.EmojiType.Error" xml:space="preserve">
+    <value>O mod de emoji não pode ser aplicado neste momento.</value>
+  </data>
+  <data name="Dialog.AlreadyRunning.Installer" xml:space="preserve">
+    <value>Por favor, aguarde a instalação terminar.</value>
+  </data>
+  <data name="Dialog.AlreadyRunning.Uninstaller" xml:space="preserve">
+    <value>Por favor, aguarde a desinstalação terminar.</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>Sobre o NINJAX</value>
+  </data>
+  <data name="About.Licenses.Title" xml:space="preserve">
+    <value>Licenças</value>
+    <comment>Referring to code licenses; see https://opensource.org/licenses for example</comment>
+  </data>
+  <data name="About.Translators.Title" xml:space="preserve">
+    <value>Tradutores</value>
+  </data>
+  <data name="Menu.UnsavedChanges" xml:space="preserve">
+    <value>Você tem alterações não salvas. Tem certeza que deseja fechar sem salvar?</value>
+  </data>
+  <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
+    <value>A versão do NINJAX que você executou é mais antiga do que a versão que você tem instalada atualmente.
+Problemas podem ocorrer e suas configurações podem ser alteradas. Uma reinstalação é recomendada.
+Tem certeza que deseja continuar?</value>
+  </data>
+  <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
+    <value>O Roblox falhou ao iniciar.
+
+Isto pode ser ou não um erro do NINJAX. Para descobrir, veja [esta página de ajuda]({0}).</value>
+  </data>
+  <data name="Common.NetworkError" xml:space="preserve">
+    <value>Não foi possível carregar os dados devido a um erro de rede.</value>
+  </data>
+  <data name="Common.Loading" xml:space="preserve">
+    <value>Carregando, por favor aguarde...</value>
+  </data>
+  <data name="About.Supporters.Title" xml:space="preserve">
+    <value>Apoiadores</value>
+  </data>
+  <data name="About.Supporters.Description" xml:space="preserve">
+    <value>Estas são as pessoas que apoiaram o Corestrap pelo Ko-fi. Um enorme obrigado a todos aqui!
+Toda pessoa aqui está classificada pelo seu compromisso geral.</value>
+  </data>
+  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
+    <value>Suas configurações não puderam ser carregadas. Elas foram redefinidas para a configuração padrão.</value>
+  </data>
+  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
+    <value>Suas Fast Flags não puderam ser carregadas. Elas foram redefinidas para a configuração padrão.</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
+    <value>Histórico de jogos</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
+    <value>Re-entrar</value>
+  </data>
+  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
+    <value>Seu jogo atual não será exibido na sua presença no Discord porque ocorreu um erro ao carregar as informações do jogo.</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
+    <value>O histórico do jogo só é gravado na sua sessão do Roblox atual. Os jogos aparecerão aqui quando você sair ou teletransportar dentro deles. Nem todos os servidores serão reconectáveis.</value>
+  </data>
+  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
+    <value>A localização do servidor não pôde ser consultada. Você pode estar entrando em jogos muito rápido.</value>
+  </data>
+  <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
+    <value>Por favor, tente novamente mais tarde.</value>
+  </data>
+  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
+    <value>Nesta execução, o Roblox não será verificado para atualizações, e as alterações nos mods não serão aplicadas.</value>
+  </data>
+  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
+    <value>O Roblox precisa ser instalado ou atualizado, NINJAX não consegue continuar.</value>
+  </data>
+  <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
+    <value>O NINJAX já foi instalado neste local antes e ainda está presente, mas o instalador não consegue substituir o executável antigo. 
+
+Por favor, exclua manualmente o arquivo NINJAX.exe do local de instalação ou tente reiniciar o sistema, e depois tente instalar novamente.</value>
+  </data>
+  <data name="Installer.Install.Legacy.Title" xml:space="preserve">
+    <value>Trazer tudo do Bloxstrash</value>
+  </data>
+  <data name="Installer.Install.Import.Title" xml:space="preserve">
+    <value>Importar do {0}</value>
+  </data>
+  <data name="Installer.Install.Legacy.Description" xml:space="preserve">
+    <value>O NINJAX é o novo nome dele. Suas configurações, macros, mods, histórico e o Roblox já instalado vêm junto, e o Bloxstrash é removido.</value>
+  </data>
+  <data name="Installer.Install.Legacy.InUse" xml:space="preserve">
+    <value>O Roblox e o Bloxstrash precisam estar fechados para trazer tudo.
+
+Salve o que estiver fazendo e clique em OK para fechá-los.</value>
+  </data>
+  <data name="Installer.Install.Legacy.Left" xml:space="preserve">
+    <value>O NINJAX foi instalado, mas estes itens não puderam ser movidos e continuam em {0}:
+
+{1}</value>
+  </data>
+  <data name="Common.NotAvailable" xml:space="preserve">
+    <value>Não disponível</value>
+  </data>
+  <data name="Menu.Mods.Misc.CompatibilitySettings.Title" xml:space="preserve">
+    <value>Gerenciar configurações de compatibilidade</value>
+  </data>
+  <data name="Menu.Mods.Misc.CompatibilitySettings.Description" xml:space="preserve">
+    <value>Configure os parâmetros do aplicativo, como o comportamento de escala de DPI e as [otimizações de tela cheia]({0}).</value>
+  </data>
+  <data name="Common.RobloxNotInstalled" xml:space="preserve">
+    <value>O Roblox ainda não foi instalado. Por favor, inicie o Roblox usando o NINJAX pelo menos uma vez antes de tentar usar esta opção.</value>
+  </data>
+  <data name="Installer.ShouldCancel" xml:space="preserve">
+    <value>Tem certeza que deseja cancelar a instalação?</value>
+  </data>
+  <data name="Bootstrapper.JsonManagerSaveFailed" xml:space="preserve">
+    <value>Falha ao salvar {0}: {1}</value>
+  </data>
+  <data name="Dialog.IconLoadFailed" xml:space="preserve">
+    <value>O ícone do inicializador escolhido não pôde ser carregado.
+
+{0}</value>
+    <comment>{0} is an exception message</comment>
+  </data>
+  <data name="Menu.Shortcuts.ExtractIcons.Title" xml:space="preserve">
+    <value>Extrair ícones do Roblox para a pasta</value>
+  </data>
+  <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
+    <value>Permite que você use a variação de ícones Roblox do NINJAX para seus atalhos. [Veja como.]({0})</value>
+  </data>
+  <data name="Dialog.RegistryWriteError" xml:space="preserve">
+    <value>NINJAX não conseguiu escrever no registro do Windows. Um antivírus provavelmente está interferindo e causando problemas. Por favor, verifique se não há nada que restrinja a operação do NINJAX.</value>
+  </data>
+  <data name="About.Supporters.Monthly" xml:space="preserve">
+    <value>Mensalmente</value>
+  </data>
+  <data name="About.Supporters.OneOff" xml:space="preserve">
+    <value>Uma vez</value>
+  </data>
+  <data name="Menu.Bloxstrap.Description" xml:space="preserve">
+    <value>Configure opções relacionadas ao comportamento do NINJAX.</value>
+  </data>
+  <data name="Menu.Bloxstrap.Analytics.Title" xml:space="preserve">
+    <value>Habilitar o envio de análises</value>
+  </data>
+  <data name="Menu.Bloxstrap.Analytics.Description" xml:space="preserve">
+    <value>É anônimo e nada mau, eu prometo. Para saber o que coletamos e o porquê, veja nossa [política de privacidade]({0}).</value>
+  </data>
+  <data name="Common.Analytics" xml:space="preserve">
+    <value>Análises</value>
+  </data>
+  <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
+    <value>Redefinir tudo para os padrões</value>
+  </data>
+  <data name="Dialog.Exception.Report" xml:space="preserve">
+    <value>Fazer relatório</value>
+  </data>
+  <data name="Menu.TestMode" xml:space="preserve">
+    <value>Modo de teste</value>
+    <comment>See the prompt for more context</comment>
+  </data>
+  <data name="Menu.TestMode.Prompt" xml:space="preserve">
+    <value>O modo de teste facilita testar de forma iterativa como suas configurações afetam o Roblox.
+
+Enquanto ativo, ele iniciará o Roblox automaticamente após fechar as Configurações e reabrirá as Configurações após fechar o Roblox, em um ciclo até que você o desative.
+
+Gostaria de habilitar o modo de teste?</value>
+  </data>
+  <data name="About.Translators.Description" xml:space="preserve">
+    <value>Todas as traduções do Corestrap são colaborativas através do [Crowdin]({0}). Todos listados aqui são pessoas que gentilmente usaram seu tempo e esforço para ajudar a localizar o Corestrap. Um enorme agradecimento a todos!</value>
+  </data>
+  <data name="Common.Navigation.Install" xml:space="preserve">
+    <value>Instalar</value>
+    <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
+  </data>
+  <data name="Paths.Icons" xml:space="preserve">
+    <value>Ícones</value>
+    <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
+  </data>
+  <data name="Dialog.Exception.Version" xml:space="preserve">
+    <value>Versão {0}</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
+    <value>O NINJAX tentou atualizar o Roblox, mas não pode porque os arquivos do Roblox ainda estão em uso.
+
+Feche quaisquer aplicativos que possam estar usando os arquivos do Roblox e reinicie.</value>
+    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
+  </data>
+  <data name="FileTypes.ZipArchive" xml:space="preserve">
+    <value>Arquivo Zip</value>
+    <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
+  </data>
+  <data name="Common.Export" xml:space="preserve">
+    <value>Exportar</value>
+    <comment>Currently used under the "NINJAX" settings tab for the button to export diagnostic data</comment>
+  </data>
+  <data name="Menu.Bloxstrap.ExportData.Title" xml:space="preserve">
+    <value>Exportar dados de diagnóstico</value>
+  </data>
+  <data name="Menu.Bloxstrap.ExportData.Description" xml:space="preserve">
+    <value>Colete informações que podem ser enviadas online para solucionar um problema que você está tendo.</value>
+  </data>
+  <data name="Menu.Bloxstrap.ExportData.ExportConfig" xml:space="preserve">
+    <value>Configurações do NINJAX</value>
+    <comment>Label that appears next to a checkbox</comment>
+  </data>
+  <data name="Menu.Bloxstrap.ExportData.ExportLogs" xml:space="preserve">
+    <value>Todos os registros do NINJAX</value>
+    <comment>Label that appears next to a checkbox</comment>
+  </data>
+  <data name="App.OSDeprecation.Win7_81" xml:space="preserve">
+    <value>O Roblox não é mais compatível com o Windows 7 ou 8.1. Para continuar jogando, atualize para o Windows 10 ou uma versão mais recente.</value>
+  </data>
+  <data name="Bootstrapper.ExtractionFailed.Title" xml:space="preserve">
+    <value>Falha ao extrair arquivos</value>
+  </data>
+  <data name="Bootstrapper.ExtractionFailed.Message" xml:space="preserve">
+    <value>Algum conteúdo pode estar faltando. Force uma reinstalação do Roblox nas configurações para consertar isso.</value>
+  </data>
+  <data name="Bootstrapper.ModificationsFailed.Title" xml:space="preserve">
+    <value>Falha ao aplicar modificações</value>
+  </data>
+  <data name="Bootstrapper.ModificationsFailed.Message" xml:space="preserve">
+    <value>Nem todas as modificações estarão presentes nesta execução.</value>
+  </data>
+  <data name="Menu.About.Licenses.Apache" xml:space="preserve">
+    <value>Licença Apache 2.0</value>
+  </data>
+  <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
+    <value>Vazio</value>
+  </data>
+  <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
+    <value>Simples</value>
+  </data>
+  <data name="CustomTheme.Errors.InvalidRoot" xml:space="preserve">
+    <value>Raiz do tema XML não é {0}</value>
+    <comment>{0} is the element name (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.DialogAlreadyInitialised" xml:space="preserve">
+    <value>Diálogo personalizado já foi iniciado</value>
+  </data>
+  <data name="CustomTheme.Errors.TooManyElements" xml:space="preserve">
+    <value>Inicializadores personalizados podem ter no máximo {0} elementos, tem {1}</value>
+    <comment>{0} and {1} are numbers</comment>
+  </data>
+  <data name="CustomTheme.Errors.VersionNotSet" xml:space="preserve">
+    <value>Versão de {0} não está definida</value>
+    <comment>{0} is the element name (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.VersionNotNumber" xml:space="preserve">
+    <value>Versão de {0} não é um número</value>
+    <comment>{0} is the element name (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
+    <value>Versão {1} de {0} não é mais suportada</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the version number</comment>
+  </data>
+  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
+    <value>Versão {1} de {0} não é reconhecida</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the version number</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
+    <value>{0} não pode ter um elemento filho de {1}</value>
+    <comment>{0} and {1} are element names (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.UnknownElement" xml:space="preserve">
+    <value>Elemento desconhecido {0}</value>
+    <comment>{0} is the element name (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.XMLParseFailed" xml:space="preserve">
+    <value>Falha ao analisar o arquivo do tema: {0}</value>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeConversionError" xml:space="preserve">
+    <value>{0} tem {1} inválido: {2}</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the attribute name (e.g. Text), {2} is the error reason</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMissing" xml:space="preserve">
+    <value>Elemento {0} está faltando o atributo {1}</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the attribute name (e.g. Text)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeInvalidType" xml:space="preserve">
+    <value>{0}.{1} não é um {2} válido</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is the type name (e.g. string)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMustBeLargerThanMin" xml:space="preserve">
+    <value>{0}.{1} deve ser maior que {2}</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is a number</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMustBeSmallerThanMax" xml:space="preserve">
+    <value>{0}.{1} deve ser menor que {2}</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is a number</comment>
+  </data>
+  <data name="CustomTheme.Errors.UnknownEnumValue" xml:space="preserve">
+    <value>{0} Desconhecido {1} '{2}'</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the enum name (e.g. WindowCornerType), {2} is the value</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMultipleDefinitions" xml:space="preserve">
+    <value>{0} só pode ter um {1} definido</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the attribute name (e.g. Text)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMultipleChildren" xml:space="preserve">
+    <value>{0}.{1} só pode ter um elemento filho</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementMultipleChildren" xml:space="preserve">
+    <value>{0}. só pode ter um elemento filho</value>
+    <comment>{0} is the element name (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMissingChild" xml:space="preserve">
+    <value>{0}.{1} não possui seu elemento filho</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeParseError" xml:space="preserve">
+    <value>Não foi possível analisar {0}.{1} em um {2}</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is the type name (e.g. string)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeParseErrorNull" xml:space="preserve">
+    <value>{0}.{1} {2} é nulo</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is the type name (e.g. string)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeBlacklistedUriScheme" xml:space="preserve">
+    <value>{0}.{1} Usa um esquema proibido {2}</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is the URI scheme (e.g. http)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementTypeCreationFailed" xml:space="preserve">
+    <value>{0} falhou ao criar {1}: {2}</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the attribute name (e.g. Text), {2} is the error reason</comment>
+  </data>
+  <data name="CustomTheme.Editor.Title" xml:space="preserve">
+    <value>Editando "{0}"</value>
+  </data>
+  <data name="CustomTheme.Editor.Save.Success" xml:space="preserve">
+    <value>Tema salvo com sucesso!</value>
+  </data>
+  <data name="CustomTheme.Editor.Save.Error" xml:space="preserve">
+    <value>Ocorreu um erro ao salvar o seu tema.</value>
+  </data>
+  <data name="CustomTheme.Editor.ConfirmSave" xml:space="preserve">
+    <value>Salvar alterações em {0}?</value>
+  </data>
+  <data name="CustomTheme.Editor.Save" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="CustomTheme.Editor.Preview" xml:space="preserve">
+    <value>Pré-visualizar</value>
+  </data>
+  <data name="CustomTheme.Editor.OpenThemeDirectory" xml:space="preserve">
+    <value>Abrir pasta de temas</value>
+  </data>
+  <data name="Common.CreateNew" xml:space="preserve">
+    <value>Criar Novo</value>
+  </data>
+  <data name="Common.Import" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="CustomTheme.Add.Title" xml:space="preserve">
+    <value>Adicionar Tema Personalizado</value>
+  </data>
+  <data name="Common.Template" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.NameEmpty" xml:space="preserve">
+    <value>O nome não pode estar vazio</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.NameIllegalCharacters" xml:space="preserve">
+    <value>O nome contém caracteres inválidos</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.NameReserved" xml:space="preserve">
+    <value>Este nome não pode ser utilizado</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.Unknown" xml:space="preserve">
+    <value>Erro desconhecido</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.NameTaken" xml:space="preserve">
+    <value>Este nome já está em uso</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.FileNotZip" xml:space="preserve">
+    <value>O Arquivo deve ser um ZIP</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.ZipMissingThemeFile" xml:space="preserve">
+    <value>O arquivo de tema não foi encontrado no arquivo ZIP</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.ZipInvalidData" xml:space="preserve">
+    <value>Arquivo ZIP inválido ou corrompido</value>
+  </data>
+  <data name="CustomTheme.Errors.NoThemeSelected" xml:space="preserve">
+    <value>Nenhum tema personalizado selecionado</value>
+  </data>
+  <data name="CustomTheme.Errors.SetupFailed" xml:space="preserve">
+    <value>Falha ao configurar o inicializador personalizado: {0}.
+Revertendo para {1}.</value>
+    <comment>{0} is the error reason, {1} is the theme name (e.g. NINJAX (Classic))</comment>
+  </data>
+  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
+    <value>Nenhum tema personalizado selecionado.</value>
+  </data>
+  <data name="Common.Rename" xml:space="preserve">
+    <value>Renomear</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Menu.Appearance.CustomThemes.DeleteFailed" xml:space="preserve">
+    <value>Falha ao excluir o tema personalizado {0}: {1}</value>
+  </data>
+  <data name="Menu.Appearance.CustomThemes.RenameFailed" xml:space="preserve">
+    <value>Falha ao renomear o tema personalizado {0}: {1}</value>
+  </data>
+  <data name="Menu.Behaviour.BackgroundUpdates.Title" xml:space="preserve">
+    <value>Atualizações em segundo plano</value>
+  </data>
+  <data name="Menu.Behaviour.BackgroundUpdates.Description" xml:space="preserve">
+    <value>Atualize o Roblox em segundo plano em vez de bloquear a inicialização quando uma atualização estiver disponível. É necessário pelo menos 5GB de espaço de armazenamento livre para usar esse recurso.</value>
+  </data>
+  <data name="CustomTheme.Templates.Blank.UIElements" xml:space="preserve">
+    <value>Coloque os elementos UI aqui</value>
+  </data>
+  <data name="CustomTheme.Templates.Blank.MoreExamples" xml:space="preserve">
+    <value>Exemplos de inicializadores personalizados podem ser encontrados em {0}</value>
+  </data>
+  <data name="CustomTheme.Templates.Simple.MoreExamples" xml:space="preserve">
+    <value>Ache mais exemplos de inicializadores personalizados em {0}</value>
+  </data>
+  <data name="CustomTheme.DefaultName" xml:space="preserve">
+    <value>Tema Personalizado {0}</value>
+    <comment>{0} is a string (e.g. '1', '1-1234')</comment>
+  </data>
+  <data name="CustomTheme.Editor.Save.Success.Description" xml:space="preserve">
+    <value>Seu tema foi salvo!</value>
+  </data>
+  <data name="CustomTheme.Editor.Errors.PreviewFailed" xml:space="preserve">
+    <value>Falha ao pré-visualizar o tema: {0}</value>
+  </data>
+  <data name="Bootstrapper.Status.ShuttingDown" xml:space="preserve">
+    <value>Encerrando {product}</value>
+  </data>
+  <data name="LaunchMenu.RobloxCommunity" xml:space="preserve">
+    <value>Comunidade do Roblox</value>
+  </data>
+  <data name="Menu.FastFlagEditor.AllowlistInformation" xml:space="preserve">
+    <value>Devido à [atualização da lista de Fast Flags permitidas]({0}), a maioria das Fast Flags personalizadas não terá efeito no jogo.</value>
+  </data>
+  <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
+    <value>Iniciar o Roblox</value>
+  </data>
+  <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
+    <value>Iniciar o Roblox Studio</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer" xml:space="preserve">
+    <value>Iniciar em servidor privado</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Title" xml:space="preserve">
+    <value>Servidor privado</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Paste" xml:space="preserve">
+    <value>Cole o link aqui</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Hint" xml:space="preserve">
+    <value>Colou, o jogo já abre.</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Found" xml:space="preserve">
+    <value>Esse é o link que você tinha copiado.</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Join" xml:space="preserve">
+    <value>Entrar</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Invalid" xml:space="preserve">
+    <value>Isso não é link de servidor privado do Roblox.</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Recent" xml:space="preserve">
+    <value>Recentes</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Empty" xml:space="preserve">
+    <value>Os servidores em que você entrar por link ficam aqui.</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Rename" xml:space="preserve">
+    <value>Renomear</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Remove" xml:space="preserve">
+    <value>Tirar da lista</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Removed" xml:space="preserve">
+    <value>"{0}" saiu da lista.</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.Undo" xml:space="preserve">
+    <value>Desfazer</value>
+  </data>
+  <data name="LaunchMenu.PrivateServer.GameAndTime" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="LaunchMenu.Apps" xml:space="preserve">
+    <value>Apps junto</value>
+  </data>
+  <data name="LaunchMenu.Apps.Count" xml:space="preserve">
+    <value>Apps junto ({0})</value>
+  </data>
+  <data name="LaunchMenu.Apps.Title" xml:space="preserve">
+    <value>Apps junto com o Roblox</value>
+  </data>
+  <data name="LaunchMenu.MoreOptions" xml:space="preserve">
+    <value>Mais opções</value>
+  </data>
+  <data name="LaunchMenu.Back" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
+    <value>2015 (V1)</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V2" xml:space="preserve">
+    <value>2020 (V2)</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V4" xml:space="preserve">
+    <value>2023 (V4)</value>
+  </data>
+  <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
+    <value>Direct3D 10</value>
+  </data>
+  <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
+    <value>Direct3D 11</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
+    <value>Modo de renderização</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
+    <value>2023 (V4 + UI Nova)</value>
+  </data>
+  <data name="Common.Launch" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Menu.Performance.Title" xml:space="preserve">
+    <value>Desempenho</value>
+  </data>
+  <data name="Menu.Performance.Description" xml:space="preserve">
+    <value>Aplicado toda vez que o Roblox é aberto pelo NINJAX.</value>
+  </data>
+  <data name="Menu.Performance.Boost.Title" xml:space="preserve">
+    <value>Modo turbo</value>
+  </data>
+  <data name="Menu.Performance.Boost.Description" xml:space="preserve">
+    <value>Para PC fraco. Gráfico no mínimo, Direct3D 11 no lugar do Vulkan e o NINJAX se fecha quando o jogo abre. Sem histórico nem Discord.</value>
+  </data>
+  <data name="Menu.Performance.Boost.On" xml:space="preserve">
+    <value>Ligar</value>
+  </data>
+  <data name="Menu.Performance.Boost.Off" xml:space="preserve">
+    <value>Desfazer</value>
+  </data>
+  <data name="Menu.Performance.Boost.Done" xml:space="preserve">
+    <value>Modo turbo ligado. Clique em Salvar, feche o Roblox por completo (também perto do relógio) e abra de novo pelo {0}.</value>
+  </data>
+  <data name="Menu.Performance.FramerateCap.Title" xml:space="preserve">
+    <value>Limite de FPS</value>
+  </data>
+  <data name="Menu.Performance.FramerateCap.Description" xml:space="preserve">
+    <value>Muda o limite no arquivo de configurações do próprio Roblox. Ele precisa ter sido aberto pelo menos uma vez.</value>
+  </data>
+  <data name="Menu.Performance.FramerateCap.Unchanged" xml:space="preserve">
+    <value>Não mexer</value>
+  </data>
+  <data name="Menu.Performance.Gpu.Title" xml:space="preserve">
+    <value>Preferir a placa de vídeo mais forte</value>
+  </data>
+  <data name="Menu.Performance.Gpu.Description" xml:space="preserve">
+    <value>Só faz diferença em PCs com duas placas de vídeo, como notebooks.</value>
+  </data>
+  <data name="Menu.Performance.Fullscreen.Title" xml:space="preserve">
+    <value>Desativar otimizações de tela inteira</value>
+  </data>
+  <data name="Menu.Performance.Fullscreen.Description" xml:space="preserve">
+    <value>Pode reduzir o atraso dos comandos em tela cheia em alguns PCs. Desligue se trocar de janela ficar lento.</value>
+  </data>
+  <data name="Menu.Performance.Storage.Title" xml:space="preserve">
+    <value>Armazenamento</value>
+  </data>
+  <data name="Menu.Performance.AutoClean.Title" xml:space="preserve">
+    <value>Apagar registros antigos automaticamente</value>
+  </data>
+  <data name="Menu.Performance.AutoClean.Description" xml:space="preserve">
+    <value>Remove os registros do Roblox com mais de 7 dias ao abrir o jogo.</value>
+  </data>
+  <data name="Menu.Performance.Clean.Title" xml:space="preserve">
+    <value>Registros e temporários do Roblox</value>
+  </data>
+  <data name="Menu.Performance.Clean.Button" xml:space="preserve">
+    <value>Limpar agora</value>
+  </data>
+  <data name="Menu.Game.Title" xml:space="preserve">
+    <value>Jogo</value>
+  </data>
+  <data name="Menu.Game.Description" xml:space="preserve">
+    <value>As mesmas opções do menu do Roblox, e mais algumas. Só o que você mudar aqui é aplicado, toda vez que o Roblox abrir.</value>
+  </data>
+  <data name="Menu.Game.NotFound" xml:space="preserve">
+    <value>O Roblox ainda não criou o arquivo de configurações dele. Entre num jogo uma vez e volte aqui.</value>
+  </data>
+  <data name="Menu.Game.Controls.Title" xml:space="preserve">
+    <value>Controles</value>
+  </data>
+  <data name="Menu.Game.Sensitivity.Title" xml:space="preserve">
+    <value>Sensibilidade do mouse</value>
+  </data>
+  <data name="Menu.Game.Sensitivity.Description" xml:space="preserve">
+    <value>Com passos menores do que no menu do jogo.</value>
+  </data>
+  <data name="Menu.Game.ShiftLock.Title" xml:space="preserve">
+    <value>Shift Lock</value>
+  </data>
+  <data name="Menu.Game.ShiftLock.Description" xml:space="preserve">
+    <value>Permite travar a câmera com Shift nos jogos que aceitam.</value>
+  </data>
+  <data name="Menu.Game.Camera.Title" xml:space="preserve">
+    <value>Câmera</value>
+  </data>
+  <data name="Menu.Game.Camera.Default" xml:space="preserve">
+    <value>Padrão</value>
+  </data>
+  <data name="Menu.Game.Camera.Follow" xml:space="preserve">
+    <value>Seguir</value>
+  </data>
+  <data name="Menu.Game.Camera.Classic" xml:space="preserve">
+    <value>Clássica</value>
+  </data>
+  <data name="Menu.Game.Camera.Toggle" xml:space="preserve">
+    <value>Botão direito liga e desliga</value>
+  </data>
+  <data name="Menu.Game.InvertCamera.Title" xml:space="preserve">
+    <value>Inverter a câmera na vertical</value>
+  </data>
+  <data name="Menu.Game.Picture.Title" xml:space="preserve">
+    <value>Imagem e som</value>
+  </data>
+  <data name="Menu.Game.Quality.Title" xml:space="preserve">
+    <value>Qualidade gráfica</value>
+  </data>
+  <data name="Menu.Game.Quality.Description" xml:space="preserve">
+    <value>Um nível fixo impede o Roblox de mudar sozinho no meio do jogo.</value>
+  </data>
+  <data name="Menu.Game.Quality.Automatic" xml:space="preserve">
+    <value>Automática</value>
+  </data>
+  <data name="Menu.Game.Fullscreen.Title" xml:space="preserve">
+    <value>Abrir em tela cheia</value>
+  </data>
+  <data name="Menu.Game.Volume.Title" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Menu.Game.Interface.Title" xml:space="preserve">
+    <value>Interface</value>
+  </data>
+  <data name="Menu.Game.TextSize.Title" xml:space="preserve">
+    <value>Tamanho do texto</value>
+  </data>
+  <data name="Menu.Game.TextSize.Medium" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Menu.Game.TextSize.Large" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="Menu.Game.TextSize.Larger" xml:space="preserve">
+    <value>Maior</value>
+  </data>
+  <data name="Menu.Game.TextSize.Largest" xml:space="preserve">
+    <value>Enorme</value>
+  </data>
+  <data name="Menu.Game.Transparency.Title" xml:space="preserve">
+    <value>Transparência dos menus</value>
+  </data>
+  <data name="Menu.Game.ReducedMotion.Title" xml:space="preserve">
+    <value>Menos animações</value>
+  </data>
+  <data name="Menu.Game.ReducedMotion.Description" xml:space="preserve">
+    <value>Tira as animações dos menus do Roblox.</value>
+  </data>
+  <data name="Menu.Game.Stats.Title" xml:space="preserve">
+    <value>Estatísticas de desempenho</value>
+  </data>
+  <data name="Menu.Game.Stats.Description" xml:space="preserve">
+    <value>Memória, processador, ping e mais no topo da tela.</value>
+  </data>
+  <data name="Menu.Game.Reset.Title" xml:space="preserve">
+    <value>Voltar às opções do Roblox</value>
+  </data>
+  <data name="Menu.Game.Reset.Description" xml:space="preserve">
+    <value>Opções controladas por aqui: {0}. Os valores ficam como estão até você mudar no jogo.</value>
+  </data>
+  <data name="Menu.Game.Reset.None" xml:space="preserve">
+    <value>Nada nesta página está mudando o Roblox ainda.</value>
+  </data>
+  <data name="Menu.Game.Reset.Button" xml:space="preserve">
+    <value>Soltar</value>
+  </data>
+  <data name="Menu.Game.Roblox.Title" xml:space="preserve">
+    <value>Programa do Roblox</value>
+  </data>
+  <data name="Menu.Game.Background.Title" xml:space="preserve">
+    <value>Não deixar o Roblox em segundo plano</value>
+  </data>
+  <data name="Menu.Game.Background.Description" xml:space="preserve">
+    <value>Impede que ele abra com o Windows e que se esconda perto do relógio quando você fecha.</value>
+  </data>
+  <data name="Menu.Game.Rejoin.Title" xml:space="preserve">
+    <value>Voltar sozinho ao jogo</value>
+  </data>
+  <data name="Menu.Game.Rejoin.Description" xml:space="preserve">
+    <value>Entra de novo no mesmo servidor se você cair por inatividade ou pela internet. Não volta se você sair ou for expulso. Precisa do rastreamento de atividades.</value>
+  </data>
+  <data name="Menu.Game.WindowTitle.Title" xml:space="preserve">
+    <value>Título da janela</value>
+  </data>
+  <data name="Menu.Game.WindowTitle.Description" xml:space="preserve">
+    <value>Escreva {jogo} onde quiser o nome do jogo. Deixe vazio para não mudar.</value>
+  </data>
+  <data name="Menu.Game.Updates.Title" xml:space="preserve">
+    <value>Atualizações do Roblox</value>
+  </data>
+  <data name="Menu.Game.UpdateMode.Title" xml:space="preserve">
+    <value>Quando tiver versão nova</value>
+  </data>
+  <data name="Menu.Game.UpdateMode.Description" xml:space="preserve">
+    <value>O Roblox só aceita versão antiga por alguns dias. Quando ele recusar, escolha sempre atualizar.</value>
+  </data>
+  <data name="Menu.Game.UpdateMode.Always" xml:space="preserve">
+    <value>Sempre atualizar</value>
+  </data>
+  <data name="Menu.Game.UpdateMode.Ask" xml:space="preserve">
+    <value>Perguntar</value>
+  </data>
+  <data name="Menu.Game.UpdateMode.Never" xml:space="preserve">
+    <value>Não atualizar</value>
+  </data>
+  <data name="Menu.Game.PinnedVersion.Title" xml:space="preserve">
+    <value>Ficar numa versão</value>
+  </data>
+  <data name="Menu.Game.PinnedVersion.Description" xml:space="preserve">
+    <value>Para quem sabe o que está fazendo: version-0123456789abcdef. Vazio usa a mais nova.</value>
+  </data>
+  <data name="Menu.Game.PinnedVersion.Invalid" xml:space="preserve">
+    <value>Isto não é uma versão do Roblox. Tem que ser parecido com version-0123456789abcdef.</value>
+  </data>
+  <data name="Bootstrapper.UpdateMode.Ask" xml:space="preserve">
+    <value>Tem uma versão nova do Roblox. Atualizar agora?</value>
+  </data>
+  <data name="Bootstrapper.PinnedVersion.NotFound" xml:space="preserve">
+    <value>O Roblox não tem mais a {0} disponível, então a versão fixada foi desligada.</value>
+  </data>
+  <data name="Menu.Screen.Title" xml:space="preserve">
+    <value>Tela</value>
+  </data>
+  <data name="Menu.Screen.Description" xml:space="preserve">
+    <value>Só aparece com o Roblox em foco, e dá para mudar com o jogo aberto. Nada disto mexe no jogo.</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Title" xml:space="preserve">
+    <value>Mira</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Enabled" xml:space="preserve">
+    <value>Mostrar uma mira no meio da tela</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Enabled.Description" xml:space="preserve">
+    <value>Pode aumentar um pouquinho o atraso da imagem. Alguns jogos não permitem, então veja as regras antes.</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Shape" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Shape.Cross" xml:space="preserve">
+    <value>Cruz</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Shape.CrossDot" xml:space="preserve">
+    <value>Cruz com ponto</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Shape.Dot" xml:space="preserve">
+    <value>Ponto</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Shape.Circle" xml:space="preserve">
+    <value>Círculo</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Shape.CircleDot" xml:space="preserve">
+    <value>Círculo com ponto</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Color" xml:space="preserve">
+    <value>Cor</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Size" xml:space="preserve">
+    <value>Tamanho: {0}</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Thickness" xml:space="preserve">
+    <value>Espessura: {0}</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Gap" xml:space="preserve">
+    <value>Vão no meio: {0}</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Opacity" xml:space="preserve">
+    <value>Opacidade: {0}%</value>
+  </data>
+  <data name="Menu.Screen.Crosshair.Outline" xml:space="preserve">
+    <value>Contorno preto</value>
+  </data>
+  <data name="Menu.Screen.Clock.Title" xml:space="preserve">
+    <value>Relógio</value>
+  </data>
+  <data name="Menu.Screen.Clock.Enabled" xml:space="preserve">
+    <value>Mostrar a hora por cima do jogo</value>
+  </data>
+  <data name="Menu.Screen.Clock.Session.Title" xml:space="preserve">
+    <value>Mostrar também há quanto tempo está jogando</value>
+  </data>
+  <data name="Menu.Screen.Clock.Session.Description" xml:space="preserve">
+    <value>Precisa do rastreamento de atividades, em Integrações.</value>
+  </data>
+  <data name="Menu.Screen.Clock.Corner" xml:space="preserve">
+    <value>Canto</value>
+  </data>
+  <data name="Menu.Screen.Clock.Corner.BottomLeft" xml:space="preserve">
+    <value>Embaixo, à esquerda</value>
+  </data>
+  <data name="Menu.Screen.Clock.Corner.BottomRight" xml:space="preserve">
+    <value>Embaixo, à direita</value>
+  </data>
+  <data name="Menu.Screen.Clock.Corner.TopLeft" xml:space="preserve">
+    <value>Em cima, à esquerda</value>
+  </data>
+  <data name="Menu.Screen.Clock.Corner.TopRight" xml:space="preserve">
+    <value>Em cima, à direita</value>
+  </data>
+  <data name="Menu.Screen.Clock.Size" xml:space="preserve">
+    <value>Tamanho do texto</value>
+  </data>
+  <data name="Menu.Screen.Colors.Title" xml:space="preserve">
+    <value>Cores</value>
+  </data>
+  <data name="Menu.Screen.Colors.Description" xml:space="preserve">
+    <value>Vale para a tela inteira enquanto o Roblox está em foco, e volta ao normal quando você sai dele.</value>
+  </data>
+  <data name="Menu.Screen.Colors.Saturation" xml:space="preserve">
+    <value>Saturação</value>
+  </data>
+  <data name="Menu.Screen.Colors.Contrast" xml:space="preserve">
+    <value>Contraste</value>
+  </data>
+  <data name="Menu.Screen.Colors.Temperature" xml:space="preserve">
+    <value>Temperatura</value>
+  </data>
+  <data name="Menu.Screen.Colors.Temperature.Description" xml:space="preserve">
+    <value>Azulada para a esquerda, amarelada para a direita.</value>
+  </data>
+  <data name="Menu.Screen.Colors.Test.Title" xml:space="preserve">
+    <value>Ver como fica</value>
+  </data>
+  <data name="Menu.Screen.Colors.Test.Description" xml:space="preserve">
+    <value>Muda a tela por 5 segundos.</value>
+  </data>
+  <data name="Menu.Screen.Colors.Test.Button" xml:space="preserve">
+    <value>Testar</value>
+  </data>
+  <data name="Menu.Screen.Colors.Test.Failed" xml:space="preserve">
+    <value>O Windows não deixou mudar as cores neste PC.</value>
+  </data>
+  <data name="Menu.Screen.Colors.Reset" xml:space="preserve">
+    <value>Voltar ao normal</value>
+  </data>
+  <data name="Menu.Screen.Resolution.Title" xml:space="preserve">
+    <value>Resolução</value>
+  </data>
+  <data name="Menu.Screen.Resolution.Header" xml:space="preserve">
+    <value>Resolução da tela enquanto joga</value>
+  </data>
+  <data name="Menu.Screen.Resolution.Description" xml:space="preserve">
+    <value>Uma menor dá mais FPS. Volta ao normal quando o Roblox fecha. Para esticar a imagem, ligue a escala em tela cheia no painel da placa de vídeo.</value>
+  </data>
+  <data name="Menu.Screen.Resolution.Unchanged" xml:space="preserve">
+    <value>Não mudar</value>
+  </data>
+  <data name="Menu.Performance.Cores.Title" xml:space="preserve">
+    <value>Limite de processador</value>
+  </data>
+  <data name="Menu.Performance.Cores.Description" xml:space="preserve">
+    <value>Deixa os outros núcleos livres para gravar, transmitir ou usar outros programas. Menos núcleos pode baixar o FPS.</value>
+  </data>
+  <data name="Menu.Performance.Cores.All" xml:space="preserve">
+    <value>Tudo</value>
+  </data>
+  <data name="Menu.Performance.Cores.Count" xml:space="preserve">
+    <value>{0} de {1} threads</value>
+  </data>
+  <data name="Menu.Performance.Trim.Title" xml:space="preserve">
+    <value>Soltar memória fora do jogo</value>
+  </data>
+  <data name="Menu.Performance.Trim.Description" xml:space="preserve">
+    <value>Depois de um minuto com outra janela na frente. O jogo pode dar uma travadinha quando você voltar.</value>
+  </data>
+  <data name="Menu.Performance.CrashHandler.Title" xml:space="preserve">
+    <value>Fechar o relatório de erros</value>
+  </data>
+  <data name="Menu.Performance.CrashHandler.Description" xml:space="preserve">
+    <value>É um segundo programa que o Roblox deixa aberto só para enviar relatório quando ele trava.</value>
+  </data>
+  <data name="Menu.Appearance.Accent.Custom" xml:space="preserve">
+    <value>Minha cor</value>
+  </data>
+  <data name="Menu.Appearance.CustomAccent.Title" xml:space="preserve">
+    <value>Minha cor</value>
+  </data>
+  <data name="Menu.Appearance.CustomAccent.Description" xml:space="preserve">
+    <value>O texto se ajusta sozinho para sempre dar para ler.</value>
+  </data>
+  <data name="Menu.Appearance.Background.Title" xml:space="preserve">
+    <value>Imagem de fundo</value>
+  </data>
+  <data name="Menu.Appearance.Background.Description" xml:space="preserve">
+    <value>Aparece atrás desta janela.</value>
+  </data>
+  <data name="Menu.Appearance.Background.Opacity" xml:space="preserve">
+    <value>Força da imagem</value>
+  </data>
+  <data name="Menu.Appearance.MenuAnimations.Title" xml:space="preserve">
+    <value>Animações do menu inicial</value>
+  </data>
+  <data name="Menu.Appearance.MenuAnimations.Description" xml:space="preserve">
+    <value>A faixa no vento, o corte de espada e as transições.</value>
+  </data>
+  <data name="Menu.Appearance.Background.Invalid" xml:space="preserve">
+    <value>Não dá para abrir esta imagem.</value>
+  </data>
+  <data name="Menu.Mods.DeathSound.Title" xml:space="preserve">
+    <value>Som de morte</value>
+  </data>
+  <data name="Menu.Mods.DeathSound.Description" xml:space="preserve">
+    <value>Qualquer arquivo .ogg.</value>
+  </data>
+  <data name="Menu.Mods.DeathSound.Invalid" xml:space="preserve">
+    <value>Isto não é um arquivo OGG. Renomear um MP3 não funciona, tem que converter.</value>
+  </data>
+  <data name="Menu.Mods.ShiftLock.Title" xml:space="preserve">
+    <value>Imagem do Shift Lock</value>
+  </data>
+  <data name="Menu.Mods.ShiftLock.Description" xml:space="preserve">
+    <value>Qualquer PNG. Maior que 64 pixels é reduzido.</value>
+  </data>
+  <data name="Menu.Mods.Moon.Title" xml:space="preserve">
+    <value>Imagem da lua</value>
+  </data>
+  <data name="Menu.Mods.Moon.Description" xml:space="preserve">
+    <value>PNG ou JPG. Preto e transparente somem no céu. Jogo com lua própria, tipo o Blox Fruits, não muda.</value>
+  </data>
+  <data name="Enums.CursorType.Dot" xml:space="preserve">
+    <value>Ponto</value>
+  </data>
+  <data name="Enums.CursorType.Cross" xml:space="preserve">
+    <value>Mira</value>
+  </data>
+  <data name="Enums.CursorType.Ring" xml:space="preserve">
+    <value>Anel</value>
+  </data>
+  <data name="Menu.History.Shortcut" xml:space="preserve">
+    <value>Atalho</value>
+  </data>
+  <data name="Menu.History.Shortcut.Created" xml:space="preserve">
+    <value>O atalho de {0} está na sua área de trabalho.</value>
+  </data>
+  <data name="Menu.History.Shortcut.Failed" xml:space="preserve">
+    <value>Não deu para criar o atalho: {0}</value>
+  </data>
+  <data name="Menu.History.Flags.Usual" xml:space="preserve">
+    <value>Flags normais</value>
+  </data>
+  <data name="Menu.History.Flags.Tooltip" xml:space="preserve">
+    <value>Perfil de FastFlags deste jogo. Vale quando você abre direto nele, por aqui, pelo site ou por um atalho.</value>
+  </data>
+  <data name="Menu.Performance.Clean.Usage" xml:space="preserve">
+    <value>{0} arquivos, {1} MB</value>
+  </data>
+  <data name="Menu.Performance.Clean.RobloxRunning" xml:space="preserve">
+    <value>Feche o Roblox antes de limpar.</value>
+  </data>
+  <data name="Menu.Performance.Clean.Done" xml:space="preserve">
+    <value>{0} arquivos apagados, {1} MB liberados.</value>
+  </data>
+  <data name="Menu.Behaviour.DownloadThreads.Title" xml:space="preserve">
+    <value>Downloads simultâneos</value>
+  </data>
+  <data name="Menu.Behaviour.DownloadThreads.Description" xml:space="preserve">
+    <value>Quantos pacotes do Roblox são baixados ao mesmo tempo. Use 1 se a sua internet for instável.</value>
+  </data>
+  <data name="Menu.Appearance.Accent.Title" xml:space="preserve">
+    <value>Cor de destaque</value>
+  </data>
+  <data name="Menu.Appearance.Accent.Red" xml:space="preserve">
+    <value>Vermelho</value>
+  </data>
+  <data name="Menu.Appearance.Accent.System" xml:space="preserve">
+    <value>Cor do Windows</value>
+  </data>
+  <data name="Menu.FastFlags.QuickSetup.Title" xml:space="preserve">
+    <value>Configurações prontas</value>
+  </data>
+  <data name="Menu.FastFlags.QuickSetup.Description" xml:space="preserve">
+    <value>Preenche as opções abaixo. Só usa flags que o Roblox aceita e não mexe nas suas outras flags.</value>
+  </data>
+  <data name="Menu.FastFlags.QuickSetup.LowEnd" xml:space="preserve">
+    <value>PC fraco</value>
+  </data>
+  <data name="Menu.FastFlags.QuickSetup.Balanced" xml:space="preserve">
+    <value>Equilibrado</value>
+  </data>
+  <data name="Menu.FastFlags.QuickSetup.Quality" xml:space="preserve">
+    <value>Qualidade</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.Renderer.Title" xml:space="preserve">
+    <value>Renderizador</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.Renderer.Description" xml:space="preserve">
+    <value>Volte para automático se o Roblox fechar sozinho ou ficar com a tela preta.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.QualityLevel.Title" xml:space="preserve">
+    <value>Travar nível de qualidade gráfica</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.QualityLevel.Description" xml:space="preserve">
+    <value>Passa por cima da barra de gráficos do jogo. Níveis baixos também diminuem a distância de visão.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.GraySky.Title" xml:space="preserve">
+    <value>Céu cinza liso</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.Grass.Title" xml:space="preserve">
+    <value>Remover grama do terreno</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.PauseVoxelizer.Title" xml:space="preserve">
+    <value>Congelar iluminação por voxels</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.PauseVoxelizer.Description" xml:space="preserve">
+    <value>Diminui o trabalho de iluminação. As sombras podem ficar erradas em alguns jogos.</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.Title" xml:space="preserve">
+    <value>Meus perfis</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.Description" xml:space="preserve">
+    <value>Salve todas as suas flags atuais com um nome e troque entre elas quando quiser.</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.Load" xml:space="preserve">
+    <value>Carregar</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.SaveAs" xml:space="preserve">
+    <value>Salvar como</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.NamePlaceholder" xml:space="preserve">
+    <value>Nome do perfil</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.InvalidName" xml:space="preserve">
+    <value>Use só letras, números, espaços e . _ - ( ) no nome, com até 60 caracteres.</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.Overwrite" xml:space="preserve">
+    <value>Já existe um perfil chamado '{0}'. Substituir?</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.ConfirmDelete" xml:space="preserve">
+    <value>Excluir o perfil '{0}'?</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.Loaded" xml:space="preserve">
+    <value>Perfil '{0}' carregado. Clique em Salvar para aplicar.</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.Failed" xml:space="preserve">
+    <value>Não foi possível usar o perfil: {0}</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Status" xml:space="preserve">
+    <value>Roblox Player</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Status.Accepted" xml:space="preserve">
+    <value>Aceita</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Status.Ignored" xml:space="preserve">
+    <value>Ignorada</value>
+  </data>
+  <data name="Menu.FastFlagEditor.RemoveIgnored" xml:space="preserve">
+    <value>Remover ignoradas</value>
+  </data>
+  <data name="Menu.FastFlagEditor.RemoveIgnored.Confirm" xml:space="preserve">
+    <value>Remover as flags que o Roblox Player ignora ({0})? O Roblox Studio ainda consegue usá-las. (Lista de {1})</value>
+  </data>
+  <data name="Menu.FastFlagEditor.RemoveIgnored.None" xml:space="preserve">
+    <value>Não há flags ignoradas.</value>
+  </data>
+  <data name="Menu.Bloxstrap.Import.Title" xml:space="preserve">
+    <value>Importar de outro inicializador</value>
+  </data>
+  <data name="Menu.Bloxstrap.Import.Description" xml:space="preserve">
+    <value>Copia as configurações, mods, flags e temas dele. A instalação original não é alterada.</value>
+  </data>
+  <data name="Menu.Bloxstrap.Import.Confirm" xml:space="preserve">
+    <value>Isso vai substituir as suas configurações atuais pelas de:
+{0}
+
+Continuar?</value>
+  </data>
+  <data name="Menu.Bloxstrap.Import.ConfirmPartial" xml:space="preserve">
+    <value>Isso traz os mods, FastFlags, temas, programas e opções que o {0} tem em comum com o NINJAX. O que você tiver com o mesmo nome é trocado, e o resto fica como está.
+
+Continuar?</value>
+  </data>
+  <data name="Menu.Bloxstrap.Import.Done" xml:space="preserve">
+    <value>Configurações importadas. O NINJAX vai fechar para carregá-las na próxima abertura.</value>
+  </data>
+  <data name="Menu.Bloxstrap.Import.Failed" xml:space="preserve">
+    <value>Não foi possível importar as configurações: {0}</value>
+  </data>
+  <data name="Installer.Welcome.NINJAX" xml:space="preserve">
+    <value>Boas-vindas ao NINJAX!
+
+Ele substitui o inicializador padrão do Roblox e adiciona mods, configurações do motor, temas e opções de desempenho. É baseado no {0}, projeto de código aberto com licença MIT, e não tem ligação com ele nem com a Roblox.
+
+Nenhum dado de uso é enviado para nós.</value>
+  </data>
+  <data name="Menu.About.BasedOn" xml:space="preserve">
+    <value>Baseado no [Bloxstrap / Corestrap]({0}) v2.12.0, de pizzaboxer e colaboradores (licença MIT).</value>
+  </data>
+  <data name="Common.Settings" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Common.Time.Now" xml:space="preserve">
+    <value>agora</value>
+  </data>
+  <data name="Common.Time.Minutes" xml:space="preserve">
+    <value>há {0} min</value>
+  </data>
+  <data name="Common.Time.Hours" xml:space="preserve">
+    <value>há {0} h</value>
+  </data>
+  <data name="Common.Time.Yesterday" xml:space="preserve">
+    <value>ontem</value>
+  </data>
+  <data name="Common.Time.Days" xml:space="preserve">
+    <value>há {0} dias</value>
+  </data>
+  <data name="Menu.Apps.Title" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="Menu.Apps.Description" xml:space="preserve">
+    <value>Abrem sozinhos toda vez que o Roblox abre. Pode ser um programa, um script .ahk ou qualquer outro arquivo.</value>
+  </data>
+  <data name="Menu.Apps.Running" xml:space="preserve">
+    <value>O que já estiver aberto não abre de novo.</value>
+  </data>
+  <data name="Menu.Apps.Add" xml:space="preserve">
+    <value>Adicionar app</value>
+  </data>
+  <data name="Menu.Apps.Empty" xml:space="preserve">
+    <value>Nenhum app ainda. Adicione um ou arraste o arquivo para cá.</value>
+  </data>
+  <data name="Menu.Apps.Missing" xml:space="preserve">
+    <value>Arquivo não encontrado</value>
+  </data>
+  <data name="Menu.Apps.File" xml:space="preserve">
+    <value>Arquivo</value>
+  </data>
+  <data name="Menu.Apps.Edit" xml:space="preserve">
+    <value>Alterar</value>
+  </data>
+  <data name="Menu.Apps.AutoClose.Title" xml:space="preserve">
+    <value>Fechar junto com o Roblox</value>
+  </data>
+  <data name="Menu.Apps.AutoClose.Description" xml:space="preserve">
+    <value>Pede para o app fechar, como se você clicasse no X dele.</value>
+  </data>
+  <data name="Menu.Apps.Open" xml:space="preserve">
+    <value>Abrir agora</value>
+  </data>
+  <data name="Menu.Apps.OpenFailed" xml:space="preserve">
+    <value>Não deu para abrir "{0}".
+
+{1}</value>
+  </data>
+  <data name="Menu.Apps.Failed" xml:space="preserve">
+    <value>Não abriu junto: {0}</value>
+  </data>
+  <data name="Common.RobloxPlayer" xml:space="preserve">
+    <value>Roblox Player</value>
+  </data>
+  <data name="Common.RobloxStudio" xml:space="preserve">
+    <value>Roblox Studio</value>
+  </data>
+  <data name="Menu.FastFlags.Notice" xml:space="preserve">
+    <value>Estas opções podem mudar ou parar de funcionar a qualquer momento. [Saiba mais]({0})</value>
+  </data>
+  <data name="Dialog.Exception.Info.Maintenance" xml:space="preserve">
+    <value>Esse problema pode já ter solução na [Wiki]({0}) do projeto original (em inglês). Se não tiver e o erro continuar, tente reinstalar o {1}.</value>
+  </data>
+  <data name="Menu.History.Title" xml:space="preserve">
+    <value>Histórico</value>
+  </data>
+  <data name="Menu.History.Description" xml:space="preserve">
+    <value>Quanto tempo você jogou cada jogo. Fica guardado só neste computador.</value>
+  </data>
+  <data name="Menu.History.Enabled.Title" xml:space="preserve">
+    <value>Salvar tempo jogado</value>
+  </data>
+  <data name="Menu.History.Enabled.Description" xml:space="preserve">
+    <value>Precisa do rastreamento de atividades, na página de integrações.</value>
+  </data>
+  <data name="Menu.History.Total" xml:space="preserve">
+    <value>Total: {0} em {1} jogos</value>
+  </data>
+  <data name="Menu.History.Clear" xml:space="preserve">
+    <value>Apagar histórico</value>
+  </data>
+  <data name="Menu.History.Clear.Confirm" xml:space="preserve">
+    <value>Apagar todo o seu histórico de jogos?</value>
+  </data>
+  <data name="Menu.History.Empty" xml:space="preserve">
+    <value>Nada por aqui ainda. Jogue algo pelo NINJAX e volte.</value>
+  </data>
+  <data name="Menu.History.Entry" xml:space="preserve">
+    <value>{0} • partidas: {1} • última vez em {2}</value>
+  </data>
+  <data name="Menu.History.Unknown" xml:space="preserve">
+    <value>Jogo {0}</value>
+  </data>
+  <data name="Menu.History.Play" xml:space="preserve">
+    <value>Jogar</value>
+  </data>
+  <data name="Menu.Performance.Priority.Title" xml:space="preserve">
+    <value>Prioridade do Roblox</value>
+  </data>
+  <data name="Menu.Performance.Priority.Description" xml:space="preserve">
+    <value>Ajuda quando outros programas estão usando o processador. Em Alta, eles e chamadas de voz podem engasgar.</value>
+  </data>
+  <data name="Menu.Performance.Priority.AboveNormal" xml:space="preserve">
+    <value>Acima do normal</value>
+  </data>
+  <data name="Menu.Performance.Priority.High" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="Menu.Performance.PowerPlan.Title" xml:space="preserve">
+    <value>Plano de alto desempenho enquanto joga</value>
+  </data>
+  <data name="Menu.Performance.PowerPlan.Description" xml:space="preserve">
+    <value>O seu plano atual volta quando o Roblox fecha. Gasta mais energia.</value>
+  </data>
+  <data name="Menu.Mods.CustomCursor.Title" xml:space="preserve">
+    <value>Cursor personalizado</value>
+  </data>
+  <data name="Menu.Mods.CustomCursor.Description" xml:space="preserve">
+    <value>Qualquer imagem PNG. Ela é ajustada para 64x64, e o clique acontece no centro dela.</value>
+  </data>
+  <data name="Menu.Mods.CustomCursor.Invalid" xml:space="preserve">
+    <value>Não foi possível abrir essa imagem.</value>
+  </data>
+  <data name="Menu.Integrations.DiscordAppId.Title" xml:space="preserve">
+    <value>ID do seu aplicativo do Discord</value>
+  </data>
+  <data name="Menu.Integrations.DiscordAppId.Description" xml:space="preserve">
+    <value>Muda o nome que aparece no seu perfil. Crie um no [portal de desenvolvedores do Discord](https://discord.com/developers/applications). Deixe vazio para usar o padrão.</value>
+  </data>
+  <data name="Menu.Integrations.DiscordAppId.Invalid" xml:space="preserve">
+    <value>O ID precisa ter de 17 a 20 números.</value>
+  </data>
+  <data name="Menu.Performance.Windows.Title" xml:space="preserve">
+    <value>Windows enquanto joga</value>
+  </data>
+  <data name="Menu.Performance.Recording.Title" xml:space="preserve">
+    <value>Desativar gravação em segundo plano</value>
+  </data>
+  <data name="Menu.Performance.Recording.Description" xml:space="preserve">
+    <value>Desliga as capturas da Xbox Game Bar. Não use se você grava por ela.</value>
+  </data>
+  <data name="Menu.Performance.GameMode.Title" xml:space="preserve">
+    <value>Ligar o Modo de Jogo</value>
+  </data>
+  <data name="Menu.Performance.GameMode.Description" xml:space="preserve">
+    <value>O Windows dá prioridade ao jogo e segura as atualizações.</value>
+  </data>
+  <data name="Menu.Performance.Mouse.Title" xml:space="preserve">
+    <value>Desativar aceleração do mouse</value>
+  </data>
+  <data name="Menu.Performance.Mouse.Description" xml:space="preserve">
+    <value>O mesmo movimento da mão sempre gira a câmera a mesma distância. Volta ao normal quando o Roblox fecha.</value>
+  </data>
+  <data name="Menu.Performance.Screen.Title" xml:space="preserve">
+    <value>Não deixar a tela apagar</value>
+  </data>
+  <data name="Menu.Performance.Screen.Description" xml:space="preserve">
+    <value>Impede o PC de suspender enquanto o Roblox está aberto.</value>
+  </data>
+  <data name="Menu.Performance.Background.Title" xml:space="preserve">
+    <value>Diminuir a prioridade de outros programas</value>
+  </data>
+  <data name="Menu.Performance.Background.Description" xml:space="preserve">
+    <value>Eles continuam abertos, mas dão passagem para o jogo. Volta ao normal quando o Roblox fecha.</value>
+  </data>
+  <data name="Menu.Performance.BackgroundList.Title" xml:space="preserve">
+    <value>Programas que dão passagem</value>
+  </data>
+  <data name="Menu.Performance.BackgroundList.Description" xml:space="preserve">
+    <value>Nomes dos processos separados por vírgula.</value>
+  </data>
+  <data name="Menu.Keyboard.Title" xml:space="preserve">
+    <value>Teclado</value>
+  </data>
+  <data name="Menu.Keyboard.Description" xml:space="preserve">
+    <value>Só funciona com a janela do Roblox em foco. Em qualquer outro lugar o teclado fica normal.</value>
+  </data>
+  <data name="Menu.Keyboard.Warning" xml:space="preserve">
+    <value>Alguns jogos proíbem macro e Snap Tap e podem punir ou banir. Veja as regras do jogo antes de usar.</value>
+  </data>
+  <data name="Menu.Keyboard.Enabled.Title" xml:space="preserve">
+    <value>Usar funções do teclado</value>
+  </data>
+  <data name="Menu.Keyboard.Enabled.Description" xml:space="preserve">
+    <value>Depois de salvar, as mudanças valem até com o jogo aberto.</value>
+  </data>
+  <data name="Menu.Keyboard.Pause.Title" xml:space="preserve">
+    <value>Tecla para pausar e voltar</value>
+  </data>
+  <data name="Menu.Keyboard.Pause.Description" xml:space="preserve">
+    <value>Aperte antes de escrever no chat. Bipe grave é pausado, bipe agudo é ligado.</value>
+  </data>
+  <data name="Menu.Keyboard.Snap.Horizontal" xml:space="preserve">
+    <value>Snap Tap: A e D</value>
+  </data>
+  <data name="Menu.Keyboard.Snap.Vertical" xml:space="preserve">
+    <value>Snap Tap: W e S</value>
+  </data>
+  <data name="Menu.Keyboard.Snap.Description" xml:space="preserve">
+    <value>Com as duas apertadas, vale a última. Ao soltar essa, a outra volta.</value>
+  </data>
+  <data name="Menu.Keyboard.WinKey.Title" xml:space="preserve">
+    <value>Bloquear a tecla Windows</value>
+  </data>
+  <data name="Menu.Keyboard.WinKey.Description" xml:space="preserve">
+    <value>Para não minimizar o jogo sem querer.</value>
+  </data>
+  <data name="Menu.Keyboard.Sticky.Title" xml:space="preserve">
+    <value>Bloquear o aviso das Teclas de Aderência</value>
+  </data>
+  <data name="Menu.Keyboard.Sticky.Description" xml:space="preserve">
+    <value>Aquele que aparece ao apertar Shift cinco vezes. Vale a partir da próxima vez que o Roblox abrir.</value>
+  </data>
+  <data name="Menu.Keyboard.Macros.Title" xml:space="preserve">
+    <value>Minhas teclas</value>
+  </data>
+  <data name="Menu.Keyboard.Macros.Add" xml:space="preserve">
+    <value>Adicionar tecla</value>
+  </data>
+  <data name="Menu.Keyboard.Macros.Empty" xml:space="preserve">
+    <value>Nenhuma tecla ainda. Adicione uma e escolha o que ela faz.</value>
+  </data>
+  <data name="Menu.Keyboard.Capture" xml:space="preserve">
+    <value>Aperte uma tecla...</value>
+  </data>
+  <data name="Menu.Keyboard.None" xml:space="preserve">
+    <value>Nenhuma</value>
+  </data>
+  <data name="Menu.Keyboard.Duplicate" xml:space="preserve">
+    <value>'{0}' já está em uso no Teclado.</value>
+  </data>
+  <data name="Menu.Keyboard.NotAllowed" xml:space="preserve">
+    <value>Esc, Windows, Ctrl e Alt não podem ser usadas aqui, nem os botões principais do mouse como gatilho.</value>
+  </data>
+  <data name="Menu.Keyboard.Count" xml:space="preserve">
+    <value>Toques por aperto: {0}</value>
+  </data>
+  <data name="Menu.Keyboard.Interval" xml:space="preserve">
+    <value>Tempo entre toques: {0} ms</value>
+  </data>
+  <data name="Menu.Keyboard.Interval.None" xml:space="preserve">
+    <value>Tempo entre toques: tudo de uma vez</value>
+  </data>
+  <data name="Menu.Keyboard.Interval.Hint" xml:space="preserve">
+    <value>Se o jogo só perceber alguns toques, aumente o tempo entre eles.</value>
+  </data>
+  <data name="Menu.Keyboard.Target" xml:space="preserve">
+    <value>Vira</value>
+  </data>
+  <data name="Menu.Keyboard.Action.BoostTap" xml:space="preserve">
+    <value>Boost Tap</value>
+  </data>
+  <data name="Menu.Keyboard.Action.RapidFire" xml:space="preserve">
+    <value>Repetir enquanto segura</value>
+  </data>
+  <data name="Menu.Keyboard.Action.ToggleHold" xml:space="preserve">
+    <value>Aperta e trava, aperta e solta</value>
+  </data>
+  <data name="Menu.Keyboard.Action.Remap" xml:space="preserve">
+    <value>Virar outra tecla</value>
+  </data>
+  <data name="Menu.Keyboard.Test.Title" xml:space="preserve">
+    <value>Teste aqui</value>
+  </data>
+  <data name="Menu.Keyboard.Test.Description" xml:space="preserve">
+    <value>Clique na caixa e use suas teclas. Funciona igual no jogo, mesmo antes de salvar.</value>
+  </data>
+  <data name="Menu.Keyboard.Test.Result" xml:space="preserve">
+    <value>Toques recebidos: {0}   Apertadas agora: {1}</value>
+  </data>
+  <data name="Menu.Keyboard.Tab.Keys" xml:space="preserve">
+    <value>Teclas</value>
+  </data>
+  <data name="Menu.Keyboard.Tab.Combos" xml:space="preserve">
+    <value>Combos</value>
+  </data>
+  <data name="Menu.Keyboard.Tab.Delays" xml:space="preserve">
+    <value>Delays</value>
+  </data>
+  <data name="Menu.Keyboard.Tab.Options" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Menu.Keyboard.Mouse.Left" xml:space="preserve">
+    <value>Clique</value>
+  </data>
+  <data name="Menu.Keyboard.Mouse.Right" xml:space="preserve">
+    <value>Clique direito</value>
+  </data>
+  <data name="Menu.Keyboard.Mouse.Middle" xml:space="preserve">
+    <value>Botão do meio</value>
+  </data>
+  <data name="Menu.Keyboard.Mouse.Side" xml:space="preserve">
+    <value>Mouse {0}</value>
+  </data>
+  <data name="Menu.Keyboard.CaptureAny" xml:space="preserve">
+    <value>Tecla ou mouse...</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Title" xml:space="preserve">
+    <value>Meus combos</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Description" xml:space="preserve">
+    <value>Um aperto manda vários toques em ordem. Clique no gatilho para usar qualquer tecla ou botão do mouse.</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Add" xml:space="preserve">
+    <value>Novo combo</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Empty" xml:space="preserve">
+    <value>Nenhum combo ainda. Crie um ou traga os do Blox Fruits.</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.NewName" xml:space="preserve">
+    <value>Combo {0}</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.NoSteps" xml:space="preserve">
+    <value>Sem passos ainda</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.NoTrigger" xml:space="preserve">
+    <value>Escolher gatilho</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Mode" xml:space="preserve">
+    <value>Como funciona</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Steps" xml:space="preserve">
+    <value>Passos</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.AddKey" xml:space="preserve">
+    <value>Tecla</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.AddClick" xml:space="preserve">
+    <value>Clique</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.AddWait" xml:space="preserve">
+    <value>Espera</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.TooMany" xml:space="preserve">
+    <value>Um combo pode ter até {0} passos.</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Mode.Once" xml:space="preserve">
+    <value>Um combo por clique</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Mode.WhileHeld" xml:space="preserve">
+    <value>Repete enquanto segura</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Mode.Toggle" xml:space="preserve">
+    <value>Um aperto liga, outro desliga</value>
+  </data>
+  <data name="Menu.Keyboard.Combos.Interval" xml:space="preserve">
+    <value>Tempo entre os toques</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.Title" xml:space="preserve">
+    <value>Blox Fruits</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.Description" xml:space="preserve">
+    <value>Anti Ken, C Long, FZ, FX, Spam de R, auto clique e Z X C F T E repetindo enquanto segura. O C Long e o auto clique começam desligados.</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.Rules" xml:space="preserve">
+    <value>A desenvolvedora diz que auto clique não é punido por enquanto, e não fala nada sobre combo. No PvP, outros jogadores podem denunciar.</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.Add" xml:space="preserve">
+    <value>Trazer tudo</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.Restore" xml:space="preserve">
+    <value>Voltar ao padrão</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.Conflict" xml:space="preserve">
+    <value>O pacote usa teclas que já fazem outra coisa aqui: {0}.
+
+Trocar pelas do pacote?</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.AntiKen" xml:space="preserve">
+    <value>Bate e emenda o C do item 1, para passar pela Observação (Ken).</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.CLong" xml:space="preserve">
+    <value>O F da fruta aproxima antes do C do item 1.</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.FZ" xml:space="preserve">
+    <value>Com a Portal: Quantum Leap e Portal Dash.</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.FX" xml:space="preserve">
+    <value>Com a Portal: Quantum Leap e Parallel Escape.</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.SpamR" xml:space="preserve">
+    <value>Flash Step (Soru) assim que ele carrega.</value>
+  </data>
+  <data name="Menu.Keyboard.Pack.AutoClick" xml:space="preserve">
+    <value>Clica sozinho até você apertar de novo.</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Title" xml:space="preserve">
+    <value>Delays</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Description" xml:space="preserve">
+    <value>Escolha um e ajuste o tempo entre os toques.</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Empty" xml:space="preserve">
+    <value>As teclas que repetem e os combos aparecem aqui.</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Ms" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.On" xml:space="preserve">
+    <value>Ligado</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Off" xml:space="preserve">
+    <value>Desligado</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Key" xml:space="preserve">
+    <value>Repete {0} enquanto você segura a tecla</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Boost" xml:space="preserve">
+    <value>Tempo entre os {1} toques de {0}</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Combo" xml:space="preserve">
+    <value>Tempo entre os toques do combo</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Tap.Title" xml:space="preserve">
+    <value>Toque</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Tap.Description" xml:space="preserve">
+    <value>Quanto tempo cada toque fica apertado. Se o jogo perder toques, aumente.</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Measure" xml:space="preserve">
+    <value>Segure {0} aqui para medir o intervalo real.</value>
+  </data>
+  <data name="Menu.Keyboard.Delays.Measured" xml:space="preserve">
+    <value>Intervalo real: {0} ms, uns {1} toques por segundo.</value>
+  </data>
+</root>

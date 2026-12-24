@@ -1,0 +1,57 @@
+<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.HistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+      xmlns:resources="clr-namespace:Bloxstrap.Resources"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="HistoryPage"
+      Scrollable="True"
+      Loaded="Page_Loaded">
+
+    <StackPanel Margin="0,0,14,14">
+        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_History_Description}" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_History_Enabled_Title}"
+            Description="{x:Static resources:Strings.Menu_History_Enabled_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding SavePlayHistory, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <Grid Margin="0,16,0,0">
+            <TextBlock Text="{Binding Summary, Mode=OneWay}" FontSize="20" FontWeight="Medium" VerticalAlignment="Center" />
+            <ui:Button HorizontalAlignment="Right" Icon="Delete16" Content="{x:Static resources:Strings.Menu_History_Clear}" Command="{Binding ClearCommand, Mode=OneTime}" Visibility="{Binding ClearVisibility, Mode=OneWay}" />
+        </Grid>
+
+        <ItemsControl ItemsSource="{Binding Games, Mode=OneWay}" Focusable="False">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ui:Card Margin="0,8,0,0" Padding="12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="48" Height="48" CornerRadius="6" Margin="0,0,12,0" Background="{DynamicResource ControlFillColorTertiaryBrush}">
+                                <Image Source="{Binding ThumbnailUrl, Mode=OneWay, IsAsync=True}" RenderOptions.BitmapScalingMode="HighQuality" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name, Mode=OneWay}" FontSize="14" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Margin="0,2,0,0" Text="{Binding Detail, Mode=OneWay}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            </StackPanel>
+                            <ComboBox Grid.Column="2" Margin="12,0,0,0" Padding="10,5,10,5" Width="150" VerticalAlignment="Center" ItemsSource="{Binding FlagProfiles, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding FlagProfile, Mode=TwoWay}" Visibility="{Binding FlagProfilesVisibility, Mode=OneTime}" ToolTip="{x:Static resources:Strings.Menu_History_Flags_Tooltip}" />
+                            <ui:Button Grid.Column="3" Margin="8,0,0,0" Icon="DesktopArrowRight20" Content="{x:Static resources:Strings.Menu_History_Shortcut}" Command="{Binding ShortcutCommand, Mode=OneTime}" />
+                            <ui:Button Grid.Column="4" Margin="8,0,0,0" Icon="Play28" IconFilled="True" Appearance="Primary" Content="{x:Static resources:Strings.Menu_History_Play}" Command="{Binding PlayCommand, Mode=OneTime}" />
+                        </Grid>
+                    </ui:Card>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</ui:UiPage>

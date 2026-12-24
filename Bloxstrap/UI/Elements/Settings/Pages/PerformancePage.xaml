@@ -1,0 +1,132 @@
+<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.PerformancePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+      xmlns:resources="clr-namespace:Bloxstrap.Resources"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="PerformancePage"
+      Scrollable="True">
+
+    <StackPanel Margin="0,0,14,14">
+        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Performance_Description}" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Boost_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Boost_Description}">
+            <Grid>
+                <ui:Button Icon="Flash16" Appearance="Primary" Content="{x:Static resources:Strings.Menu_Performance_Boost_On}" Command="{Binding BoostCommand, Mode=OneTime}" Visibility="{Binding BoostVisibility, Mode=OneWay}" />
+                <ui:Button Icon="ArrowUndo16" Content="{x:Static resources:Strings.Menu_Performance_Boost_Off}" Command="{Binding UndoBoostCommand, Mode=OneTime}" Visibility="{Binding UndoBoostVisibility, Mode=OneWay}" />
+            </Grid>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_FramerateCap_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_FramerateCap_Description}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding FramerateCaps, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding FramerateCap, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Gpu_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Gpu_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding PreferHighPerformanceGpu, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Fullscreen_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Fullscreen_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding DisableFullscreenOptimizations, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Priority_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Priority_Description}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding Priorities, Mode=OneTime}" SelectedItem="{Binding Priority, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_PowerPlan_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_PowerPlan_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding HighPerformancePowerPlan, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Cores_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Cores_Description}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding CoreLimits, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding CpuCores, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Trim_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Trim_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding TrimMemoryOutOfFocus, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_CrashHandler_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_CrashHandler_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding CloseCrashHandler, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Performance_Windows_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_GameMode_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_GameMode_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding EnableGameMode, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Recording_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Recording_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding DisableGameRecording, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Mouse_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Mouse_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding DisableMouseAcceleration, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Screen_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Screen_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding KeepScreenOn, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl x:Name="BackgroundOption"
+            Header="{x:Static resources:Strings.Menu_Performance_Background_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Background_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding LowerBackgroundPriority, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding InnerContent.IsChecked, ElementName=BackgroundOption, Mode=OneWay}"
+            Header="{x:Static resources:Strings.Menu_Performance_BackgroundList_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_BackgroundList_Description}">
+            <ui:TextBox Width="320" Text="{Binding BackgroundPrograms, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Performance_Storage_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_AutoClean_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_AutoClean_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding AutoCleanLogs, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Clean_Title}"
+            Description="{Binding JunkUsage, Mode=OneWay}">
+            <ui:Button Icon="Delete16" Content="{x:Static resources:Strings.Menu_Performance_Clean_Button}" Command="{Binding CleanCommand, Mode=OneTime}" />
+        </controls:OptionControl>
+    </StackPanel>
+</ui:UiPage>

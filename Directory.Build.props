@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- permite compilar também fora do Windows -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,50 @@
+# Todo envio para a main é testado e compilado. Se a versão em Bloxstrap.csproj ainda não foi lançada,
+# ela vira um lançamento, e o NINJAX de todo mundo se atualiza na próxima vez que abrir o Roblox.
+name: Publicar
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: publicar
+
+jobs:
+  publicar:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Ler a versão
+        id: versao
+        run: echo "numero=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Bloxstrap/Bloxstrap.csproj | tr -d '\r')" >> "$GITHUB_OUTPUT"
+
+      - name: Testar
+        run: dotnet run --project Tests
+
+      - name: Compilar
+        run: >
+          dotnet publish Bloxstrap/Bloxstrap.csproj -c Release -r win-x64 --self-contained true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+          -p:PublishSingleFile=true -p:DebugType=none -p:CommitHash=$GITHUB_SHA -p:CommitRef=tag/v${{ steps.versao.outputs.numero }} -o publish
+
+      - name: Lançar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ steps.versao.outputs.numero }}
+        run: |
+          if gh release view "v$VERSAO" > /dev/null 2>&1; then
+            echo "A $VERSAO já foi lançada. Para lançar outra, aumente a versão em Bloxstrap/Bloxstrap.csproj."
+            exit 0
+          fi
+
+          tr -d '\r' < README.md | awk -v titulo="## Novo na $VERSAO" '$0 == titulo { dentro = 1; next } /^## / { dentro = 0 } dentro' > notas.md
+          gh release create "v$VERSAO" publish/NINJAX.exe --target "$GITHUB_SHA" --title "NINJAX $VERSAO" --notes-file notas.md --latest

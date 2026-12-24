@@ -1,0 +1,530 @@
+﻿using Microsoft.Win32;
+using System.Windows;
+using System.Windows.Markup;
+
+namespace Bloxstrap
+{
+    internal class Installer
+    {
+        private static string DesktopShortcut => Path.Combine(Paths.Desktop, $"{App.ProjectName}.lnk");
+
+        private static string StartMenuShortcut => Path.Combine(Paths.WindowsStartMenu, $"{App.ProjectName}.lnk");
+
+        // whoever chose another folder or drive for the old version wants the new one there too
+        public string InstallLocation = LegacyInstall.FindDirectory() is string legacy && Path.GetDirectoryName(legacy) is string parent
+            ? Path.Combine(parent, App.ProjectName)
+            : Path.Combine(Paths.LocalAppData, App.ProjectName);
+
+        public bool ExistingDataPresent => File.Exists(Path.Combine(InstallLocation, "Settings.json"));
+
+        public bool CreateDesktopShortcuts = true;
+
+        public bool CreateStartMenuShortcuts = true;
+
+        public bool ImportUpstreamSettings = true;
+
+        public bool IsImplicitInstall = false;
+
+        /// <summary>
+        /// The Bloxstrash folder that is going to be replaced by this install, if there is one
+        /// </summary>
+        public string? LegacyDirectory
+        {
+            get
+            {
+                if (IsImplicitInstall || !ImportUpstreamSettings || LegacyInstall.FindDirectory() is not string directory)
+                    return null;
+
+                bool sameFolder = directory.TrimEnd('\\').Equals(InstallLocation.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
+
+                // settings from this version are always newer
+                return sameFolder || !ExistingDataPresent ? directory : null;
+            }
+        }
+
+        public string InstallLocationError { get; set; } = "";
+
+        public void DoInstall()
+        {
+            const string LOG_IDENT = "Installer::DoInstall";
+
+            App.Logger.WriteLine(LOG_IDENT, "Beginning installation");
+
+            string? legacyDirectory = LegacyDirectory;
+
+            // should've been created earlier from the write test anyway
+            Directory.CreateDirectory(InstallLocation);
+
+            Paths.Initialize(InstallLocation);
+
+            if (!IsImplicitInstall)
+            {
+                Filesystem.AssertReadOnly(Paths.Application);
+
+                try
+                {
+                    File.Copy(Paths.Process, Paths.Application, true);
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Could not overwrite executable");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+
+                    Frontend.ShowMessageBox(Strings.Installer_Install_CannotOverwrite, MessageBoxImage.Error);
+                    App.Terminate(ErrorCode.ERROR_INSTALL_FAILURE);
+                }
+            }
+
+            // the language was picked just now
+            string locale = App.Settings.Prop.Locale;
+
+            // only happens with files in use if nobody was asked to close them, and then the settings are just copied further below
+            bool tookOver = legacyDirectory is not null && !LegacyInstall.IsInUse;
+
+            if (tookOver)
+            {
+                var left = LegacyInstall.TakeOver(legacyDirectory!);
+
+                if (left.Count != 0)
+                    Frontend.ShowMessageBox(String.Format(Strings.Installer_Install_Legacy_Left, legacyDirectory, String.Join('\n', left)), MessageBoxImage.Warning);
+            }
+
+            using (var uninstallKey = Registry.CurrentUser.CreateSubKey(App.UninstallKey))
+            {
+                uninstallKey.SetValueSafe("DisplayIcon", $"{Paths.Application},0");
+                uninstallKey.SetValueSafe("DisplayName", App.ProjectName);
+
+                uninstallKey.SetValueSafe("DisplayVersion", App.Version);
+
+                if (uninstallKey.GetValue("InstallDate") is null)
+                    uninstallKey.SetValueSafe("InstallDate", DateTime.Now.ToString("yyyyMMdd"));
+
+                uninstallKey.SetValueSafe("InstallLocation", Paths.Base);
+                uninstallKey.SetValueSafe("NoRepair", 1);
+                uninstallKey.SetValueSafe("Publisher", App.ProjectOwner);
+                uninstallKey.SetValueSafe("ModifyPath", $"\"{Paths.Application}\" -settings");
+                uninstallKey.SetValueSafe("QuietUninstallString", $"\"{Paths.Application}\" -uninstall -quiet");
+                uninstallKey.SetValueSafe("UninstallString", $"\"{Paths.Application}\" -uninstall");
+            }
+
+            // only register player, for the scenario where the user installs bloxstrap, closes it,
+            // and then launches from the website expecting it to work
+            // studio can be implicitly registered when it's first launched manually or if its configuration files are present
+            WindowsRegistry.RegisterPlayer();
+
+            if (App.IsStudioInstalled)
+                WindowsRegistry.RegisterStudio();
+
+            if (CreateDesktopShortcuts)
+                Shortcut.Create(Paths.Application, "", DesktopShortcut);
+
+            if (CreateStartMenuShortcuts)
+                Shortcut.Create(Paths.Application, "", StartMenuShortcut);
+
+            if (!IsImplicitInstall && ImportUpstreamSettings && !App.Settings.IsSaved && ConfigImporter.GetSources().FirstOrDefault() is ImportSource importSource)
+            {
+                try
+                {
+                    ConfigImporter.Import(importSource);
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Failed to import the existing settings");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+
+                    Frontend.ShowMessageBox(String.Format(Strings.Menu_Bloxstrap_Import_Failed, ex.Message), MessageBoxImage.Warning);
+                }
+            }
+
+            // existing configuration persisting from an earlier install
+            App.Settings.Load(false);
+            App.State.Load(false);
+            App.FastFlags.Load(false);
+
+            if (tookOver && locale != "nil")
+                App.Settings.Prop.Locale = locale;
+
+            App.Settings.Save();
+
+            App.Logger.WriteLine(LOG_IDENT, "Installation finished");
+        }
+
+        private bool ValidateLocation()
+        {
+            // prevent from installing to the root of a drive
+            if (InstallLocation.Length <= 3)
+                return false;
+
+            // unc path, just to be safe
+            if (InstallLocation.StartsWith("\\\\"))
+                return false;
+
+            if (InstallLocation.StartsWith(Path.GetTempPath(), StringComparison.InvariantCultureIgnoreCase)
+                || InstallLocation.Contains("\\Temp\\", StringComparison.InvariantCultureIgnoreCase))
+                return false;
+
+            // prevent from installing to a onedrive folder
+            if (InstallLocation.Contains("OneDrive", StringComparison.InvariantCultureIgnoreCase))
+                return false;
+
+            // prevent from installing to an essential user profile folder (e.g. Documents, Downloads, Contacts idk)
+            if (String.Compare(Directory.GetParent(InstallLocation)?.FullName, Paths.UserProfile, StringComparison.InvariantCultureIgnoreCase) == 0)
+                return false;
+
+            // prevent from installing into the program files folder
+            if (InstallLocation.Contains("Program Files"))
+                return false;
+
+            return true;
+        }
+
+        public bool CheckInstallLocation()
+        {
+            if (string.IsNullOrEmpty(InstallLocation))
+            {
+                InstallLocationError = Strings.Menu_InstallLocation_NotSet;
+            }
+            else if (!ValidateLocation())
+            {
+                InstallLocationError = Strings.Menu_InstallLocation_CantInstall;
+            }
+            else
+            {
+                if (!IsImplicitInstall 
+                    && !InstallLocation.EndsWith(App.ProjectName, StringComparison.InvariantCultureIgnoreCase)
+                    && Directory.Exists(InstallLocation)
+                    && Directory.EnumerateFileSystemEntries(InstallLocation).Any())
+                {
+                    string suggestedChange = Path.Combine(InstallLocation, App.ProjectName);
+
+                    MessageBoxResult result = Frontend.ShowMessageBox(
+                        String.Format(Strings.Menu_InstallLocation_NotEmpty, suggestedChange),
+                        MessageBoxImage.Warning,
+                        MessageBoxButton.YesNoCancel,
+                        MessageBoxResult.Yes
+                    );
+
+                    if (result == MessageBoxResult.Yes)
+                        InstallLocation = suggestedChange;
+                    else if (result == MessageBoxResult.Cancel || result == MessageBoxResult.None)
+                        return false;
+                }
+
+                try
+                {
+                    // check if we can write to the directory (a bit hacky but eh)
+                    string testFile = Path.Combine(InstallLocation, $"{App.ProjectName}WriteTest.txt");
+
+                    Directory.CreateDirectory(InstallLocation);
+                    File.WriteAllText(testFile, "");
+                    File.Delete(testFile);
+                }
+                catch (UnauthorizedAccessException)
+                {
+                    InstallLocationError = Strings.Menu_InstallLocation_NoWritePerms;
+                }
+                catch (Exception ex)
+                {
+                    InstallLocationError = ex.Message;
+                }
+            }
+
+            return String.IsNullOrEmpty(InstallLocationError);
+        }
+
+        public static void DoUninstall(bool keepData)
+        {
+            const string LOG_IDENT = "Installer::DoUninstall";
+
+            var processes = new List<Process>();
+            
+            if (!String.IsNullOrEmpty(App.PlayerState.Prop.VersionGuid))
+                processes.AddRange(Process.GetProcessesByName(App.RobloxPlayerAppName));
+
+            if (App.IsStudioInstalled)
+                processes.AddRange(Process.GetProcessesByName(App.RobloxStudioAppName));
+
+            // prompt to shutdown roblox if its currently running
+            if (processes.Any())
+            {
+                var result = Frontend.ShowMessageBox(
+                    Strings.Bootstrapper_Uninstall_RobloxRunning,
+                    MessageBoxImage.Information,
+                    MessageBoxButton.OKCancel,
+                    MessageBoxResult.OK
+                );
+
+                if (result != MessageBoxResult.OK)
+                {
+                    App.Terminate(ErrorCode.ERROR_CANCELLED);
+                    return;
+                }
+
+                try
+                {
+                    foreach (var process in processes)
+                    {
+                        process.Kill();
+                        process.Close();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Failed to close process! {ex}");
+                }
+            }
+
+            string robloxFolder = Path.Combine(Paths.LocalAppData, "Roblox");
+            bool playerStillInstalled = true;
+            bool studioStillInstalled = true;
+
+            // check if stock bootstrapper is still installed
+            using var playerKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\roblox-player");
+            var playerFolder = playerKey?.GetValue("InstallLocation");
+
+            if (playerKey is null || playerFolder is not string)
+            {
+                playerStillInstalled = false;
+
+                WindowsRegistry.Unregister("roblox");
+                WindowsRegistry.Unregister("roblox-player");
+            }
+            else
+            {
+                string playerPath = Path.Combine((string)playerFolder, "RobloxPlayerBeta.exe");
+
+                WindowsRegistry.RegisterPlayer(playerPath, "%1");
+            }
+
+            using var studioKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\roblox-studio");
+            var studioFolder = studioKey?.GetValue("InstallLocation");
+
+            if (studioKey is null || studioFolder is not string)
+            {
+                studioStillInstalled = false;
+
+                WindowsRegistry.Unregister("roblox-studio");
+                WindowsRegistry.Unregister("roblox-studio-auth");
+
+                WindowsRegistry.Unregister("Roblox.Place");
+                WindowsRegistry.Unregister(".rbxl");
+                WindowsRegistry.Unregister(".rbxlx");
+            }
+            else
+            {
+                string studioPath = Path.Combine((string)studioFolder, "RobloxStudioBeta.exe");
+                string studioLauncherPath = Path.Combine((string)studioFolder, "RobloxStudioLauncherBeta.exe");
+
+                WindowsRegistry.RegisterStudioProtocol(studioPath, "%1");
+                WindowsRegistry.RegisterStudioFileClass(studioPath, "-ide \"%1\"");
+            }
+
+            var cleanupSequence = new List<Action>
+            {
+                () =>
+                {
+                    foreach (var file in Directory.GetFiles(Paths.Desktop, "*.lnk"))
+                    {
+                        try
+                        {
+                            if (Shortcut.GetTarget(file).Equals(Paths.Application, StringComparison.OrdinalIgnoreCase))
+                                File.Delete(file);
+                        }
+                        catch (Exception ex)
+                        {
+                            // a broken shortcut from another program shouldn't leave ours behind
+                            App.Logger.WriteException(LOG_IDENT, ex);
+                        }
+                    }
+                },
+
+                () => File.Delete(StartMenuShortcut),
+
+                () => Directory.Delete(Paths.GameIcons, true),
+                () => Directory.Delete(Paths.Versions, true),
+                () => Directory.Delete(Paths.Downloads, true),
+
+                () => File.Delete(App.State.FileLocation),
+                () => File.Delete(App.PlayerState.FileLocation),
+                () => File.Delete(App.StudioState.FileLocation)
+            };
+
+            if (!keepData)
+            {
+                cleanupSequence.AddRange(new List<Action>
+                {
+                    () => Directory.Delete(Paths.Modifications, true),
+                    () => Directory.Delete(Paths.CustomThemes, true),
+                    () => Directory.Delete(Paths.FlagProfiles, true),
+                    () => Directory.Delete(Paths.Backups, true),
+                    () => Directory.Delete(Paths.Logs, true),
+
+                    () => File.Delete(Path.Combine(Paths.Base, "PlayHistory.json")),
+                    () => File.Delete(Path.Combine(Paths.Base, PrivateServerRecorder.FileName)),
+                    () => File.Delete(App.Settings.FileLocation)
+                });
+            }
+
+            // the folder can only go away if the user didn't ask to keep their settings, and if everything in it is ours,
+            // since it's possible to install to a folder that already had other things in it
+            var ownEntries = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                Path.GetFileName(Paths.Application), "Settings.json", "State.json", "PlayerState.json", "StudioState.json", "PlayHistory.json", PrivateServerRecorder.FileName,
+                "Downloads", "Logs", "Integrations", "Versions", "Modifications", "CustomThemes", "FlagProfiles", "Backups", "GameIcons", Strings.Paths_Icons
+            };
+
+            bool deleteFolder = !keepData && Directory.GetFileSystemEntries(Paths.Base).All(x => ownEntries.Contains(Path.GetFileName(x)));
+
+            if (deleteFolder)
+                cleanupSequence.Add(() => Directory.Delete(Paths.Base, true));
+
+            string? upstreamExecutable = ConfigImporter.GetUpstreamExecutable();
+
+            // give Roblox back to Bloxstrap/Corestrap if it's still around, which also means the Roblox folder is still in use
+            if (upstreamExecutable is not null)
+            {
+                WindowsRegistry.RegisterPlayer(upstreamExecutable, "-player \"%1\"");
+            }
+            else if (!playerStillInstalled && !studioStillInstalled && Directory.Exists(robloxFolder))
+                cleanupSequence.Add(() => Directory.Delete(robloxFolder, true));
+
+            cleanupSequence.Add(() => Registry.CurrentUser.DeleteSubKey(App.UninstallKey));
+
+            foreach (var process in cleanupSequence)
+            {
+                try
+                {
+                    process();
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Encountered exception when running cleanup sequence (#{cleanupSequence.IndexOf(process)})");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+            }
+
+            if (Directory.Exists(Paths.Base))
+            {
+                // this is definitely one of the workaround hacks of all time
+                // the executable can only be deleted once it closes, which is up to how long the user takes to dismiss the last message
+
+                string target = deleteFolder ? Path.Combine(Paths.Base, "*") : Paths.Application;
+                string deleteFolderCommand = deleteFolder ? $"rmdir \"{Paths.Base}\" & " : "";
+
+                string deleteCommand = $"for /l %i in (1,1,150) do (ping -n 3 127.0.0.1 >nul & del /q \"{target}\" 2>nul & if not exist \"{Paths.Application}\" ({deleteFolderCommand}exit))";
+
+                Process.Start(new ProcessStartInfo()
+                {
+                    FileName = "cmd.exe",
+                    Arguments = $"/c \"{deleteCommand}\"",
+                    WorkingDirectory = Path.GetTempPath(), // a folder can't be deleted by someone who is in it
+                    UseShellExecute = true,
+                    WindowStyle = ProcessWindowStyle.Hidden
+                });
+            }
+        }
+
+        public static void HandleUpgrade()
+        {
+            const string LOG_IDENT = "Installer::HandleUpgrade";
+
+            if (!File.Exists(Paths.Application) || Paths.Process == Paths.Application)
+                return;
+
+            // 2.0.0 downloads updates to <BaseFolder>/Updates so lol
+            bool isAutoUpgrade = App.LaunchSettings.UpgradeFlag.Active
+                || Paths.Process.StartsWith(Path.Combine(Paths.Base, "Updates"))
+                || Paths.Process.StartsWith(Path.Combine(Paths.LocalAppData, "Temp"))
+                || Paths.Process.StartsWith(Paths.TempUpdates);
+
+            var existingVer = FileVersionInfo.GetVersionInfo(Paths.Application).ProductVersion;
+            var currentVer = FileVersionInfo.GetVersionInfo(Paths.Process).ProductVersion;
+
+            if (MD5Hash.FromFile(Paths.Process) == MD5Hash.FromFile(Paths.Application))
+                return;
+
+            if (currentVer is not null && existingVer is not null && Utilities.CompareVersions(currentVer, existingVer) == VersionComparison.LessThan)
+            {
+                var result = Frontend.ShowMessageBox(
+                    Strings.InstallChecker_VersionLessThanInstalled,
+                    MessageBoxImage.Question,
+                    MessageBoxButton.YesNo
+                );
+
+                if (result != MessageBoxResult.Yes)
+                    return;
+            }
+
+            // silently upgrade version if the command line flag is set or if we're launching from an auto update
+            if (!isAutoUpgrade)
+            {
+                var result = Frontend.ShowMessageBox(
+                    Strings.InstallChecker_VersionDifferentThanInstalled,
+                    MessageBoxImage.Question,
+                    MessageBoxButton.YesNo
+                );
+
+                if (result != MessageBoxResult.Yes)
+                    return;
+            }
+
+            App.Logger.WriteLine(LOG_IDENT, "Doing upgrade");
+
+            Filesystem.AssertReadOnly(Paths.Application);
+
+            using (var ipl = new InterProcessLock("AutoUpdater", TimeSpan.FromSeconds(5)))
+            {
+                if (!ipl.IsAcquired)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Failed to update! (Could not obtain singleton mutex)");
+                    return;
+                }
+            }
+
+            // prior to 2.8.0, auto-updating was handled with this... bruteforce method
+            // now it's handled with the system mutex you see above, but we need to keep this logic for <2.8.0 versions
+            for (int i = 1; i <= 10; i++)
+            {
+                try
+                {
+                    File.Copy(Paths.Process, Paths.Application, true);
+                    break;
+                }
+                catch (Exception ex)
+                {
+                    if (i == 1)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, "Waiting for write permissions to update version");
+                    }
+                    else if (i == 10)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, "Failed to update! (Could not get write permissions after 10 tries/5 seconds)");
+                        App.Logger.WriteException(LOG_IDENT, ex);
+                        return;
+                    }
+
+                    Thread.Sleep(500);
+                }
+            }
+
+            using (var uninstallKey = Registry.CurrentUser.CreateSubKey(App.UninstallKey))
+            {
+                uninstallKey.SetValueSafe("DisplayVersion", App.Version);
+                uninstallKey.SetValueSafe("Publisher", App.ProjectOwner);
+            }
+
+            // the hell is this for? when would it ever be null?
+            if (currentVer is null)
+                return;
+
+            if (!isAutoUpgrade)
+            {
+                Frontend.ShowMessageBox(
+                    string.Format(Strings.InstallChecker_Updated, currentVer),
+                    MessageBoxImage.Information,
+                    MessageBoxButton.OK
+                );
+            }
+        }
+    }
+}

@@ -1,0 +1,145 @@
+<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.ScreenPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+      xmlns:overlay="clr-namespace:Bloxstrap.UI.Elements.Overlay"
+      xmlns:resources="clr-namespace:Bloxstrap.Resources"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="ScreenPage"
+      Scrollable="True">
+
+    <StackPanel Margin="0,0,14,14">
+        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Screen_Description}" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Screen_Crosshair_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Screen_Crosshair_Enabled}"
+            Description="{x:Static resources:Strings.Menu_Screen_Crosshair_Enabled_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding CrosshairEnabled, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <ui:Card Margin="0,8,0,0" Padding="16" Visibility="{Binding CrosshairVisibility, Mode=OneWay}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Height="200" CornerRadius="8" ClipToBounds="True" VerticalAlignment="Top">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#6FA8DC" />
+                            <GradientStop Offset="0.55" Color="#BFD9EA" />
+                            <GradientStop Offset="0.56" Color="#5E8C4A" />
+                            <GradientStop Offset="1" Color="#2F4A28" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <overlay:CrosshairView Config="{Binding CrosshairPreview, Mode=OneWay}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                    <Grid>
+                        <TextBlock Text="{x:Static resources:Strings.Menu_Screen_Crosshair_Shape}" VerticalAlignment="Center" />
+                        <StackPanel HorizontalAlignment="Right">
+                            <ComboBox Padding="10,5,10,5" Width="200" ItemsSource="{Binding Shapes, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding CrosshairShape, Mode=TwoWay}" />
+                        </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,8,0,0">
+                        <TextBlock Text="{x:Static resources:Strings.Menu_Screen_Crosshair_Color}" VerticalAlignment="Center" />
+                        <controls:ColorBox HorizontalAlignment="Right" Value="{Binding CrosshairColor, Mode=TwoWay}" />
+                    </Grid>
+                    <StackPanel Visibility="{Binding SizeVisibility, Mode=OneWay}">
+                        <TextBlock Margin="0,10,0,0" Text="{Binding CrosshairSizeText, Mode=OneWay}" />
+                        <Slider Margin="0,4,0,0" Minimum="1" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding CrosshairSize, Mode=TwoWay}" />
+                    </StackPanel>
+                    <TextBlock Margin="0,10,0,0" Text="{Binding CrosshairThicknessText, Mode=OneWay}" />
+                    <Slider Margin="0,4,0,0" Minimum="1" Maximum="20" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding CrosshairThickness, Mode=TwoWay}" />
+                    <StackPanel Visibility="{Binding GapVisibility, Mode=OneWay}">
+                    <TextBlock Margin="0,10,0,0" Text="{Binding CrosshairGapText, Mode=OneWay}" />
+                    <Slider Margin="0,4,0,0" Minimum="0" Maximum="40" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding CrosshairGap, Mode=TwoWay}" />
+                    </StackPanel>
+                    <TextBlock Margin="0,10,0,0" Text="{Binding CrosshairOpacityText, Mode=OneWay}" />
+                    <Slider Margin="0,4,0,0" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding CrosshairOpacity, Mode=TwoWay}" />
+                    <Grid Margin="0,12,0,0">
+                        <TextBlock Text="{x:Static resources:Strings.Menu_Screen_Crosshair_Outline}" VerticalAlignment="Center" />
+                        <ui:ToggleSwitch HorizontalAlignment="Right" IsChecked="{Binding CrosshairOutline, Mode=TwoWay}" />
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </ui:Card>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Screen_Clock_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+        <controls:OptionControl x:Name="ClockOption"
+            Header="{x:Static resources:Strings.Menu_Screen_Clock_Enabled}">
+            <ui:ToggleSwitch IsChecked="{Binding ClockEnabled, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding InnerContent.IsChecked, ElementName=ClockOption, Mode=OneWay}"
+            Header="{x:Static resources:Strings.Menu_Screen_Clock_Session_Title}"
+            Description="{x:Static resources:Strings.Menu_Screen_Clock_Session_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding ClockShowSession, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding InnerContent.IsChecked, ElementName=ClockOption, Mode=OneWay}"
+            Header="{x:Static resources:Strings.Menu_Screen_Clock_Corner}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding Corners, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding ClockCorner, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl IsEnabled="{Binding InnerContent.IsChecked, ElementName=ClockOption, Mode=OneWay}"
+            Header="{x:Static resources:Strings.Menu_Screen_Clock_Size}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Width="56" Margin="0,0,10,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding ClockSize, Mode=OneWay}" />
+                <Slider Width="200" VerticalAlignment="Center" Minimum="10" Maximum="40" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding ClockSize, Mode=TwoWay}" />
+            </StackPanel>
+        </controls:OptionControl>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Screen_Colors_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+        <TextBlock Text="{x:Static resources:Strings.Menu_Screen_Colors_Description}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Screen_Colors_Saturation}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Width="56" Margin="0,0,10,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding SaturationText, Mode=OneWay}" />
+                <Slider Width="200" VerticalAlignment="Center" Minimum="0" Maximum="250" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding Saturation, Mode=TwoWay}" />
+            </StackPanel>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Screen_Colors_Contrast}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Width="56" Margin="0,0,10,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding ContrastText, Mode=OneWay}" />
+                <Slider Width="200" VerticalAlignment="Center" Minimum="70" Maximum="150" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding Contrast, Mode=TwoWay}" />
+            </StackPanel>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Screen_Colors_Temperature}"
+            Description="{x:Static resources:Strings.Menu_Screen_Colors_Temperature_Description}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Width="56" Margin="0,0,10,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding TemperatureText, Mode=OneWay}" />
+                <Slider Width="200" VerticalAlignment="Center" Minimum="-100" Maximum="100" TickFrequency="10" IsSnapToTickEnabled="True" Value="{Binding Temperature, Mode=TwoWay}" />
+            </StackPanel>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Screen_Colors_Test_Title}"
+            Description="{x:Static resources:Strings.Menu_Screen_Colors_Test_Description}">
+            <StackPanel Orientation="Horizontal">
+                <ui:Button Content="{x:Static resources:Strings.Menu_Screen_Colors_Reset}" Command="{Binding ResetColorsCommand, Mode=OneTime}" />
+                <ui:Button Margin="8,0,0,0" Icon="Eye24" Content="{x:Static resources:Strings.Menu_Screen_Colors_Test_Button}" Command="{Binding TestColorsCommand, Mode=OneTime}" />
+            </StackPanel>
+        </controls:OptionControl>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Screen_Resolution_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Screen_Resolution_Header}"
+            Description="{x:Static resources:Strings.Menu_Screen_Resolution_Description}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="220" ItemsSource="{Binding Resolutions, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding Resolution, Mode=TwoWay}" />
+        </controls:OptionControl>
+    </StackPanel>
+</ui:UiPage>

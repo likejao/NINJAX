@@ -1,0 +1,321 @@
+<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.KeyboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+      xmlns:resources="clr-namespace:Bloxstrap.Resources"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="KeyboardPage"
+      Scrollable="True"
+      PreviewKeyDown="Page_PreviewKeyDown"
+      PreviewMouseDown="Page_PreviewMouseDown"
+      Loaded="Page_Loaded"
+      Unloaded="Page_Unloaded">
+
+    <ui:UiPage.Resources>
+        <BooleanToVisibilityConverter x:Key="WhenChecked" />
+    </ui:UiPage.Resources>
+
+    <StackPanel Margin="0,0,14,14">
+        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Keyboard_Description}" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Keyboard_Warning}" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource SystemFillColorCautionBrush}" />
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Keyboard_Enabled_Title}"
+            Description="{x:Static resources:Strings.Menu_Keyboard_Enabled_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding Enabled, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <StackPanel Margin="-6,14,0,0" Orientation="Horizontal">
+            <RadioButton x:Name="KeysTab" Style="{StaticResource SectionTabStyle}" GroupName="KeyboardTabs" Checked="Tab_Checked" Content="{x:Static resources:Strings.Menu_Keyboard_Tab_Keys}" IsChecked="True" />
+            <RadioButton x:Name="CombosTab" Style="{StaticResource SectionTabStyle}" GroupName="KeyboardTabs" Checked="Tab_Checked" Content="{x:Static resources:Strings.Menu_Keyboard_Tab_Combos}" />
+            <RadioButton x:Name="DelaysTab" Style="{StaticResource SectionTabStyle}" GroupName="KeyboardTabs" Checked="Tab_Checked" Content="{x:Static resources:Strings.Menu_Keyboard_Tab_Delays}" />
+            <RadioButton x:Name="OptionsTab" Style="{StaticResource SectionTabStyle}" GroupName="KeyboardTabs" Checked="Tab_Checked" Content="{x:Static resources:Strings.Menu_Keyboard_Tab_Options}" />
+        </StackPanel>
+        <Rectangle Height="1" Fill="{DynamicResource ControlElevationBorderBrush}" />
+
+        <StackPanel Visibility="{Binding IsChecked, ElementName=KeysTab, Mode=OneWay, Converter={StaticResource WhenChecked}}">
+            <Grid Margin="0,12,0,0">
+                <TextBlock Text="{x:Static resources:Strings.Menu_Keyboard_Macros_Title}" FontSize="20" FontWeight="Medium" VerticalAlignment="Center" />
+                <ui:Button HorizontalAlignment="Right" Icon="Add16" Appearance="Primary" Content="{Binding AddText, Mode=OneWay}" Command="{Binding AddCommand, Mode=OneTime}" />
+            </Grid>
+            <TextBlock Margin="0,8,0,0" Text="{x:Static resources:Strings.Menu_Keyboard_Macros_Empty}" Visibility="{Binding EmptyVisibility, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+            <ItemsControl ItemsSource="{Binding Macros, Mode=OneTime}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ui:Card Margin="0,8,0,0" Padding="14">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ui:Button MinWidth="90" FontWeight="SemiBold" Content="{Binding KeyName, Mode=OneWay}" Command="{Binding CaptureKeyCommand, Mode=OneTime}" />
+                                    <ComboBox Grid.Column="1" Margin="8,0,8,0" Padding="10,5,10,5" ItemsSource="{Binding Actions, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding Action, Mode=TwoWay}" />
+                                    <ui:ToggleSwitch Grid.Column="2" Margin="0,0,8,0" IsChecked="{Binding Enabled, Mode=TwoWay}" />
+                                    <ui:Button Grid.Column="3" Icon="Delete16" Appearance="Secondary" Command="{Binding RemoveCommand, Mode=OneTime}" />
+                                </Grid>
+                                <StackPanel Margin="0,12,0,0" Visibility="{Binding CountVisibility, Mode=OneWay}">
+                                    <TextBlock Text="{Binding CountText, Mode=OneWay}" />
+                                    <Slider Margin="0,4,0,0" Minimum="2" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Count, Mode=TwoWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,8,0,0" Visibility="{Binding IntervalVisibility, Mode=OneWay}">
+                                    <TextBlock Text="{Binding IntervalText, Mode=OneWay}" />
+                                    <Slider Margin="0,4,0,0" Minimum="{Binding MinInterval, Mode=OneWay}" Maximum="200" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Interval, Mode=TwoWay}" />
+                                    <TextBlock Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Text="{x:Static resources:Strings.Menu_Keyboard_Interval_Hint}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,12,0,0" Orientation="Horizontal" Visibility="{Binding TargetVisibility, Mode=OneWay}">
+                                    <TextBlock Text="{x:Static resources:Strings.Menu_Keyboard_Target}" VerticalAlignment="Center" />
+                                    <ui:Button Margin="8,0,0,0" MinWidth="90" Content="{Binding TargetName, Mode=OneWay}" Command="{Binding CaptureTargetCommand, Mode=OneTime}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ui:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <StackPanel Visibility="{Binding IsChecked, ElementName=CombosTab, Mode=OneWay, Converter={StaticResource WhenChecked}}">
+            <ui:Card Margin="0,12,0,0" Padding="16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{x:Static resources:Strings.Menu_Keyboard_Pack_Title}" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Margin="0,4,0,0" Text="{x:Static resources:Strings.Menu_Keyboard_Pack_Description}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Margin="0,4,0,0" Text="{x:Static resources:Strings.Menu_Keyboard_Pack_Rules}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    </StackPanel>
+                    <ui:Button Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center" Icon="ArrowDownload16" Content="{Binding PackButtonText, Mode=OneWay}" Command="{Binding AddPackCommand, Mode=OneTime}" />
+                </Grid>
+            </ui:Card>
+
+            <Grid Margin="0,16,0,0">
+                <TextBlock Text="{x:Static resources:Strings.Menu_Keyboard_Combos_Title}" FontSize="20" FontWeight="Medium" VerticalAlignment="Center" />
+                <ui:Button HorizontalAlignment="Right" Icon="Add16" Appearance="Primary" Content="{x:Static resources:Strings.Menu_Keyboard_Combos_Add}" Command="{Binding AddComboCommand, Mode=OneTime}" />
+            </Grid>
+            <TextBlock Margin="0,4,0,0" Text="{x:Static resources:Strings.Menu_Keyboard_Combos_Description}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <TextBlock Margin="0,8,0,0" Text="{x:Static resources:Strings.Menu_Keyboard_Combos_Empty}" Visibility="{Binding CombosEmptyVisibility, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+            <ItemsControl ItemsSource="{Binding Combos, Mode=OneTime}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ui:Card Margin="0,8,0,0" Padding="14">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name, Mode=OneWay}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Margin="0,6,0,0" Text="{x:Static resources:Strings.Menu_Keyboard_Combos_NoSteps}" Visibility="{Binding NoStepsVisibility, Mode=OneWay}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                                        <ItemsControl Margin="0,6,0,0" ItemsSource="{Binding Steps, Mode=OneTime}" Focusable="False">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" Margin="0,2,0,2">
+                                                        <TextBlock Margin="7,0,7,0" VerticalAlignment="Center" Text="›" Visibility="{Binding ArrowVisibility, Mode=OneWay}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                                                        <Border Padding="9,3,9,4" CornerRadius="4" Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                                                            <TextBlock Text="{Binding Text, Mode=OneWay}" FontWeight="Medium" />
+                                                        </Border>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock Margin="0,6,0,0" Text="{Binding Description, Mode=OneWay}" FontSize="12" TextWrapping="Wrap" Visibility="{Binding DescriptionVisibility, Mode=OneWay}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <ui:Button MinWidth="110" FontWeight="SemiBold" Content="{Binding TriggerName, Mode=OneWay}" Command="{Binding CaptureTriggerCommand, Mode=OneTime}" />
+                                            <ToggleButton Margin="8,0,0,0" Padding="9,7" IsChecked="{Binding IsEditing, Mode=TwoWay}" ToolTip="{x:Static resources:Strings.Menu_Keyboard_Combos_Edit}">
+                                                <ui:SymbolIcon Symbol="Edit16" />
+                                            </ToggleButton>
+                                            <ui:ToggleSwitch Margin="12,0,0,0" VerticalAlignment="Center" IsChecked="{Binding Enabled, Mode=TwoWay}" />
+                                        </StackPanel>
+                                        <TextBlock Margin="0,8,0,0" HorizontalAlignment="Right" FontSize="12" Text="{Binding ModeText, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Margin="0,12,0,0" Visibility="{Binding EditVisibility, Mode=OneWay}">
+                                    <Rectangle Height="1" Fill="{DynamicResource ControlElevationBorderBrush}" />
+                                    <Grid Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="16" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{x:Static resources:Strings.Menu_Keyboard_Combos_Name}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                            <ui:TextBox Margin="0,4,0,0" MaxLength="40" Text="{Binding Name, Mode=TwoWay}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="{x:Static resources:Strings.Menu_Keyboard_Combos_Mode}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                            <ComboBox Margin="0,4,0,0" Padding="10,6,10,6" ItemsSource="{Binding Modes, Mode=OneTime}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding Mode, Mode=TwoWay}" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <TextBlock Margin="0,12,0,0" Text="{x:Static resources:Strings.Menu_Keyboard_Combos_Steps}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <ItemsControl ItemsSource="{Binding Steps, Mode=OneTime}" Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Margin="0,6,8,0" Padding="4" CornerRadius="6" Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <ui:Button Padding="6" Icon="ChevronLeft16" Appearance="Transparent" Visibility="{Binding ArrowVisibility, Mode=OneWay}" Command="{Binding MoveBackCommand, Mode=OneTime}" />
+                                                        <StackPanel Orientation="Horizontal" Visibility="{Binding KeyVisibility, Mode=OneTime}">
+                                                            <ui:Button MinWidth="44" Content="{Binding KeyName, Mode=OneWay}" Command="{Binding CaptureCommand, Mode=OneTime}" />
+                                                            <TextBlock Margin="6,0,6,0" VerticalAlignment="Center" Text="×" />
+                                                            <TextBox Width="44" MinWidth="0" Padding="8,5,4,5" MaxLength="2" Text="{Binding Count, Mode=TwoWay}" />
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal" Visibility="{Binding WaitVisibility, Mode=OneTime}">
+                                                            <ui:SymbolIcon Margin="6,0,6,0" VerticalAlignment="Center" Symbol="Timer16" />
+                                                            <TextBox Width="60" MinWidth="0" Padding="8,5,4,5" MaxLength="4" Text="{Binding WaitMs, Mode=TwoWay}" />
+                                                            <TextBlock Margin="6,0,2,0" VerticalAlignment="Center" Text="ms" />
+                                                        </StackPanel>
+                                                        <ui:Button Padding="6" Icon="Dismiss16" Appearance="Transparent" Command="{Binding RemoveCommand, Mode=OneTime}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                                        <ui:Button Icon="Add16" Content="{Binding AddKeyText, Mode=OneWay}" Command="{Binding AddKeyCommand, Mode=OneTime}" />
+                                        <ui:Button Margin="8,0,0,0" Icon="Add16" Content="{x:Static resources:Strings.Menu_Keyboard_Combos_AddClick}" Command="{Binding AddClickCommand, Mode=OneTime}" />
+                                        <ui:Button Margin="8,0,0,0" Icon="Add16" Content="{x:Static resources:Strings.Menu_Keyboard_Combos_AddWait}" Command="{Binding AddWaitCommand, Mode=OneTime}" />
+                                    </StackPanel>
+
+                                    <Grid Margin="0,14,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock VerticalAlignment="Center" Text="{x:Static resources:Strings.Menu_Keyboard_Combos_Interval}" />
+                                        <Slider Grid.Column="1" Margin="16,0,12,0" VerticalAlignment="Center" Minimum="0" Maximum="200" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Interval, Mode=TwoWay}" />
+                                        <TextBlock Grid.Column="2" Width="52" VerticalAlignment="Center" Text="{Binding IntervalText, Mode=OneWay}" />
+                                        <ui:Button Grid.Column="3" Margin="8,0,0,0" Icon="Delete16" Content="{x:Static resources:Strings.Common_Delete}" Appearance="Secondary" Command="{Binding RemoveCommand, Mode=OneTime}" />
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+                        </ui:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <StackPanel Visibility="{Binding IsChecked, ElementName=DelaysTab, Mode=OneWay, Converter={StaticResource WhenChecked}}">
+            <TextBlock Margin="0,14,0,0" Text="{x:Static resources:Strings.Menu_Keyboard_Delays_Description}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <TextBlock Margin="0,4,0,0" Text="{x:Static resources:Strings.Menu_Keyboard_Delays_Empty}" TextWrapping="Wrap" Visibility="{Binding DelaysEmptyVisibility, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <ItemsControl Margin="-3,8,-3,0" ItemsSource="{Binding Delays, Mode=OneTime}" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="5" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <RadioButton Style="{StaticResource TileStyle}" Height="56" Margin="3" GroupName="Delays" Checked="Delay_Checked" Loaded="Delay_Loaded" Opacity="{Binding TileOpacity, Mode=OneWay}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name, Mode=OneTime}" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Margin="0,2,0,0" Text="{Binding ValueText, Mode=OneWay}" FontSize="12" Opacity="0.75" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </RadioButton>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <ui:Card Margin="0,8,0,0" Padding="18,14,18,16" DataContext="{Binding SelectedDelay, Mode=OneWay}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name, Mode=OneWay}" FontSize="24" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Margin="0,2,0,0" Text="{Binding Description, Mode=OneWay}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="16,0,0,0" Orientation="Horizontal" VerticalAlignment="Top" Visibility="{Binding SwitchVisibility, Mode=OneWay}">
+                            <TextBlock Margin="0,0,8,0" VerticalAlignment="Center" Text="{Binding EnabledText, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                            <ui:ToggleSwitch VerticalAlignment="Center" IsChecked="{Binding Enabled, Mode=TwoWay}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" MinWidth="96" Margin="16,-4,0,0" TextAlignment="Right" Text="{Binding ValueText, Mode=OneWay}" FontSize="28" FontWeight="SemiBold" />
+                    </Grid>
+                    <Slider x:Name="DelaySlider" Margin="0,14,0,0" Minimum="{Binding Minimum, Mode=OneWay}" Maximum="{Binding SliderMaximum, Mode=OneWay}" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="DelaySlider_ValueChanged" />
+                    <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
+                        <TextBox x:Name="DelayBox" Width="64" MinWidth="0" MaxLength="4" Text="{Binding Value, Mode=TwoWay}" />
+                        <TextBlock Margin="8,0,14,0" VerticalAlignment="Center" Text="ms" />
+                        <ui:Button MinWidth="44" Margin="0,0,6,0" Content="1" Click="DelayPreset_Click" />
+                        <ui:Button MinWidth="44" Margin="0,0,6,0" Content="5" Click="DelayPreset_Click" />
+                        <ui:Button MinWidth="44" Margin="0,0,6,0" Content="10" Click="DelayPreset_Click" />
+                        <ui:Button MinWidth="44" Margin="0,0,6,0" Content="20" Click="DelayPreset_Click" />
+                        <ui:Button MinWidth="44" Margin="0,0,6,0" Content="50" Click="DelayPreset_Click" />
+                        <ui:Button MinWidth="44" Margin="0,0,6,0" Content="100" Click="DelayPreset_Click" />
+                    </StackPanel>
+                    <TextBlock x:Name="MeasureText" Margin="0,14,0,0" FontWeight="Medium" TextWrapping="Wrap" Visibility="{Binding MeasureVisibility, Mode=OneWay}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                </StackPanel>
+            </ui:Card>
+        </StackPanel>
+
+        <StackPanel Visibility="{Binding IsChecked, ElementName=OptionsTab, Mode=OneWay, Converter={StaticResource WhenChecked}}">
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Keyboard_Pause_Title}"
+                Description="{x:Static resources:Strings.Menu_Keyboard_Pause_Description}">
+                <StackPanel Orientation="Horizontal">
+                    <ui:Button MinWidth="120" Content="{Binding PauseKeyName, Mode=OneWay}" Command="{Binding CapturePauseKeyCommand, Mode=OneTime}" />
+                    <ui:Button Margin="8,0,0,0" Icon="Dismiss16" Command="{Binding ClearPauseKeyCommand, Mode=OneTime}" />
+                </StackPanel>
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Keyboard_Snap_Horizontal}"
+                Description="{x:Static resources:Strings.Menu_Keyboard_Snap_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding SnapTapHorizontal, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Keyboard_Snap_Vertical}"
+                Description="{x:Static resources:Strings.Menu_Keyboard_Snap_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding SnapTapVertical, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Keyboard_WinKey_Title}"
+                Description="{x:Static resources:Strings.Menu_Keyboard_WinKey_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding BlockWindowsKey, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Keyboard_Sticky_Title}"
+                Description="{x:Static resources:Strings.Menu_Keyboard_Sticky_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding DisableStickyKeysShortcut, Mode=TwoWay}" />
+            </controls:OptionControl>
+        </StackPanel>
+
+        <StackPanel x:Name="TestPanel">
+            <TextBlock Text="{x:Static resources:Strings.Menu_Keyboard_Test_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+            <TextBlock Margin="0,4,0,8" Text="{x:Static resources:Strings.Menu_Keyboard_Test_Description}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <TextBox x:Name="TestBox" GotKeyboardFocus="TestBox_GotFocus" LostKeyboardFocus="TestBox_LostFocus" PreviewKeyDown="TestBox_PreviewKeyDown" PreviewKeyUp="TestBox_PreviewKeyUp" />
+            <TextBlock x:Name="TestResult" Margin="0,8,0,0" FontSize="14" FontWeight="Medium" />
+        </StackPanel>
+    </StackPanel>
+</ui:UiPage>

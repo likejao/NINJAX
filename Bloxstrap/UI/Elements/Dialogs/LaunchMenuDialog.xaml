@@ -1,0 +1,338 @@
+<base:WpfUiWindow x:Class="Bloxstrap.UI.Elements.Dialogs.LaunchMenuDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:base="clr-namespace:Bloxstrap.UI.Elements.Base"
+        xmlns:resources="clr-namespace:Bloxstrap.Resources"
+        xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+        mc:Ignorable="d"
+        Title="NINJAX"
+        Width="660"
+        Height="356"
+        MinWidth="0"
+        MinHeight="0"
+        ResizeMode="NoResize"
+        Background="{ui:ThemeResource ApplicationBackgroundBrush}"
+        ExtendsContentIntoTitleBar="True"
+        WindowStartupLocation="CenterScreen"
+        AllowDrop="True"
+        DragOver="Window_DragOver"
+        Drop="Window_Drop"
+        KeyDown="Window_KeyDown"
+        Loaded="Window_Loaded"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+    <base:WpfUiWindow.Resources>
+        <!--  Filled from left to right by a slanted edge, like the one of the blade  -->
+        <Style TargetType="{x:Type controls:MenuButton}">
+            <Setter Property="Height" Value="52" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Background" Value="{DynamicResource MenuRestBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MenuFillBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type controls:MenuButton}">
+                        <Grid x:Name="Root" Background="{TemplateBinding Background}">
+                            <Rectangle Margin="-16,0" Fill="{TemplateBinding BorderBrush}">
+                                <Rectangle.RenderTransform>
+                                    <TransformGroup>
+                                        <SkewTransform AngleX="-7" />
+                                        <TranslateTransform x:Name="Sweep" X="-420" />
+                                    </TransformGroup>
+                                </Rectangle.RenderTransform>
+                            </Rectangle>
+                            <Grid Margin="20,0,16,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon Width="24" VerticalAlignment="Center" FontSize="24" Symbol="{TemplateBinding Icon}" Filled="{TemplateBinding IconFilled}" Foreground="{TemplateBinding Foreground}" />
+                                <ContentPresenter Grid.Column="1" Margin="16,0,0,1" VerticalAlignment="Center" />
+                                <ui:SymbolIcon Grid.Column="2" Margin="0,0,4,0" VerticalAlignment="Center" FontSize="18" Symbol="ChevronRight20" Foreground="{TemplateBinding Foreground}">
+                                    <ui:SymbolIcon.RenderTransform>
+                                        <TranslateTransform x:Name="Chevron" />
+                                    </ui:SymbolIcon.RenderTransform>
+                                </ui:SymbolIcon>
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource MenuOnFillBrush}" />
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Sweep" Storyboard.TargetProperty="X" To="0" Duration="{StaticResource MenuSweepTime}">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut" />
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                            <DoubleAnimation Storyboard.TargetName="Chevron" Storyboard.TargetProperty="X" To="4" Duration="{StaticResource MenuSweepTime}" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Sweep" Storyboard.TargetProperty="X" To="-420" Duration="{StaticResource MenuSweepTime}">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut" />
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                            <DoubleAnimation Storyboard.TargetName="Chevron" Storyboard.TargetProperty="X" To="0" Duration="{StaticResource MenuSweepTime}" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  A whole line of a list that can be clicked  -->
+        <Style x:Key="RowButtonStyle" TargetType="{x:Type Button}">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Root" CornerRadius="4" Background="Transparent">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource MenuRestBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BlueLinkStyle" TargetType="{x:Type Hyperlink}">
+            <Setter Property="Foreground" Value="{DynamicResource MenuLinkBrush}" />
+            <Setter Property="TextDecorations" Value="None" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource MenuLinkHoverBrush}" />
+                    <Setter Property="TextDecorations" Value="Underline" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PlainLinkStyle" TargetType="{x:Type Hyperlink}">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="TextDecorations" Value="None" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="TextDecorations" Value="Underline" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </base:WpfUiWindow.Resources>
+
+    <Grid x:Name="Scene" Width="660" Height="356" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
+        <Path Data="M0,0 L246,0 L202,356 L0,356 Z" Fill="{DynamicResource MenuPanelBrush}" />
+
+        <Grid Width="216" HorizontalAlignment="Left">
+            <controls:WavingNinja x:Name="Ninja" Width="136" Height="136" Margin="8,46,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" />
+            <Image x:Name="NameImage" Width="148" Margin="0,200,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="NINJAX" />
+            <TextBlock Margin="0,238,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="12" Text="{Binding Version, Mode=OneTime}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <StackPanel Margin="0,0,0,20" HorizontalAlignment="Center" VerticalAlignment="Bottom" Orientation="Horizontal">
+                <TextBlock FontSize="13">
+                    <Hyperlink x:Name="AppsLink" Style="{StaticResource PlainLinkStyle}" Click="AppsLink_Click">
+                        <Run Text="{Binding AppsText, Mode=OneWay}" />
+                    </Hyperlink>
+                </TextBlock>
+                <TextBlock Margin="20,0,0,0" FontSize="13">
+                    <Hyperlink Style="{StaticResource PlainLinkStyle}" Command="{Binding LaunchAboutCommand, Mode=OneTime}">
+                        <Run Text="{x:Static resources:Strings.Menu_About_Title}" />
+                    </Hyperlink>
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+
+        <Grid Clip="M246,0 L660,0 L660,356 L202,356 Z">
+            <Grid x:Name="MainPage" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
+                <StackPanel Margin="272,16,28,0" VerticalAlignment="Center">
+                    <controls:MenuButton x:Name="LaunchButton" Height="64" FontSize="18" FontWeight="SemiBold" Icon="Play24" IconFilled="True" IsDefault="True"
+                        Background="{DynamicResource MenuFillBrush}" BorderBrush="{DynamicResource MenuSweepBrush}" Foreground="{DynamicResource MenuOnFillBrush}"
+                        Content="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}" Command="{Binding LaunchRobloxCommand, Mode=OneTime}"
+                        MouseEnter="LaunchButton_MouseEnter" MouseLeave="LaunchButton_MouseLeave" />
+                    <TextBlock Margin="60,12,0,20" FontSize="15" FontWeight="Medium">
+                        <Hyperlink x:Name="ServersLink" Style="{StaticResource BlueLinkStyle}" Click="ServersLink_Click">
+                            <Run Text="{x:Static resources:Strings.LaunchMenu_PrivateServer}" />
+                        </Hyperlink>
+                    </TextBlock>
+                    <controls:MenuButton Icon="Settings24" Content="{x:Static resources:Strings.Common_Settings}" Command="{Binding LaunchSettingsCommand, Mode=OneTime}" />
+                    <controls:MenuButton Margin="0,8,0,0" Icon="Cube24" Content="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}" Command="{Binding LaunchRobloxStudioCommand, Mode=OneTime}" />
+                </StackPanel>
+            </Grid>
+
+            <Grid x:Name="ServersPage" Visibility="Collapsed" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
+                <Grid Margin="264,12,20,12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:Button Padding="7" Icon="ArrowLeft20" Appearance="Transparent" Click="Back_Click" ToolTip="{x:Static resources:Strings.LaunchMenu_Back}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_Back}" />
+                        <TextBlock Margin="8,0,0,1" VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold" Text="{x:Static resources:Strings.LaunchMenu_PrivateServer_Title}" />
+                    </StackPanel>
+                    <Grid Grid.Row="1" Margin="8,12,8,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:TextBox x:Name="LinkBox" PlaceholderText="{x:Static resources:Strings.LaunchMenu_PrivateServer_Paste}" Text="{Binding Link, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DataObject.Pasting="LinkBox_Pasting" KeyDown="LinkBox_KeyDown" />
+                        <ui:Button x:Name="JoinButton" Grid.Column="1" Height="34" Margin="8,0,0,0" Padding="16,0" Appearance="Primary" Content="{x:Static resources:Strings.LaunchMenu_PrivateServer_Join}" Command="{Binding JoinLinkCommand, Mode=OneTime}" />
+                    </Grid>
+                    <TextBlock Grid.Row="2" Margin="8,6,8,0" FontSize="12" TextWrapping="Wrap" Text="{Binding Hint, Mode=OneWay}">
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsHintError, Mode=OneWay}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Grid.Row="3" Margin="8,14,8,4" FontWeight="SemiBold" Text="{x:Static resources:Strings.LaunchMenu_PrivateServer_Recent}" />
+                    <TextBlock Grid.Row="4" Margin="8,2,8,0" TextWrapping="Wrap" Text="{x:Static resources:Strings.LaunchMenu_PrivateServer_Empty}" Visibility="{Binding NoServersVisibility, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto" Focusable="False">
+                        <ItemsControl Margin="0,0,8,0" ItemsSource="{Binding Servers, Mode=OneTime}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Height="50" Margin="0,0,0,2">
+                                        <Button Style="{StaticResource RowButtonStyle}" Command="{Binding JoinCommand, Mode=OneTime}" AutomationProperties.Name="{Binding Title, Mode=OneWay}">
+                                            <Grid Margin="8,0,76,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Width="36" Height="36" CornerRadius="4" Background="{DynamicResource MenuRestBrush}">
+                                                    <Grid>
+                                                        <ui:SymbolIcon Symbol="Games24" FontSize="20" Visibility="{Binding NoIconVisibility, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                                        <Image Source="{Binding Icon, Mode=OneWay}" RenderOptions.BitmapScalingMode="HighQuality">
+                                                            <Image.Clip>
+                                                                <RectangleGeometry Rect="0,0,36,36" RadiusX="4" RadiusY="4" />
+                                                            </Image.Clip>
+                                                        </Image>
+                                                    </Grid>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" Margin="12,0,0,1" VerticalAlignment="Center" Visibility="{Binding TextVisibility, Mode=OneWay}">
+                                                    <TextBlock FontWeight="Medium" Text="{Binding Title, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Margin="0,1,0,0" FontSize="12" Text="{Binding Detail, Mode=OneWay}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Button>
+                                        <StackPanel Margin="0,0,8,0" HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding TextVisibility, Mode=OneWay}">
+                                            <ui:Button Padding="7" Icon="Edit16" Appearance="Transparent" Command="{Binding RenameCommand, Mode=OneTime}" ToolTip="{x:Static resources:Strings.LaunchMenu_PrivateServer_Rename}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_PrivateServer_Rename}" />
+                                            <ui:Button Padding="7" Icon="Dismiss16" Appearance="Transparent" Command="{Binding RemoveCommand, Mode=OneTime}" ToolTip="{x:Static resources:Strings.LaunchMenu_PrivateServer_Remove}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_PrivateServer_Remove}" />
+                                        </StackPanel>
+                                        <TextBox Margin="56,0,8,0" VerticalAlignment="Center" MaxLength="60" Text="{Binding NewName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding RenameVisibility, Mode=OneWay}" IsVisibleChanged="NameBox_IsVisibleChanged" KeyDown="NameBox_KeyDown" LostKeyboardFocus="NameBox_LostKeyboardFocus" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <Border Grid.Row="5" Margin="8,6,8,0" Padding="12,7" CornerRadius="4" Background="{DynamicResource MenuRestBrush}" Visibility="{Binding UndoVisibility, Mode=OneWay}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Margin="12,0,0,0">
+                                <Hyperlink Style="{StaticResource BlueLinkStyle}" Command="{Binding UndoRemoveCommand, Mode=OneTime}" Click="Undo_Click">
+                                    <Run Text="{x:Static resources:Strings.LaunchMenu_PrivateServer_Undo}" />
+                                </Hyperlink>
+                            </TextBlock>
+                            <TextBlock Text="{Binding RemovedText, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <Grid x:Name="AppsPage" Visibility="Collapsed" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
+                <Grid Margin="264,12,20,16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:Button Padding="7" Icon="ArrowLeft20" Appearance="Transparent" Click="Back_Click" ToolTip="{x:Static resources:Strings.LaunchMenu_Back}" AutomationProperties.Name="{x:Static resources:Strings.LaunchMenu_Back}" />
+                        <TextBlock Margin="8,0,0,1" VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold" Text="{x:Static resources:Strings.LaunchMenu_Apps_Title}" />
+                    </StackPanel>
+                    <TextBlock Grid.Row="1" Margin="8,10,8,6" FontSize="12" TextWrapping="Wrap" Text="{x:Static resources:Strings.Menu_Apps_Description}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Row="2" Margin="8,10,8,0" TextWrapping="Wrap" Text="{x:Static resources:Strings.Menu_Apps_Empty}" Visibility="{Binding Apps.EmptyVisibility, Mode=OneWay}" />
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="False">
+                        <ItemsControl Margin="0,0,8,0" ItemsSource="{Binding Apps.Apps, Mode=OneTime}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Height="44" Margin="8,0,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid Width="24" Height="24">
+                                            <ui:SymbolIcon Symbol="Document24" FontSize="22" Visibility="{Binding NoIconVisibility, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                            <Image Source="{Binding Icon, Mode=OneWay}" RenderOptions.BitmapScalingMode="HighQuality" />
+                                        </Grid>
+                                        <StackPanel Grid.Column="1" Margin="12,0,12,1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock FontSize="12" Text="{x:Static resources:Strings.Menu_Apps_Missing}" Foreground="{DynamicResource SystemFillColorCriticalBrush}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="{x:Type TextBlock}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsMissing, Mode=OneWay}" Value="True">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding Enabled, Mode=TwoWay}" AutomationProperties.Name="{Binding Name, Mode=OneWay}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <DockPanel Grid.Row="3" Margin="8,10,8,0">
+                        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center">
+                            <Hyperlink Style="{StaticResource BlueLinkStyle}" Command="{Binding MoreAppOptionsCommand, Mode=OneTime}">
+                                <Run Text="{x:Static resources:Strings.LaunchMenu_MoreOptions}" />
+                            </Hyperlink>
+                        </TextBlock>
+                        <ui:Button HorizontalAlignment="Left" Icon="Add16" Appearance="Primary" Content="{x:Static resources:Strings.Menu_Apps_Add}" Command="{Binding Apps.AddCommand, Mode=OneTime}" />
+                    </DockPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!--  The blade, and the light on it when it comes down  -->
+        <Path x:Name="Blade" Data="M245,0 L247.5,0 L203.5,356 L201,356 Z" Fill="{DynamicResource MenuFillBrush}" IsHitTestVisible="False" />
+        <Path x:Name="BladeLight" Data="M244,0 L248.5,0 L204.5,356 L200,356 Z" Fill="White" Opacity="0" IsHitTestVisible="False" />
+
+        <ui:TitleBar HorizontalAlignment="Right" VerticalAlignment="Top" ShowMinimize="True" ShowMaximize="False" CanMaximize="False" ForceShutdown="False" MinimizeToTray="False" Title="" KeyboardNavigation.TabNavigation="None" />
+    </Grid>
+</base:WpfUiWindow>
