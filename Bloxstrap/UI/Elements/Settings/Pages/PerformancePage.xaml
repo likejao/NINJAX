@@ -15,12 +15,25 @@
         <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Performance_Description}" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 
         <controls:OptionControl
+            Visibility="{Binding HeavyVisibility, Mode=OneWay}"
+            Header="{x:Static resources:Strings.Menu_Performance_Heavy_Title}"
+            Description="{Binding HeavyText, Mode=OneWay}">
+            <ui:Button Icon="ArrowDown16" Appearance="Primary" Content="{x:Static resources:Strings.Menu_Performance_Heavy_Button}" Command="{Binding LightenCommand, Mode=OneTime}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
             Header="{x:Static resources:Strings.Menu_Performance_Boost_Title}"
             Description="{x:Static resources:Strings.Menu_Performance_Boost_Description}">
             <Grid>
                 <ui:Button Icon="Flash16" Appearance="Primary" Content="{x:Static resources:Strings.Menu_Performance_Boost_On}" Command="{Binding BoostCommand, Mode=OneTime}" Visibility="{Binding BoostVisibility, Mode=OneWay}" />
                 <ui:Button Icon="ArrowUndo16" Content="{x:Static resources:Strings.Menu_Performance_Boost_Off}" Command="{Binding UndoBoostCommand, Mode=OneTime}" Visibility="{Binding UndoBoostVisibility, Mode=OneWay}" />
             </Grid>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Diagnosis_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Diagnosis_Description}">
+            <ui:Button Icon="Copy16" Content="{x:Static resources:Strings.Menu_Performance_Diagnosis_Button}" Command="{Binding DiagnosisCommand, Mode=OneTime}" />
         </controls:OptionControl>
 
         <controls:OptionControl

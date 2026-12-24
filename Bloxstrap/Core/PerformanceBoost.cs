@@ -9,6 +9,9 @@ namespace Bloxstrap.Core
         /// <summary>Nulo quando foi guardado por uma versão que não mexia nisto</summary>
         public bool? ActivityTracking { get; set; }
 
+        /// <summary>Nulo pelo mesmo motivo</summary>
+        public bool? FlagManager { get; set; }
+
         public int FramerateCap { get; set; }
         public int CpuCores { get; set; }
         public int Priority { get; set; }
@@ -30,7 +33,7 @@ namespace Bloxstrap.Core
         /// <summary>Tira um limite baixo salvo no Roblox sem fazer um PC fraco esquentar à toa</summary>
         private const int FreeFramerate = 120;
 
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
 
         private static readonly string[] RendererFlags =
         {
@@ -40,7 +43,19 @@ namespace Bloxstrap.Core
             "FFlagDebugGraphicsDisableDirect3D11"
         };
 
-        public static readonly IReadOnlyList<string> ManagedFlags = GraphicsProfiles.ManagedFlags.Concat(RendererFlags).ToList();
+        /// <summary>
+        /// A distância em que as peças montadas trocam para a versão com menos detalhe. Zero troca sempre, então sobra
+        /// menos coisa para desenhar quando a câmera gira ou o mapa passa rápido.
+        /// </summary>
+        private static readonly string[] DetailFlags =
+        {
+            "DFIntCSGLevelOfDetailSwitchingDistance",
+            "DFIntCSGLevelOfDetailSwitchingDistanceL12",
+            "DFIntCSGLevelOfDetailSwitchingDistanceL23",
+            "DFIntCSGLevelOfDetailSwitchingDistanceL34"
+        };
+
+        public static readonly IReadOnlyList<string> ManagedFlags = GraphicsProfiles.ManagedFlags.Concat(RendererFlags).Concat(DetailFlags).ToList();
 
         private const string QualityOption = "SavedQualityLevel";
 
@@ -50,6 +65,7 @@ namespace Bloxstrap.Core
                 .Where(x => !ManagedFlags.Contains(x.Key))
                 .Concat(GraphicsProfiles.Get(GraphicsProfile.LowEnd))
                 .Append(new("FFlagDebugGraphicsPreferD3D11", "True"))
+                .Concat(DetailFlags.Select(x => new KeyValuePair<string, string>(x, "0")))
                 .ToDictionary(x => x.Key, x => x.Value);
 
             return new BoostValues
@@ -61,6 +77,9 @@ namespace Bloxstrap.Core
                 PowerPlan = false,
                 LowerBackground = false,
                 TrimMemory = false,
+
+                // desligado, o Roblox abriria sem nenhuma das flags daqui
+                FlagManager = true,
 
                 FramerateCap = Math.Max(current.FramerateCap, FreeFramerate),
                 Priority = Math.Max(current.Priority, 1),
@@ -78,10 +97,14 @@ namespace Bloxstrap.Core
         /// </summary>
         public static BoostValues Complete(BoostValues before, BoostValues now)
         {
+            // o que a versão dela já mexia não é mais escolha da pessoa, é do próprio turbo
+            var added = (before.Version < 2 ? RendererFlags : Enumerable.Empty<string>()).Concat(DetailFlags);
+
             before.Version = CurrentVersion;
             before.ActivityTracking ??= now.ActivityTracking;
+            before.FlagManager ??= now.FlagManager;
 
-            foreach (string name in RendererFlags)
+            foreach (string name in added)
             {
                 if (now.Flags.TryGetValue(name, out string? value))
                     before.Flags.TryAdd(name, value);

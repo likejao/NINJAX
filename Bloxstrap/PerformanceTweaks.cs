@@ -88,6 +88,7 @@ namespace Bloxstrap
         {
             Version = PerformanceBoost.CurrentVersion,
             ActivityTracking = App.Settings.Prop.EnableActivityTracking,
+            FlagManager = App.Settings.Prop.UseFastFlagManager,
             FramerateCap = App.Settings.Prop.FramerateCap,
             CpuCores = App.Settings.Prop.CpuCores,
             Priority = (int)App.Settings.Prop.RobloxPriority,
@@ -104,6 +105,7 @@ namespace Bloxstrap
         public static void SetBoostValues(BoostValues values)
         {
             App.Settings.Prop.EnableActivityTracking = values.ActivityTracking ?? App.Settings.Prop.EnableActivityTracking;
+            App.Settings.Prop.UseFastFlagManager = values.FlagManager ?? App.Settings.Prop.UseFastFlagManager;
             App.Settings.Prop.FramerateCap = values.FramerateCap;
             App.Settings.Prop.CpuCores = values.CpuCores;
             App.Settings.Prop.RobloxPriority = (RobloxPriority)values.Priority;

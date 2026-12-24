@@ -1574,6 +1574,58 @@ Defaulting to {1}.</value>
   <data name="Menu.Performance.Boost.Done" xml:space="preserve">
     <value>Turbo mode is on. Click Save, close Roblox completely (also next to the clock) and open it again through {0}.</value>
   </data>
+  <data name="Menu.Performance.Heavy.Title" xml:space="preserve">
+    <value>Your graphics are at the maximum</value>
+  </data>
+  <data name="Menu.Performance.Heavy.Description" xml:space="preserve">
+    <value>At the maximum: {0}. This weighs the most with bright effects and when turning the camera fast.</value>
+  </data>
+  <data name="Menu.Performance.Heavy.Quality" xml:space="preserve">
+    <value>graphics quality</value>
+  </data>
+  <data name="Menu.Performance.Heavy.Antialiasing" xml:space="preserve">
+    <value>antialiasing (MSAA)</value>
+  </data>
+  <data name="Menu.Performance.Heavy.Textures" xml:space="preserve">
+    <value>textures</value>
+  </data>
+  <data name="Menu.Performance.Heavy.Button" xml:space="preserve">
+    <value>Make it lighter</value>
+  </data>
+  <data name="Menu.Performance.Heavy.Done" xml:space="preserve">
+    <value>The graphics were lowered to a middle ground. Click Save, close Roblox and open it again through {0}.</value>
+  </data>
+  <data name="Menu.Performance.Diagnosis.Title" xml:space="preserve">
+    <value>Diagnosis</value>
+  </data>
+  <data name="Menu.Performance.Diagnosis.Description" xml:space="preserve">
+    <value>Copies a summary of this PC and of the options, to send to whoever is helping you. Has no names, accounts or links.</value>
+  </data>
+  <data name="Menu.Performance.Diagnosis.Button" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Menu.Performance.Diagnosis.Done" xml:space="preserve">
+    <value>Copied. Now just paste it.</value>
+  </data>
+  <data name="Menu.Performance.Diagnosis.Plugged" xml:space="preserve">
+    <value>plugged in</value>
+  </data>
+  <data name="Menu.Performance.Diagnosis.Battery" xml:space="preserve">
+    <value>on battery</value>
+  </data>
+  <data name="Menu.Performance.Diagnosis.Text" xml:space="preserve">
+    <value>NINJAX {0} | {1}
+Processor: {2}
+Free memory: {3}
+Graphics card: {4}
+Screen: {5} | Power: {6}
+Last game: {7} | low memory warnings: {8} | crashes in the last 24 h: {9}
+Turbo: {10} | FPS limit: {11} (in Roblox: {12}) | quality in Roblox: {13}
+Resolution while playing: {14} | processor limit: {15}
+Flags on: {16} | {17}
+Programs over the game: {18}
+Using the most memory: {19}</value>
+  </data>
   <data name="Menu.Performance.FramerateCap.Title" xml:space="preserve">
     <value>Framerate limit</value>
   </data>

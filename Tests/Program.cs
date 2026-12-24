@@ -614,10 +614,59 @@ await TestSync("turbo: quem ligou na 1.5.4 ganha as novidades e ainda desfaz par
 {
     var before = new BoostValues { Version = 1, FramerateCap = 60, Flags = { ["FIntDebugForceMSAASamples"] = "4" } };   // como a 1.5.4 guardou
     var now = PerformanceBoost.Raise(before); now.ActivityTracking = true; now.Flags.Remove("FFlagDebugGraphicsPreferD3D11"); now.Flags["FFlagDebugGraphicsPreferVulkan"] = "True";
+    foreach (string name in now.Flags.Keys.Where(x => x.StartsWith("DFIntCSG")).ToList()) now.Flags.Remove(name);   // a 1.5.4 não punha estas
     var updated = PerformanceBoost.Complete(before, now);
     Equal(60, updated.FramerateCap); Equal("4", updated.Flags["FIntDebugForceMSAASamples"]); Equal("True", updated.Flags["FFlagDebugGraphicsPreferVulkan"]); Equal(2, updated.Flags.Count);
     True(updated.ActivityTracking == true, "acompanhar"); Equal(PerformanceBoost.CurrentVersion, updated.Version);
     Equal(1, JsonSerializer.Deserialize<BoostValues>("{\"FramerateCap\":60}")!.Version);
+});
+
+await TestSync("turbo: peças com menos detalhe, para quem trava ao se mover rápido", () =>
+{
+    var turbo = PerformanceBoost.Raise(new BoostValues());
+    foreach (string end in new[] { "", "L12", "L23", "L34" }) Equal("0", turbo.Flags["DFIntCSGLevelOfDetailSwitchingDistance" + end]);
+    // quem já tinha o turbo da 1.5.5 ligado recebe, e desfazer tira
+    var before = new BoostValues { Version = 2, ActivityTracking = true, Flags = { ["FIntDebugForceMSAASamples"] = "4" } };
+    var now = new BoostValues { Flags = { ["DFIntCSGLevelOfDetailSwitchingDistanceL12"] = "250", ["FIntDebugForceMSAASamples"] = "1", ["FFlagDebugGraphicsPreferD3D11"] = "True" } };
+    var updated = PerformanceBoost.Complete(before, now);
+    Equal(3, updated.Version); Equal("250", updated.Flags["DFIntCSGLevelOfDetailSwitchingDistanceL12"]); Equal("4", updated.Flags["FIntDebugForceMSAASamples"]);
+    True(!updated.Flags.ContainsKey("FFlagDebugGraphicsPreferD3D11"), "o D3D11 foi o próprio turbo da 1.5.5 que pôs");
+});
+
+await TestSync("turbo: liga o gerenciador de flags, senão quase nada dele chega no jogo", () =>
+{
+    var turbo = PerformanceBoost.Raise(new BoostValues { FlagManager = false }); True(turbo.FlagManager == true, "ligado");
+    True(PerformanceBoost.Complete(new BoostValues { Version = 2 }, new BoostValues { FlagManager = false }).FlagManager == false, "desfazer volta para desligado");
+});
+
+// ---------- o que está pesando ----------
+await TestSync("peso: acha o gráfico no máximo e alivia só ele", () =>
+{
+    var max = new Dictionary<string, string> { ["DFIntDebugFRMQualityLevelOverride"] = "21", ["FIntDebugForceMSAASamples"] = "4", ["DFFlagTextureQualityOverrideEnabled"] = "True", ["DFIntTextureQualityOverride"] = "3", ["DFFlagDisableDPIScale"] = "True" };
+    string Find(Dictionary<string, string> flags, string? saved) => String.Join(' ', GraphicsLoad.Find(flags, saved));
+    Equal("Quality Antialiasing Textures", Find(max, "10"));
+    var light = GraphicsLoad.Lighten(max);
+    Equal("", Find(light, "10")); Equal("True", light["DFFlagDisableDPIScale"]); Equal("21", max["DFIntDebugFRMQualityLevelOverride"]);
+    // sem flag nenhuma quem manda é a barra do menu do Roblox: 10 é o máximo e 0 é automático
+    Equal("Quality", Find(new(), "10")); Equal("", Find(new(), "0")); Equal("", Find(new(), null)); Equal("", Find(new(), "4")); Equal("", Find(GraphicsLoad.Lighten(new Dictionary<string, string>()), "10"));
+    // a barra não vale nada com a flag
+    Equal("", Find(new() { ["DFIntDebugFRMQualityLevelOverride"] = "1" }, "10"));
+    // textura no máximo só vale com a outra flag ligada, e valor estranho não pode derrubar a página
+    Equal("", Find(new() { ["DFIntTextureQualityOverride"] = "3" }, "x")); Equal("", Find(new() { ["DFIntDebugFRMQualityLevelOverride"] = "abc", ["FIntDebugForceMSAASamples"] = "" }, ""));
+    foreach (var profile in Enum.GetValues<GraphicsProfile>()) Equal(profile == GraphicsProfile.Quality ? "Antialiasing Textures" : "", Find(new(GraphicsProfiles.Get(profile)), "3"));
+    foreach (string name in light.Keys) True(FlagAllowlist.IsAccepted(name), name);
+});
+await TestSync("peso: lê do registro a placa que o Roblox usou e a falta de memória", () =>
+{
+    var info = RobloxLogInfo.Read(new[]
+    {
+        "2026-12-24T15:46:58.971Z,0.971498,5968,6 [FLog::Graphics] D3D11 Adapter: NVIDIA GeForce GTX 1660 SUPER",
+        "2026-12-24T15:46:59.003Z,1.003479,5968,6,Warning [FLog::Graphics] D3D11: GfxCardName NVIDIA GeForce GTX 1660 SUPER GfxCardVendor 10de GfxFeatureLevel D3D11.1",
+        "2026-12-24T16:02:45.482Z,947.482666,617c,6,Warning [FLog::LowMemoryWarning] Low memory warning received. Telemetry will be collected and sent after 5 seconds.",
+        "2026-12-24T16:02:50.501Z,952.501770,7798,6,Warning [FLog::LowMemoryWarning] Low memory warning from Harmony received. Lua App has been unloaded."
+    });
+    Equal("NVIDIA GeForce GTX 1660 SUPER", info.Card); Equal("D3D11", info.Renderer); Equal(1, info.LowMemoryWarnings);
+    var none = RobloxLogInfo.Read(new[] { "qualquer coisa" }); True(none.Card is null && none.Renderer is null && none.LowMemoryWarnings == 0, "registro sem nada");
 });
 
 // ---------- abertura do Roblox ----------

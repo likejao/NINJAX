@@ -21,7 +21,8 @@ namespace Bloxstrap
             {
                 string path = Path.Combine(versionDirectory, RelativePath);
 
-                if (App.Settings.Prop.UseFastFlagManager
+                // a profile made for looks would undo the turbo mode without saying anything
+                if (App.Settings.Prop.UseFastFlagManager && App.Settings.Prop.BeforeBoost is null
                     && App.Settings.Prop.GameFlagProfiles.TryGetValue(placeId, out string? profile))
                 {
                     var flags = new FlagProfileStore(Paths.FlagProfiles).Load(profile);

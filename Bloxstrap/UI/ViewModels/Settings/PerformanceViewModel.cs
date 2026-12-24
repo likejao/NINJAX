@@ -70,6 +70,43 @@ namespace Bloxstrap.UI.ViewModels.Settings
             RefreshAll();
         });
 
+        private static Dictionary<string, string> Flags => App.FastFlags.Prop.ToDictionary(x => x.Key, x => x.Value.ToString()!);
+
+        private readonly string? _savedQuality = PerformanceTweaks.ReadRobloxSettings() is string xml ? RobloxClientSettings.GetValue(xml, "SavedQualityLevel") : null;
+
+        private IReadOnlyList<HeavyOption> HeavyOptions => GraphicsLoad.Find(
+            App.Settings.Prop.UseFastFlagManager ? Flags : new(),
+            App.Settings.Prop.GameOptions.GetValueOrDefault("SavedQualityLevel", _savedQuality!));
+
+        public Visibility HeavyVisibility => HeavyOptions.Count != 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        public string HeavyText => String.Format(Strings.Menu_Performance_Heavy_Description, String.Join(", ", HeavyOptions.Select(x => x switch
+        {
+            HeavyOption.Quality => Strings.Menu_Performance_Heavy_Quality,
+            HeavyOption.Antialiasing => Strings.Menu_Performance_Heavy_Antialiasing,
+            _ => Strings.Menu_Performance_Heavy_Textures
+        })));
+
+        public ICommand LightenCommand => new RelayCommand(() =>
+        {
+            // with the flags turned off, the ones that were there weren't in use and shouldn't come back now
+            foreach (var flag in GraphicsLoad.Lighten(App.Settings.Prop.UseFastFlagManager ? Flags : new()))
+                App.FastFlags.SetValue(flag.Key, flag.Value);
+
+            App.Settings.Prop.UseFastFlagManager = true;
+            RefreshAll();
+
+            Frontend.ShowMessageBox(String.Format(Strings.Menu_Performance_Heavy_Done, App.ProjectName), MessageBoxImage.Information);
+        });
+
+        public ICommand DiagnosisCommand => new AsyncRelayCommand(async () =>
+        {
+            string text = await Task.Run(Diagnosis.Create);
+
+            Clipboard.SetDataObject(text);
+            Frontend.ShowMessageBox($"{Strings.Menu_Performance_Diagnosis_Done}\n\n{text}", MessageBoxImage.Information);
+        });
+
         // an empty name means every property
         private void RefreshAll() => OnPropertyChanged("");
 

@@ -1,4 +1,4 @@
-# NINJAX 1.6.0
+# NINJAX 1.6.1
 
 Inicializador alternativo do Roblox para Windows 10/11. Até a 1.2.0 ele se chamava Bloxstrash. É um derivado do [Bloxstrap / Corestrap](https://github.com/bloxstraplabs/bloxstrap) v2.12.0, de pizzaboxer e colaboradores, usado sob a licença MIT. Não tem ligação com o projeto original nem com a Roblox.
 
@@ -13,6 +13,13 @@ Abra o `NINJAX.exe` e siga o instalador. Não precisa instalar mais nada.
 Se houver um Bloxstrap, Corestrap, Fishstrap, Froststrap ou Voidstrap, ele oferece trazer as coisas de lá.
 
 O executável não tem assinatura digital, então o Windows pode mostrar o aviso do SmartScreen.
+
+## Novo na 1.6.1
+
+- Desempenho: avisa quando o gráfico está no máximo e alivia com um clique. É o que mais pesa com efeitos brilhantes e ao girar a câmera rápido.
+- Desempenho: botão "Diagnóstico", que copia um resumo do PC e das opções para mandar a quem estiver ajudando. Não leva nome, conta nem link.
+- Modo turbo: conserto. Com o gerenciador de FastFlags desligado, ou com um perfil de flags só para um jogo, a maior parte do turbo não chegava no Roblox.
+- Modo turbo: as peças do mapa usam a versão com menos detalhe, para sobrar menos coisa para desenhar quando a câmera gira ou você se move rápido. Quem já está com o turbo ligado recebe sozinho.
 
 ## Novo na 1.6.0
 

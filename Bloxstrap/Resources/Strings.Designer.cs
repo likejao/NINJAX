@@ -5933,6 +5933,132 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Heavy.Title.
+        /// </summary>
+        public static string Menu_Performance_Heavy_Title {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Heavy.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Heavy.Description.
+        /// </summary>
+        public static string Menu_Performance_Heavy_Description {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Heavy.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Heavy.Quality.
+        /// </summary>
+        public static string Menu_Performance_Heavy_Quality {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Heavy.Quality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Heavy.Antialiasing.
+        /// </summary>
+        public static string Menu_Performance_Heavy_Antialiasing {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Heavy.Antialiasing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Heavy.Textures.
+        /// </summary>
+        public static string Menu_Performance_Heavy_Textures {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Heavy.Textures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Heavy.Button.
+        /// </summary>
+        public static string Menu_Performance_Heavy_Button {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Heavy.Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Heavy.Done.
+        /// </summary>
+        public static string Menu_Performance_Heavy_Done {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Heavy.Done", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Diagnosis.Title.
+        /// </summary>
+        public static string Menu_Performance_Diagnosis_Title {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Diagnosis.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Diagnosis.Description.
+        /// </summary>
+        public static string Menu_Performance_Diagnosis_Description {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Diagnosis.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Diagnosis.Button.
+        /// </summary>
+        public static string Menu_Performance_Diagnosis_Button {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Diagnosis.Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Diagnosis.Done.
+        /// </summary>
+        public static string Menu_Performance_Diagnosis_Done {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Diagnosis.Done", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Diagnosis.Plugged.
+        /// </summary>
+        public static string Menu_Performance_Diagnosis_Plugged {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Diagnosis.Plugged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Diagnosis.Battery.
+        /// </summary>
+        public static string Menu_Performance_Diagnosis_Battery {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Diagnosis.Battery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string for Menu.Performance.Diagnosis.Text.
+        /// </summary>
+        public static string Menu_Performance_Diagnosis_Text {
+            get {
+                return ResourceManager.GetString("Menu.Performance.Diagnosis.Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string for Menu.Appearance.Accent.Custom.
         /// </summary>
         public static string Menu_Appearance_Accent_Custom {
