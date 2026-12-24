@@ -620,6 +620,38 @@ await TestSync("turbo: quem ligou na 1.5.4 ganha as novidades e ainda desfaz par
     Equal(1, JsonSerializer.Deserialize<BoostValues>("{\"FramerateCap\":60}")!.Version);
 });
 
+// ---------- abertura do Roblox ----------
+await TestSync("abertura: PC lento não é falha, Roblox fechado é", () =>
+{
+    // o relógio anda só quando alguém espera
+    static string Run(double logAt, double diesAt)
+    {
+        double now = 0, slowAt = -1;
+        string? log = RobloxStartup.WaitForLog(() => now >= logAt ? "log" : null, () => now < diesAt, () => slowAt = now, time => now += time.TotalSeconds);
+        return $"{log ?? "falhou"} {Math.Round(now)} {Math.Round(slowAt)}";
+    }
+
+    Equal("log 5 -1", Run(5, 999)); Equal("log 17 10", Run(17, 999)); Equal("log 90 10", Run(90, 999));
+    Equal("falhou 8 -1", Run(999, 3));              // fechou: espera só mais um pouco, porque quem cria o registro pode ser outro processo
+    Equal("log 5 -1", Run(5, 3)); Equal("falhou 180 10", Run(9999, 9999));
+});
+await TestSync("abertura: só o registro do que foi aberto", () =>
+{
+    Equal(true, RobloxStartup.IsLog("0.751.0.7511602_20261224T134454Z_Player_90A73_last.log", false));
+    Equal(false, RobloxStartup.IsLog("0.751.0.7511602_20261224T134454Z_Player_2276C_CrashHandler_last.log", false));
+    Equal(false, RobloxStartup.IsLog("0.751.0.7511598_20261223T210500Z_Studio_09755_last.log", false)); Equal(true, RobloxStartup.IsLog("0.751.0.7511598_20261223T210500Z_Studio_09755_last.log", true));
+    Equal(true, RobloxStartup.IsLog("formato_novo.log", false));
+});
+await TestSync("limite de FPS: volta para o arquivo se outro programa tirou", () =>
+{
+    const string field = "\t\t\t<int name=\"FramerateCap\">-1</int>\r\n"; True(GameXml.Contains(field), "modelo");
+    string broken = GameXml.Replace(field, "\t\t\t<int name=\"intname=FramerateCap\">0</int>\r\n");
+    string result = RobloxClientSettings.Apply(broken, new Dictionary<string, string> { ["FramerateCap"] = "120" }, out var missing);
+    Equal(0, missing.Count); Equal("120", RobloxClientSettings.GetValue(result, "FramerateCap")); Equal(broken, result.Replace("<int name=\"FramerateCap\">120</int>", "")); System.Xml.Linq.XDocument.Parse(result);
+    Equal("<x/>", RobloxClientSettings.Apply("<x/>", new Dictionary<string, string> { ["FramerateCap"] = "120" }, out missing)); Equal(1, missing.Count);
+    Equal("-1", PerformanceBoost.RememberRoblox(new BoostValues(), broken).GameOptions["FramerateCap"]);
+});
+
 // ---------- lua ----------
 await TestSync("lua: tamanho de textura que serve para a imagem escolhida", () =>
 {

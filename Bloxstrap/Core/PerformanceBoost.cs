@@ -43,7 +43,6 @@ namespace Bloxstrap.Core
         public static readonly IReadOnlyList<string> ManagedFlags = GraphicsProfiles.ManagedFlags.Concat(RendererFlags).ToList();
 
         private const string QualityOption = "SavedQualityLevel";
-        private const string FramerateOption = "FramerateCap";
 
         public static BoostValues Raise(BoostValues current)
         {
@@ -102,8 +101,9 @@ namespace Bloxstrap.Core
             if (RobloxClientSettings.GetValue(xml, QualityOption) is string quality)
                 current.GameOptions.TryAdd(QualityOption, quality);
 
-            if (current.FramerateCap == 0 && RobloxClientSettings.GetValue(xml, FramerateOption) is string cap)
-                current.GameOptions.TryAdd(FramerateOption, cap);
+            // -1 é o padrão do Roblox
+            if (current.FramerateCap == 0)
+                current.GameOptions.TryAdd(RobloxClientSettings.FramerateCap, RobloxClientSettings.GetValue(xml, RobloxClientSettings.FramerateCap) ?? "-1");
 
             return current;
         }

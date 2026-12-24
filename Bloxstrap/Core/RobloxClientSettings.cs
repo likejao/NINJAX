@@ -5,6 +5,9 @@ namespace Bloxstrap.Core
     /// </summary>
     public static class RobloxClientSettings
     {
+        /// <summary>Alguns otimizadores regravam o arquivo sem este campo, que o Roblox sempre teve</summary>
+        public const string FramerateCap = "FramerateCap";
+
         private static readonly Regex FileNamePattern = new(@"^GlobalBasicSettings_(\d+)\.xml$", RegexOptions.IgnoreCase);
 
         /// <summary>Encontra o arquivo mais novo, ignorando o do Studio.</summary>
@@ -31,7 +34,7 @@ namespace Bloxstrap.Core
         }
 
         /// <summary>Troca só os valores pedidos. O resto do arquivo sai idêntico.</summary>
-        /// <param name="missing">Campos que não existem no arquivo; nenhum deles é inventado</param>
+        /// <param name="missing">Campos que não existem no arquivo; nenhum deles é inventado, fora o limite de FPS</param>
         public static string Apply(string xml, IReadOnlyDictionary<string, string> values, out List<string> missing)
         {
             missing = new();
@@ -42,6 +45,8 @@ namespace Bloxstrap.Core
 
                 if (value.Success)
                     xml = xml[..value.Index] + pair.Value + xml[(value.Index + value.Length)..];
+                else if (pair.Key == FramerateCap && xml.IndexOf("</Properties>") is int end and >= 0)
+                    xml = xml.Insert(end, $"<int name=\"{FramerateCap}\">{pair.Value}</int>");
                 else
                     missing.Add(pair.Key);
             }

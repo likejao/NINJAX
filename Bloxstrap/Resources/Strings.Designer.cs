@@ -5879,6 +5879,15 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string for Bootstrapper.Status.Slow.
+        /// </summary>
+        public static string Bootstrapper_Status_Slow {
+            get {
+                return ResourceManager.GetString("Bootstrapper.Status.Slow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string for Menu.Appearance.Accent.Custom.
         /// </summary>
         public static string Menu_Appearance_Accent_Custom {

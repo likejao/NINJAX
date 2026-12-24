@@ -154,6 +154,9 @@
     <value>Starting {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
   </data>
+  <data name="Bootstrapper.Status.Slow" xml:space="preserve">
+    <value>Roblox is taking a while to open. Hold on...</value>
+  </data>
   <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
     <value>Upgrading {product}...</value>
   </data>

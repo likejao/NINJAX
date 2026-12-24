@@ -1,4 +1,4 @@
-# NINJAX 1.5.7
+# NINJAX 1.5.8
 
 Inicializador alternativo do Roblox para Windows 10/11. Até a 1.2.0 ele se chamava Bloxstrash. É um derivado do [Bloxstrap / Corestrap](https://github.com/bloxstraplabs/bloxstrap) v2.12.0, de pizzaboxer e colaboradores, usado sob a licença MIT. Não tem ligação com o projeto original nem com a Roblox.
 
@@ -13,6 +13,11 @@ Abra o `NINJAX.exe` e siga o instalador. Não precisa instalar mais nada.
 Se houver um Bloxstrap, Corestrap, Fishstrap, Froststrap ou Voidstrap, ele oferece trazer as coisas de lá.
 
 O executável não tem assinatura digital, então o Windows pode mostrar o aviso do SmartScreen.
+
+## Novo na 1.5.8
+
+- O aviso "O Roblox falhou ao iniciar" não aparece mais só porque o Roblox demorou para abrir. O NINJAX espera enquanto ele estiver aberto, e o teclado, a mira e os apps continuam funcionando.
+- O limite de FPS volta a funcionar para quem teve o arquivo de configurações do Roblox estragado por outro programa.
 
 ## Novo na 1.5.7
 

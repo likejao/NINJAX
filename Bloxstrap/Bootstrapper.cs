@@ -665,13 +665,13 @@ namespace Bloxstrap
                 EnableRaisingEvents = true
             };
 
-            var logCreatedEvent = new AutoResetEvent(false);
-
             logWatcher.Created += (_, e) =>
             {
+                if (!Core.RobloxStartup.IsLog(Path.GetFileName(e.FullPath), IsStudioLaunch))
+                    return;
+
                 logWatcher.EnableRaisingEvents = false;
                 logFileName = e.FullPath;
-                logCreatedEvent.Set();
             };
 
             // v2.2.0 - byfron will trip if we keep a process handle open for over a minute, so we're doing this now
@@ -700,9 +700,13 @@ namespace Bloxstrap
 
             App.Logger.WriteLine(LOG_IDENT, $"Started Roblox (PID {_appPid}), waiting for log file");
 
-            logCreatedEvent.WaitOne(TimeSpan.FromSeconds(15));
+            string? log = Core.RobloxStartup.WaitForLog(
+                () => logFileName,
+                IsRobloxRunning,
+                () => SetStatus(Strings.Bootstrapper_Status_Slow),
+                Thread.Sleep);
 
-            if (String.IsNullOrEmpty(logFileName))
+            if (log is null)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Unable to identify log file");
                 Frontend.ShowPlayerErrorDialog();
@@ -710,7 +714,7 @@ namespace Bloxstrap
             }
             else
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Got log file as {logFileName}");
+                App.Logger.WriteLine(LOG_IDENT, $"Got log file as {log}");
             }
 
             _mutex?.ReleaseAsync();
@@ -727,7 +731,7 @@ namespace Bloxstrap
                 var watcherData = new WatcherData 
                 { 
                     ProcessId = _appPid, 
-                    LogFile = logFileName, 
+                    LogFile = log, 
                     AutoclosePids = autoclosePids,
                     PrivateServer = privateServer?.GetLink().Key
                 };
@@ -745,6 +749,25 @@ namespace Bloxstrap
 
             // allow for window to show, since the log is created pretty far beforehand
             Thread.Sleep(1000);
+        }
+
+        // looks it up each time, because of the handle thing above
+        private bool IsRobloxRunning()
+        {
+            try
+            {
+                using var process = Process.GetProcessById(_appPid);
+                return !process.HasExited;
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
+            catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
+            {
+                // running as admin, or it closed in the meantime
+                return ex is Win32Exception;
+            }
         }
 
         private bool ShouldRunAsAdmin()
